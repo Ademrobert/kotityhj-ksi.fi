@@ -1,7 +1,7 @@
 ---
-// "Tilaa WhatsAppissa" — opens a WhatsApp chat (wa.me) with a short
-// pre-filled message, so the visitor can send photos straight away.
-// Number lives in siteConfig.whatsappNumber.
+// "Tilaa WhatsAppissa" — opens a chat with the Kotityhjäksi WhatsApp
+// Business account (siteConfig.whatsappUrl), so the visitor can send
+// photos straight away.
 import { siteConfig } from '../data/siteConfig.js';
 import Icon from './Icon.astro';
 
@@ -16,12 +16,9 @@ interface Props {
 const { lang, class: className, compact = false, short = false } = Astro.props;
 
 const label = { fi: 'Tilaa WhatsAppissa', sv: 'Beställ via WhatsApp', en: 'Order on WhatsApp' };
-const message = {
-  fi: 'Hei! Haluaisin tarjouksen tyhjennyksestä. Kohde sijaitsee: ',
-  sv: 'Hej! Jag vill ha en offert på en tömning. Objektet finns i: ',
-  en: 'Hi! I would like a quote for a clearance. The property is in: ',
-};
-const href = `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(message[lang])}`;
+// WhatsApp Business short link from siteConfig. Falls back to a plain
+// number link if it is ever removed.
+const href = siteConfig.whatsappUrl || `https://wa.me/${siteConfig.whatsappNumber}`;
 ---
 
 <a
