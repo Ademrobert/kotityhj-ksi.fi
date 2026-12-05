@@ -26,6 +26,8 @@ export function localePrefix(lang) {
 export function localePath(lang, path = '/') {
   const clean = path.startsWith('/') ? path : `/${path}`;
   const prefix = localePrefix(lang);
-  if (clean === '/') return prefix === '' ? '/' : `${prefix}/`;
+  // No trailing slash on locale homes (/sv, /en): matches trailingSlash:
+  // 'never' in astro.config.mjs, so links and canonicals never hit a redirect.
+  if (clean === '/') return prefix === '' ? '/' : prefix;
   return `${prefix}${clean}`;
 }

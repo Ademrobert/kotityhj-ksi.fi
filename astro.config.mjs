@@ -16,6 +16,10 @@ import { rehypeTaskListA11y } from './src/lib/rehypeTaskListA11y.js';
 // tyhjennyspalvelu.fi at cutover time, no code change needed.
 export default defineConfig({
   site: `https://${process.env.PUBLIC_SITE_DOMAIN || 'kotityhjaksi.fi'}`,
+  // Canonical URLs (BaseHead/alternates.js) have no trailing slash, so the
+  // sitemap and the server must agree: /vaasa, never /vaasa/. Without this
+  // the sitemap listed /vaasa/ while every page declared /vaasa canonical.
+  trailingSlash: 'never',
   adapter: vercel({
     webAnalytics: { enabled: true },
   }),
@@ -61,5 +65,11 @@ export default defineConfig({
   // own <head> (src/components/BaseHead.astro), which is a complete and
   // valid hreflang implementation on its own — the sitemap only needs to
   // list URLs.
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      // Localized 404 pages are real routes (/sv/404, /en/404) but must not
+      // be submitted to Google.
+      filter: (page) => !/\/404\/?$/.test(page),
+    }),
+  ],
 });
