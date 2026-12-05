@@ -21,8 +21,8 @@ export const siteConfig = {
   domain: activeDomain,
   url: `https://${activeDomain}`,
 
-  phoneDisplay: '040 221 1124',
-  phoneHref: 'tel:+358402211124',
+  phoneDisplay: '045 852 5020',
+  phoneHref: 'tel:+358458525020',
 
   // WhatsApp number in international format, digits only (no +, no spaces).
   // Used by WhatsAppButton.astro (wa.me links). Change here if WhatsApp
