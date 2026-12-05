@@ -88,6 +88,9 @@ export const cityImages = {
   hanko: heroBoxes,
   salo: heroBoxes,
   kotka: heroBoxes,
+  seinajoki: heroBoxes,
+  kokkola: heroBoxes,
+  pietarsaari: heroBoxes,
 };
 
 // One representative cover image per blog category (reused across every

@@ -1364,7 +1364,7 @@ export const en = {
     items: [
       {
         q: 'Where in Finland do you operate?',
-        a: 'We serve over 10 cities across Finland — see Service areas on the homepage for the full list.',
+        a: 'We serve over 20 cities across Finland — see Service areas on the homepage for the full list.',
       },
       {
         q: 'How quickly do I get a quote?',

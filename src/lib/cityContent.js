@@ -31,7 +31,7 @@ export function composeCityContent(lang, city) {
   // Short nearby list for meta descriptions (keeps them under ~160 chars).
   const nearbyShort = city.nearby.slice(0, 2).join(lang === 'fi' ? ' ja ' : lang === 'sv' ? ' och ' : ' and ');
   const nearbyShortSuffix = hasNearby
-    ? (lang === 'fi' ? ` sekä ${nearbyShort}` : lang === 'sv' ? ` samt ${nearbyShort}` : ` plus ${nearbyShort}`)
+    ? (lang === 'fi' ? ` ja lähikunnissa (${city.nearby.slice(0, 2).join(', ')})` : lang === 'sv' ? ` samt ${nearbyShort}` : ` plus ${nearbyShort}`)
     : '';
   const cityGen = lang === 'fi' ? city.fi_genitive : cityName;
 

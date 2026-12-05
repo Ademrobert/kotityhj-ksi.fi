@@ -202,4 +202,40 @@ export const cityPhotoCredits = {
     license: { name: 'CC0', url: 'https://creativecommons.org/publicdomain/zero/1.0/' },
     sourceUrl: '',
   },
+  seinajoki: {
+    // Placeholder (our own stock photo, not a landmark) until a real
+    // seinajoki photo is supplied — alt text describes what the photo shows.
+    landmarkName: {
+      fi: 'Muuttolaatikoita tyhjennettävässä asunnossa',
+      sv: 'Flyttlådor i en bostad som töms',
+      en: 'Moving boxes in a home being cleared',
+    },
+    author: 'Kotityhjäksi',
+    license: { name: 'CC0', url: 'https://creativecommons.org/publicdomain/zero/1.0/' },
+    sourceUrl: '',
+  },
+  kokkola: {
+    // Placeholder (our own stock photo, not a landmark) until a real
+    // kokkola photo is supplied — alt text describes what the photo shows.
+    landmarkName: {
+      fi: 'Muuttolaatikoita tyhjennettävässä asunnossa',
+      sv: 'Flyttlådor i en bostad som töms',
+      en: 'Moving boxes in a home being cleared',
+    },
+    author: 'Kotityhjäksi',
+    license: { name: 'CC0', url: 'https://creativecommons.org/publicdomain/zero/1.0/' },
+    sourceUrl: '',
+  },
+  pietarsaari: {
+    // Placeholder (our own stock photo, not a landmark) until a real
+    // pietarsaari photo is supplied — alt text describes what the photo shows.
+    landmarkName: {
+      fi: 'Muuttolaatikoita tyhjennettävässä asunnossa',
+      sv: 'Flyttlådor i en bostad som töms',
+      en: 'Moving boxes in a home being cleared',
+    },
+    author: 'Kotityhjäksi',
+    license: { name: 'CC0', url: 'https://creativecommons.org/publicdomain/zero/1.0/' },
+    sourceUrl: '',
+  },
 };

@@ -1420,7 +1420,7 @@ export const fi = {
     items: [
       {
         q: 'Missä päin Suomea toimitte?',
-        a: 'Palvelemme yli 10 kaupungissa ympäri Suomen, katso tarkempi lista Palvelualueet-osiosta etusivulla.',
+        a: 'Palvelemme yli 20 paikkakunnalla ympäri Suomen, katso tarkempi lista Palvelualueet-osiosta etusivulla.',
       },
       {
         q: 'Kuinka nopeasti saan tarjouksen?',

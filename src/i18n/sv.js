@@ -1373,7 +1373,7 @@ export const sv = {
     items: [
       {
         q: 'Var i Finland verkar ni?',
-        a: 'Vi betjänar över 10 städer runt om i Finland, se Verksamhetsorter på startsidan för hela listan.',
+        a: 'Vi betjänar över 20 städer runt om i Finland, se Verksamhetsorter på startsidan för hela listan.',
       },
       {
         q: 'Hur snabbt får jag en offert?',

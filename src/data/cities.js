@@ -730,11 +730,11 @@ export const cities = [
       operationalContext: {
         fi: 'Vaasan kohteet vaihtelevat keskustan kerrostaloasunnoista lähialueiden omakoti- ja rivitaloihin. Työn käytännön järjestelyihin voivat vaikuttaa esimerkiksi kulkureitti, kerros, hissin käyttö, varastotilat sekä mahdollisuus päästä autolla lähelle sisäänkäyntiä.',
         sv: 'Objekten i Vasa varierar från höghuslägenheter i centrum till egnahemshus och radhus i närområdena. Det praktiska genomförandet kan påverkas av exempelvis tillträde, våningsplan, hiss, förråd och möjligheten att komma nära entrén med bil.',
-        en: 'Vaasa housing varies greatly - apartment buildings downtown, detached and row houses in surrounding areas. Access routes and entrances vary accordingly. For island properties, such as parts of Gerby, ferry access is an important consideration.',
+        en: 'Vaasa housing varies greatly - apartment buildings downtown, detached and row houses in surrounding areas. Access routes, floors, elevators and parking near the entrance affect how the work is arranged.',
       },
       storageDetails: {
-        fi: 'Vaasan asunnoissa on usein omia varastoja tai yhteisiä kellaritiloja. Jotkin alueet, erityisesti Sundomissa ja Huutoniemessä, voivat omata erilliset pihavarasto. Näiden sijainti ja saatavuus otetaan huomioon työn suunnittelussa.',
-        sv: 'Lägenheter i Vasa har ofta privata förråd eller gemensamma källaryta. Vissa områden, särskilt i Sundom och Huutoniemi, kan ha separata gårdsförråd. Deras plats och tillgänglighet beaktas vid arbetsplaneringen.',
+        fi: 'Vaasan asunnoissa on usein omia varastoja tai yhteisiä kellaritiloja. Joillakin alueilla, erityisesti Sundomissa ja Huutoniemessä, kiinteistöillä voi olla erillisiä pihavarastoja. Näiden sijainti ja saatavuus otetaan huomioon työn suunnittelussa.',
+        sv: 'Lägenheter i Vasa har ofta privata förråd eller gemensamma källarutrymmen. Vissa områden, särskilt i Sundom och Huutoniemi, kan ha separata gårdsförråd. Deras plats och tillgänglighet beaktas vid arbetsplaneringen.',
         en: 'Vaasa apartments typically have private storage or shared basement areas. Some areas, particularly in Sundom and Huutoniemi, may have separate yard storage. Location and accessibility are considered in job planning.',
       },
       remoteServiceIntro: {
@@ -744,7 +744,7 @@ export const cities = [
       },
       remoteServiceBody: {
         fi: 'Tyhjennys voidaan järjestää etänä. Sovitaan avainten luovutus, työn rajaus ja dokumentointi. Tämä palvelu soveltuu hyvin kuolinpesän osakkaille ja pesänhoitajille, joille etäisyys voi olla este.',
-        sv: 'Tömningen kan ordnas på distans. Nyckelöverlämnande, arbetets omfattning och dokumentation avtals. Denna tjänst är väl lämpad för dodsbodelägare och dödsboförvaltare för vilka avstånd kan vara ett hinder.',
+        sv: 'Tömningen kan ordnas på distans. Nyckelöverlämnande, arbetets omfattning och dokumentation avtals. Denna tjänst är väl lämpad för dödsbodelägare och dödsboförvaltare för vilka avstånd kan vara ett hinder.',
         en: 'Clearing can be arranged remotely. Key handover, work scope, and documentation are agreed. This service is ideal for estate shareholders and administrators for whom distance is a barrier.',
       },
       priceFactors: {
@@ -753,9 +753,147 @@ export const cities = [
         en: 'Pricing depends on property size, contents volume, storage availability, and waste management scope. Transport distances within and around Vaasa can affect the price. A quote is always provided in writing beforehand.',
       },
       nearbyAreasContext: {
-        fi: 'Palvelemme Vaasaa ja lähikuntia, kuten Mustasaarta, Laihtaa, Vöyriä ja Maalhtea. Palvelu näihin kuntiin on säännöllistä. Kuljetusmatkat otetaan huomioon aikataulussa ja kustannuksissa.',
+        fi: 'Palvelemme Vaasaa ja lähikuntia, kuten Mustasaarta, Laihiaa, Vöyriä ja Maalahtea. Palvelu näihin kuntiin on säännöllistä. Kuljetusmatkat otetaan huomioon aikataulussa ja kustannuksissa.',
         sv: 'Vi betjänar Vasa och närliggande kommuner som Mustasaari, Laihia, Vörå och Malax. Tjänsten till dessa kommuner är regelbunden. Transportavstånden beaktas i schemat och kostnaderna.',
         en: 'We serve Vaasa and nearby municipalities including Mustasaari, Laihia, Vörå, and Malax. Service to these municipalities is regular. Transport distances are factored into schedules and costs.',
+      },
+    },
+  },
+
+  {
+    key: 'seinajoki',
+    slug: { fi: 'seinajoki', sv: 'seinajoki', en: 'seinajoki' },
+    name: { fi: 'Seinäjoki', sv: 'Seinäjoki', en: 'Seinäjoki' },
+    fi_inessive: 'Seinäjoella',
+    fi_genitive: 'Seinäjoen',
+    fi_illative: 'Seinäjoelle',
+    fi_elative: 'Seinäjoelta',
+    waste: 'Lakeuden Etappi',
+    region: { fi: 'Etelä-Pohjanmaa', sv: 'Södra Österbotten', en: 'the South Ostrobothnia region' },
+    fi_regionInessive: 'Etelä-Pohjanmaalla',
+    // Core Seinäjoki range incl. Nurmo/Peräseinäjoki areas — verify against
+    // postinumero listings before relying on it for edge postcodes.
+    postcodeRange: [60100, 60800],
+    nearby: ['Lapua', 'Ilmajoki', 'Kurikka', 'Kauhava'],
+    neighborhoods: [
+      'Keskusta', 'Törnävä', 'Kasperi', 'Jouppi', 'Hyllykallio', 'Pajuluoma',
+      'Kärjenkoski', 'Nurmo', 'Ylistaro', 'Peräseinäjoki',
+    ],
+    enrichment: {
+      operationalContext: {
+        fi: 'Seinäjoella kohteet ovat usein omakoti- ja rivitaloja sekä keskustan ja Kasperin kerrostaloja. Omakotitaloissa tavaraa on tyypillisesti myös autotallissa, ulkorakennuksissa ja vintillä, mikä otetaan huomioon jo tarjousvaiheessa. Kerrostaloissa työhön vaikuttavat kerros, hissi ja pysäköinti lähelle porrasta.',
+        sv: 'I Seinäjoki är objekten ofta egnahems- och radhus samt höghus i centrum och Kasperi. I egnahemshus finns det ofta saker även i garage, uthus och på vinden, vilket beaktas redan i offerten. I höghus påverkas arbetet av våning, hiss och parkering nära trappan.',
+        en: 'In Seinäjoki, jobs are often detached and terraced houses as well as apartment buildings in the centre and Kasperi. Detached houses typically also have items in garages, outbuildings and attics, which we account for in the quote. In apartment buildings, the floor, lift and parking near the stairwell affect the work.',
+      },
+      remoteServiceIntro: {
+        fi: 'Asutko muualla kuin Seinäjoella?',
+        sv: 'Bor du inte i Seinäjoki?',
+        en: 'Not living in Seinäjoki?',
+      },
+      remoteServiceBody: {
+        fi: 'Moni Etelä-Pohjanmaan kuolinpesän osakas asuu pääkaupunkiseudulla tai ulkomailla. Hoidamme tyhjennyksen etänä: avainten luovutus, työn rajaus ja kuvat ennen ja jälkeen sovitaan etukäteen.',
+        sv: 'Många delägare i dödsbon i Södra Österbotten bor i huvudstadsregionen eller utomlands. Vi sköter tömningen på distans: nyckelöverlämning, arbetets omfattning och bilder före och efter avtalas i förväg.',
+        en: 'Many estate shareholders in South Ostrobothnia live in the capital region or abroad. We handle the clearing remotely: key handover, scope of work and before-and-after photos are agreed in advance.',
+      },
+      priceFactors: {
+        fi: 'Hintaan vaikuttavat kohteen koko, tavaramäärä, ulkorakennukset ja varastot sekä kierrätyksen ja jätehuollon määrä. Kuljetukset Seinäjoelta lähikuntiin sisältyvät tarjoukseen, ja hinta sovitaan aina kirjallisesti ennen työn aloittamista.',
+        sv: 'Priset påverkas av objektets storlek, mängden saker, uthus och förråd samt mängden återvinning och avfallshantering. Transporter från Seinäjoki till grannkommunerna ingår i offerten, och priset avtalas alltid skriftligt innan arbetet börjar.',
+        en: 'The price depends on the size of the property, the amount of contents, outbuildings and storage, and the volume of recycling and waste handling. Transport between Seinäjoki and nearby municipalities is included in the quote, and the price is always agreed in writing before work starts.',
+      },
+      nearbyAreasContext: {
+        fi: 'Palvelemme Seinäjoen lisäksi lähikuntia, kuten Lapuaa, Ilmajokea, Kurikkaa ja Kauhavaa.',
+        sv: 'Utöver Seinäjoki betjänar vi grannkommuner som Lappo, Ilmola, Kurikka och Kauhava.',
+        en: 'Besides Seinäjoki we serve nearby municipalities such as Lapua, Ilmajoki, Kurikka and Kauhava.',
+      },
+    },
+  },
+  {
+    key: 'kokkola',
+    slug: { fi: 'kokkola', sv: 'karleby', en: 'kokkola' },
+    name: { fi: 'Kokkola', sv: 'Karleby', en: 'Kokkola' },
+    fi_inessive: 'Kokkolassa',
+    fi_genitive: 'Kokkolan',
+    fi_illative: 'Kokkolaan',
+    fi_elative: 'Kokkolasta',
+    waste: 'Ekorosk',
+    region: { fi: 'Keski-Pohjanmaa', sv: 'Mellersta Österbotten', en: 'the Central Ostrobothnia region' },
+    fi_regionInessive: 'Keski-Pohjanmaalla',
+    postcodeRange: [67100, 67900],
+    nearby: ['Kruunupyy', 'Kannus', 'Kaustinen', 'Kalajoki'],
+    neighborhoods: [
+      'Keskusta', 'Neristan', 'Hakalahti', 'Koivuhaka', 'Mäntykangas', 'Rytikari',
+      'Ykspihlaja', 'Halkokari', 'Kaarlela', 'Kälviä', 'Lohtaja',
+    ],
+    enrichment: {
+      operationalContext: {
+        fi: 'Kokkolassa tyhjennettävät kohteet vaihtelevat Neristanin vanhoista puutaloista keskustan kerrostaloihin ja Kälviän ja Lohtajan omakotitaloihin. Vanhoissa puutaloissa kapeat portaat ja vintit vaikuttavat kantamiseen, maaseudun kohteissa taas ulkorakennukset ja pitkät pihamatkat.',
+        sv: 'I Karleby varierar objekten från de gamla trähusen i Neristan till höghus i centrum och egnahemshus i Kelviå och Lochteå. I gamla trähus påverkar smala trappor och vindar bärandet, på landsbygden i stället uthus och långa gårdsavstånd.',
+        en: 'In Kokkola, properties range from the old wooden houses of Neristan to apartment buildings in the centre and detached houses in Kälviä and Lohtaja. In old wooden houses, narrow stairs and attics affect the carrying; in rural properties, outbuildings and long yard distances do.',
+      },
+      remoteServiceIntro: {
+        fi: 'Asutko muualla kuin Kokkolassa?',
+        sv: 'Bor du inte i Karleby?',
+        en: 'Not living in Kokkola?',
+      },
+      remoteServiceBody: {
+        fi: 'Hoidamme Kokkolan kohteen tyhjennyksen myös silloin, kun omaiset asuvat muualla Suomessa tai ulkomailla. Avainten luovutus, työn rajaus ja valokuvat sovitaan etukäteen, ja palvelemme sekä suomeksi että ruotsiksi.',
+        sv: 'Vi tömmer objekt i Karleby även när de anhöriga bor på annat håll i Finland eller utomlands. Nyckelöverlämning, arbetets omfattning och fotografier avtalas i förväg, och vi betjänar både på svenska och finska.',
+        en: 'We clear properties in Kokkola even when relatives live elsewhere in Finland or abroad. Key handover, scope of work and photos are agreed in advance, and we serve customers in both Finnish and Swedish.',
+      },
+      priceFactors: {
+        fi: 'Hintaan vaikuttavat kohteen koko, tavaramäärä, portaat ja ulkorakennukset sekä kierrätyksen määrä. Kuljetukset Kokkolan sisällä ja lähikuntiin sisältyvät kirjalliseen tarjoukseen.',
+        sv: 'Priset påverkas av objektets storlek, mängden saker, trappor och uthus samt mängden återvinning. Transporter inom Karleby och till grannkommunerna ingår i den skriftliga offerten.',
+        en: 'The price depends on the size of the property, the amount of contents, stairs and outbuildings, and the volume of recycling. Transport within Kokkola and to nearby municipalities is included in the written quote.',
+      },
+      nearbyAreasContext: {
+        fi: 'Palvelemme Kokkolan lisäksi lähikuntia, kuten Kruunupyytä, Kannusta, Kaustista ja Kalajokea.',
+        sv: 'Utöver Karleby betjänar vi grannkommuner som Kronoby, Kannus, Kaustby och Kalajoki.',
+        en: 'Besides Kokkola we serve nearby municipalities such as Kruunupyy, Kannus, Kaustinen and Kalajoki.',
+      },
+    },
+  },
+  {
+    key: 'pietarsaari',
+    slug: { fi: 'pietarsaari', sv: 'jakobstad', en: 'pietarsaari' },
+    name: { fi: 'Pietarsaari', sv: 'Jakobstad', en: 'Pietarsaari' },
+    fi_inessive: 'Pietarsaaressa',
+    fi_genitive: 'Pietarsaaren',
+    fi_illative: 'Pietarsaareen',
+    fi_elative: 'Pietarsaaresta',
+    waste: 'Ekorosk',
+    region: { fi: 'Pohjanmaa', sv: 'Österbotten', en: 'the Ostrobothnia region' },
+    fi_regionInessive: 'Pohjanmaalla',
+    postcodeRange: [68600, 68690],
+    nearby: ['Pedersöre', 'Uusikaarlepyy', 'Luoto', 'Kruunupyy'],
+    neighborhoods: [
+      'Keskusta', 'Skata', 'Västermalm', 'Östermalm', 'Pirilö', 'Alholma',
+      'Mjölnarbacken', 'Fäboda',
+    ],
+    enrichment: {
+      operationalContext: {
+        fi: 'Pietarsaaren kohteet ovat usein Skatan ja keskustan vanhoja puutaloja, kerrostaloja sekä lähialueiden omakotitaloja ja kesämökkejä. Puutaloissa kapeat portaat, vintit ja pihapiirin ulkorakennukset vaikuttavat työn järjestelyihin. Palvelemme Pietarsaaressa sekä suomeksi että ruotsiksi.',
+        sv: 'Objekten i Jakobstad är ofta gamla trähus i Skata och centrum, höghus samt egnahemshus och sommarstugor i närområdet. I trähusen påverkar smala trappor, vindar och uthus på gården hur arbetet ordnas. Vi betjänar i Jakobstad både på svenska och finska.',
+        en: 'Properties in Pietarsaari (Jakobstad) are often old wooden houses in Skata and the centre, apartment buildings, and detached houses and summer cottages nearby. In wooden houses, narrow stairs, attics and outbuildings affect how the work is arranged. We serve customers in Pietarsaari in both Finnish and Swedish.',
+      },
+      remoteServiceIntro: {
+        fi: 'Asutko muualla kuin Pietarsaaressa?',
+        sv: 'Bor du inte i Jakobstad?',
+        en: 'Not living in Pietarsaari?',
+      },
+      remoteServiceBody: {
+        fi: 'Moni pietarsaarelaisen kuolinpesän osakas asuu Ruotsissa tai muualla Suomessa. Hoidamme tyhjennyksen etänä: avaimet, työn rajaus ja kuvat ennen ja jälkeen sovitaan etukäteen.',
+        sv: 'Många delägare i dödsbon i Jakobstad bor i Sverige eller på annat håll i Finland. Vi sköter tömningen på distans: nycklar, arbetets omfattning och bilder före och efter avtalas i förväg.',
+        en: 'Many estate shareholders in Pietarsaari live in Sweden or elsewhere in Finland. We handle the clearing remotely: keys, scope of work and before-and-after photos are agreed in advance.',
+      },
+      priceFactors: {
+        fi: 'Hintaan vaikuttavat kohteen koko, tavaramäärä, portaat ja ulkorakennukset sekä kierrätyksen ja jätehuollon määrä. Kuljetukset Pietarsaaresta lähikuntiin sisältyvät kirjalliseen tarjoukseen.',
+        sv: 'Priset påverkas av objektets storlek, mängden saker, trappor och uthus samt mängden återvinning och avfallshantering. Transporter från Jakobstad till grannkommunerna ingår i den skriftliga offerten.',
+        en: 'The price depends on the size of the property, the amount of contents, stairs and outbuildings, and the volume of recycling and waste handling. Transport between Pietarsaari and nearby municipalities is included in the written quote.',
+      },
+      nearbyAreasContext: {
+        fi: 'Palvelemme Pietarsaaren lisäksi lähikuntia, kuten Pedersöreä, Uuttakaarlepyytä, Luotoa ja Kruunupyytä.',
+        sv: 'Utöver Jakobstad betjänar vi grannkommuner som Pedersöre, Nykarleby, Larsmo och Kronoby.',
+        en: 'Besides Pietarsaari we serve nearby municipalities such as Pedersöre, Uusikaarlepyy (Nykarleby), Luoto (Larsmo) and Kruunupyy (Kronoby).',
       },
     },
   },
