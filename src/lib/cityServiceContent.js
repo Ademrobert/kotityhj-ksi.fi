@@ -42,7 +42,9 @@ export function composeCityServiceContent(lang, city, service) {
   // city page's own FAQ, so a visitor bouncing between the two sees
   // consistent answers) + this service's own FAQ (already real and
   // service-specific, from src/data/services.js).
-  const localFaq = tpl.faq.map((item) => ({ q: t(item.q, vars), a: t(item.a, vars) }));
+  const localFaq = tpl.faq
+    .filter((item) => city.nearby.length > 0 || !item.q.includes('{nearbyFirst}'))
+    .map((item) => ({ q: t(item.q, vars), a: t(item.a, vars) }));
   const faq = [...localFaq, ...serviceContent.faq];
 
   return {

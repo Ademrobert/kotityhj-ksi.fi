@@ -48,6 +48,18 @@ export const cities = [
       'Kallio', 'Töölö', 'Punavuori', 'Kamppi', 'Lauttasaari', 'Munkkiniemi',
       'Herttoniemi', 'Malmi', 'Vuosaari', 'Itäkeskus', 'Kontula', 'Pasila', 'Laajasalo',
     ],
+    // Finnish-only city copy (sv/en sections stay hidden until written).
+    enrichment: {
+      operationalContext: {
+        fi: 'Helsingissä tyhjennettävä koti on useimmiten kerrostaloasunto – Kalliossa, Töölössä ja Punavuoressa usein ilman hissiä, Vuosaaressa ja Itäkeskuksessa pihan perällä. Kantoreitti ja pysäköinti sovitaan etukäteen, jotta työ sujuu ripeästi.',
+      },
+      priceFactors: {
+        fi: 'Helsingissä hintaan vaikuttavat eniten tavaramäärä, kerros ja hissi sekä se, saadaanko auto oven eteen. Kaikki lasketaan yhteen kiinteäksi hinnaksi ennen aloitusta.',
+      },
+      nearbyAreasContext: {
+        fi: 'Helsingin lisäksi tyhjennämme koteja Vantaalla, Keravalla, Kauniaisissa ja Sipoossa.',
+      },
+    },
   },
   {
     key: 'espoo',
@@ -68,6 +80,18 @@ export const cities = [
       'Tapiola', 'Leppävaara', 'Matinkylä', 'Espoonlahti', 'Otaniemi',
       'Niittykumpu', 'Kivenlahti', 'Kauklahti', 'Suvela', 'Soukka', 'Kilo', 'Karakallio',
     ],
+    // Finnish-only city copy (sv/en sections stay hidden until written).
+    enrichment: {
+      operationalContext: {
+        fi: 'Espoossa tyhjennämme sekä Tapiolan ja Leppävaaran kerrostaloja että Espoonlahden, Kauklahden ja Soukan omakoti- ja rivitaloja. Pientaloissa tavaraa on usein myös autotallissa, kellarissa ja pihavarastossa.',
+      },
+      priceFactors: {
+        fi: 'Hinta riippuu tavaramäärästä, kodin koosta ja siitä, montako varastoa ja ulkorakennusta tyhjennetään. Saat kiinteän hinnan ennen aloitusta.',
+      },
+      nearbyAreasContext: {
+        fi: 'Espoon lisäksi tyhjennämme koteja Kauniaisissa, Kirkkonummella ja Vihdissä.',
+      },
+    },
   },
   {
     key: 'tampere',
@@ -91,32 +115,32 @@ export const cities = [
     // Enrichment content for SEO (language-specific templates in i18n files)
     enrichment: {
       operationalContext: {
-        fi: 'Keskustan kerrostalokohteissa työn laajuuteen vaikuttavat usein kulkureitti, hissin käyttö ja mahdollisuus pysäköidä auto lähelle sisäänkäyntiä. Omakotitaloissa tavaraa voi puolestaan olla useassa kerroksessa, autotallissa tai erillisessä varastossa.',
+        fi: 'Tampereella tyhjennämme kaikkea keskustan ja Kalevan kerrostaloista Hervannan vuokra-asuntoihin ja Tesoman omakotitaloihin. Kerrostaloissa ratkaisevat hissi ja auton pysäköinti oven eteen, omakotitaloissa autotallit, kellarit ja pihavarastot.',
         sv: 'I centrum bostadshusen påverkar arbetets omfattning ofta gångvägen, hissanvändningen och möjligheten att parkera bilen nära entrén. I fristående hus kan det finnas möbler och saker i flera våningar, garaget eller ett separat förråd.',
         en: 'In central apartment buildings, the work scope is often affected by the access route, elevator availability, and parking distance. In detached houses, items may be spread across multiple floors, a garage, or a separate storage building.',
       },
       storageDetails: {
-        fi: 'Asuntokohteissa on usein kellaritiloja tai kattotiloissa olevia erillisiä varastoja, joissa voi olla säilytettäviä esineitä. Näiden käsittely sovitaan etukäteen tarjouksessa.',
+        fi: 'Monessa tamperelaisessa taloyhtiössä on kellari- tai vinttikomeroita, jotka unohtuvat helposti. Kerro niistä tarjousvaiheessa, niin ne tyhjennetään samalla kertaa.',
         sv: 'Bostäder har ofta källarförråd eller vind-utrymmen med separata möbler eller objekt som ska bevaras. Hanteringen av dessa avtalas i förväg i offerten.',
         en: 'Apartments often have basement storage or attic spaces with separate items or belongings to preserve. These are handled according to the quote.',
       },
       remoteServiceIntro: {
-        fi: 'Asutko toisella paikkakunnalla tai ulkomailla?',
+        fi: 'Asutko muualla kuin Tampereella?',
         sv: 'Bor du på annan ort eller utomlands?',
         en: 'Living elsewhere in Finland or abroad?',
       },
       remoteServiceBody: {
-        fi: 'Kohteen tyhjennys voidaan usein järjestää ilman, että tilaajan tarvitsee olla paikalla työn aikana. Etukäteen sovitaan avainten luovutus, työn rajaus, säilytettävät tavarat ja tarvittava dokumentointi. Tämä sopii erityisesti kuolinpesän osakkaille, jotka asuvat toisella paikkakunnalla tai ulkomailla.',
+        fi: 'Avaimet voi lähettää postitse tai jättää sovittuun paikkaan, ja säästettävät tavarat kirjataan etukäteen. Saat kuvat ennen ja jälkeen – sinun ei tarvitse matkustaa paikalle.',
         sv: 'Lokalens tömning kan ofta genomföras utan att uppdragsgivaren behöver närvara under arbetets gång. Nyckkelöverlämnande, arbetets omfattning, föremål att spara och nödvändig dokumentation avtals i förväg. Detta passar särskilt väl för dödsbodelägare som bor på annan ort eller utomlands.',
         en: 'Property clearing can often be arranged without you needing to be present during the work. Key handover, work scope, items to preserve, and necessary documentation are agreed in advance. This is especially suitable for estate shareholders living in other cities or abroad.',
       },
       priceFactors: {
-        fi: 'Tarkka hinta riippuu aina kohteesta. Vaikuttavia tekijöitä ovat esimerkiksi asunnon tai tilan koko, tavaramäärä, kerrosluku, hissin saatavuus, kuljettavien tavaroiden paino ja määrä, varastotilojen olemassaolo, sekä tarvittava jätteenkäsittely ja kierrätys. Suuret huonekalut ja liikkumisen vaikeus voivat myös vaikuttaa hintaan.',
+        fi: 'Hintaan vaikuttavat tavaramäärä, asunnon koko, kerros, hissi ja varastojen määrä sekä se, kuinka paljon tavarasta menee kierrätykseen. Kaikki lasketaan yhteen kiinteäksi hinnaksi ennen aloitusta.',
         sv: 'Det exakta priset beror alltid på objektet. Faktorer som påverkar priset inkluderar lägenhetens eller lokalens storlek, mängden möbler, antal våningar, tillgång till hiss, vikt och mängd möbler att bära, förekomsten av förrådsytor, samt nödvändig avfallshantering och återvinning. Stora möbler och svåra transportvägar kan också påverka priset.',
         en: 'The exact price always depends on the property. Factors include the size of the apartment or space, amount of contents, number of floors, elevator availability, weight and quantity of items to move, storage rooms, and required waste handling and recycling. Large furniture and difficult access can also affect the price.',
       },
       nearbyAreasContext: {
-        fi: 'Palvelemme Tampereella ja lähialueilla. Lähikunnissa, kuten Ylöjärvellä, Nokialla ja Kangasalla, toteutetaan kohteita säännöllisesti. Etäisyys ei ole este - mahdolliset kuljetus- ja muut työn kulut sisällytetään aina selkeään tarjoukseen.',
+        fi: 'Tampereen lisäksi tyhjennämme koteja säännöllisesti Ylöjärvellä, Nokialla, Kangasalla ja Pirkkalassa. Matkat sisältyvät hintaan.',
         sv: 'Vi betjänar Tammerfors och närliggande områden. I närliggande kommuner som Ylöjärvi, Nokia och Kangasala utför vi regelbundna uppdrag. Avstånd är inget hinder - eventuella transport- och andra arbetskostnader ingår alltid i det klara erbjudandet.',
         en: 'We serve Tampere and surrounding areas. In nearby municipalities like Ylöjärvi, Nokia, and Kangasala, we regularly carry out jobs. Distance is not a barrier - any transportation and other work costs are always included in the clear quote.',
       },
@@ -141,6 +165,18 @@ export const cities = [
       'Tikkurila', 'Myyrmäki', 'Koivukylä', 'Hakunila', 'Martinlaakso', 'Korso',
       'Aviapolis', 'Länsimäki', 'Kivistö', 'Rekola',
     ],
+    // Finnish-only city copy (sv/en sections stay hidden until written).
+    enrichment: {
+      operationalContext: {
+        fi: 'Vantaalla kohteet ovat usein Tikkurilan ja Myyrmäen kerrostaloja sekä Hakunilan, Korson ja Martinlaakson rivi- ja omakotitaloja. Pientaloissa tyhjennettävää on yleensä myös autotallissa ja varastossa.',
+      },
+      priceFactors: {
+        fi: 'Hintaan vaikuttavat tavaramäärä, kodin koko, kerros ja hissi sekä varastojen määrä. Kiinteä hinta sisältää kuljetukset ja jätemaksut.',
+      },
+      nearbyAreasContext: {
+        fi: 'Vantaan lisäksi tyhjennämme koteja Keravalla, Tuusulassa ja Sipoossa.',
+      },
+    },
   },
   {
     key: 'oulu',
@@ -161,6 +197,18 @@ export const cities = [
       'Tuira', 'Kaijonharju', 'Höyhtyä', 'Kaukovainio', 'Rajakylä', 'Haukipudas',
       'Kiiminki', 'Oulunsalo', 'Puolivälinkangas', 'Myllyoja',
     ],
+    // Finnish-only city copy (sv/en sections stay hidden until written).
+    enrichment: {
+      operationalContext: {
+        fi: 'Oulussa tyhjennämme keskustan kerrostaloja sekä Kaakkurin, Kaukovainion ja Haukiputaan omakotitaloja. Omakotitaloissa tavaraa on usein myös autotallissa, saunassa ja pihavarastossa.',
+      },
+      priceFactors: {
+        fi: 'Hinta riippuu tavaramäärästä, kodin koosta ja ulkorakennuksista. Matkat Oulun sisällä ja lähikuntiin sisältyvät kiinteään hintaan.',
+      },
+      nearbyAreasContext: {
+        fi: 'Oulun lisäksi tyhjennämme koteja Kempeleessä, Kiimingissä, Limingassa ja Muhoksella.',
+      },
+    },
   },
   {
     key: 'turku',
@@ -183,32 +231,32 @@ export const cities = [
     ],
     enrichment: {
       operationalContext: {
-        fi: 'Turun keskustan vanhemmissa kerrostaloissa porraskäytävä, hissin puuttuminen ja etäisyys lastauspaikkaan voivat vaikuttaa työn järjestelyyn. Muissa kohteissa esimerkiksi kulkureitti, varastotilat ja mahdollisuus päästä autolla lähelle sisäänkäyntiä vaikuttavat käytännön toteutukseen.',
+        fi: 'Turun keskustan ja Port Arthurin vanhoissa kerrostaloissa hissiä ei aina ole ja portaikot ovat kapeita, joten kantoreitti suunnitellaan etukäteen. Uudemmissa taloissa ja Varissuon, Runosmäen tai Hirvensalon pientaloissa tavaraa on usein myös autotallissa ja varastoissa.',
         sv: 'I gamla Åbo centrum kan trapporna, frånvaro av hiss och avstånd till lastningsplats påverka arbetsarrangemangen. I andra objekt påverkar gångvägen, förrådsutrymmena och möjligheten att komma nära entrén med bil det praktiska genomförandet.',
         en: 'In older Turku downtown buildings, stairs, lack of elevators, and distance to loading areas can affect work arrangements. In other properties, access routes, storage spaces, and parking near entrances affect practical implementation.',
       },
       storageDetails: {
-        fi: 'Monissa vanhoissa kohteissa on pieni peruskellari tai ei ollenkaan. Uudemmat kerrostalot voivat omata niin sanotut varasto-osakkeet tai yhteiset varastotilat. Näiden sijainti ja saatavuus vaikuttavat työn suunnitteluun.',
+        fi: 'Vanhoissa taloissa kellaritilat ovat usein pieniä, uudemmissa taloyhtiöissä on erilliset varastokopit. Kaikki tilat käydään läpi samalla tyhjennyksellä.',
         sv: 'Många gamla objekt har ett litet källarförråd eller ingen alls. Nyare flerfamiljshus kan ha så kallade förrådsandelar eller gemensamma förrådsytor. Deras plats och tillgänglighet påverkar arbetsplaneringen.',
         en: 'Many older buildings have minimal basement storage or none at all. Newer apartment buildings may have dedicated storage units or shared storage spaces. Their location and accessibility affect job planning.',
       },
       remoteServiceIntro: {
-        fi: 'Asutko Turun ulkopuolella tai ulkomailla?',
+        fi: 'Asutko muualla kuin Turussa?',
         sv: 'Bor du utanför Åbo eller utomlands?',
         en: 'Living outside Turku or abroad?',
       },
       remoteServiceBody: {
-        fi: 'Kuolinpesän tai asunnon tyhjennys voidaan järjestää myös etänä. Tärkeää on sovittu dokumentointi, kuvaus työn eri vaiheista ja avainten luovutuksen järjestelyt. Olemme asianmukainen kumppani pesänhoitajille ja lakitoimistoille.',
+        fi: 'Avaimet voi lähettää postitse tai jättää sovittuun paikkaan, ja säästettävät tavarat kirjataan etukäteen. Saat kuvat ennen ja jälkeen – sinun ei tarvitse matkustaa paikalle.',
         sv: 'En dödsbo eller lägenhetstömning kan också ordnas på distans. Det är viktigt med avtalad dokumentation, bildrapportering under arbetets olika stadier och arrangemang för nyckelöverlämnande. Vi är lämpliga partners för dödsboförvaltare och juridiska firmor.',
         en: 'Estate or apartment clearing can also be arranged remotely. What matters is agreed documentation, photo reports at different stages, and key handover arrangements. We are a suitable partner for estate administrators and law firms.',
       },
       priceFactors: {
-        fi: 'Hinta muodostuu kohteen koon, sisällön määrän, kuljetusetäisyyden, tarvittavien varastotilojen ja jätteenkäsittelyn perusteella. Turun sisällä vaihtelevat kuljetusmatkat voivat vaikuttaa hinnoitteluun. Selkeä tarjous annetaan ennen työn aloitusta.',
+        fi: 'Hinta muodostuu tavaramäärästä, kodin koosta, kantomatkasta ja kierrätyksen määrästä. Saat kiinteän kokonaishinnan, johon kuljetukset ja jätemaksut on laskettu mukaan.',
         sv: 'Priset beräknas utifrån objektets storlek, mängden innehål, transportavståndet, nödvändiga förrådsytor och avfallshantering. Varierande transportavstånd inom Åbo kan påverka prissättningen. Ett tydligt erbjudande ges innan arbetet börjar.',
         en: 'Pricing is based on property size, contents volume, transport distance, required storage, and waste management. Varying transport distances within Turku can affect pricing. A clear quote is provided before work begins.',
       },
       nearbyAreasContext: {
-        fi: 'Palvelemme Turkkua ja ympäryskuntia. Naantali, Parainen ja Masku ovat säännöllisiä kohteita. Saarella sijaitseville kohteille tarvitaan lauttayhteyksiä, jotka otetaan huomioon aikataulussa ja kustannuksissa.',
+        fi: 'Turun lisäksi tyhjennämme koteja Naantalissa, Paraisilla ja Maskussa. Saaristokohteiden aikataulu sovitaan yhteysalusten ja lauttojen mukaan.',
         sv: 'Vi betjänar Åbo och omkringliggande kommuner. Nådendal, Pargas och Masku är regelbundna objekt. För objekt på öar krävs färjeanslutningar som beaktas i tidsplaner och kostnader.',
         en: 'We serve Turku and surrounding municipalities. Naantali, Parainen, and Masku are regular jobs. For island properties, ferry connections are factored into schedules and costs.',
       },
@@ -233,6 +281,18 @@ export const cities = [
       'Kuokkala', 'Kortepohja', 'Palokka', 'Vaajakoski', 'Säynätsalo',
       'Keljo', 'Lohikoski', 'Kypärämäki', 'Halssila',
     ],
+    // Finnish-only city copy (sv/en sections stay hidden until written).
+    enrichment: {
+      operationalContext: {
+        fi: 'Jyväskylässä tyhjennämme keskustan ja Kortepohjan kerrostaloja sekä Palokan, Vaajakosken ja Keljon omakotitaloja. Mäkinen maasto ja rinneportaat vaikuttavat joskus kantoreittiin.',
+      },
+      priceFactors: {
+        fi: 'Hintaan vaikuttavat tavaramäärä, kerros, hissi ja kantomatka sekä kierrätyksen määrä. Kiinteä hinta sovitaan ennen aloitusta.',
+      },
+      nearbyAreasContext: {
+        fi: 'Jyväskylän lisäksi tyhjennämme koteja Muuramessa, Laukaassa ja Uuraisilla.',
+      },
+    },
   },
   {
     key: 'lahti',
@@ -253,6 +313,18 @@ export const cities = [
       'Laune', 'Ahtiala', 'Mukkula', 'Jalkaranta', 'Kariniemi', 'Metsäkangas',
       'Nastola', 'Kivimaa', 'Möysä',
     ],
+    // Finnish-only city copy (sv/en sections stay hidden until written).
+    enrichment: {
+      operationalContext: {
+        fi: 'Lahdessa tyhjennämme keskustan ja Kiveriön kerrostaloja sekä Mukkulan, Jalkarannan ja Renkomäen omakotitaloja. Pientaloissa tavaraa on usein useassa kerroksessa ja autotallissa.',
+      },
+      priceFactors: {
+        fi: 'Hinta riippuu tavaramäärästä, kodin koosta, kerroksesta ja varastoista. Kiinteä hinta sisältää kuljetukset ja kierrätyksen.',
+      },
+      nearbyAreasContext: {
+        fi: 'Lahden lisäksi tyhjennämme koteja Hollolassa, Nastolassa ja Orimattilassa.',
+      },
+    },
   },
   {
     key: 'kuopio',
@@ -275,32 +347,32 @@ export const cities = [
     ],
     enrichment: {
       operationalContext: {
-        fi: 'Kuopion kerrostaloissa työn laajuuteen vaikuttavat usein kulkureitti, hissin käyttö ja mahdollisuus pysäköidä auto lähelle sisäänkäyntiä. Omakotitaloissa tavaraa voi olla useassa kerroksessa, autotallissa tai erillisessä varastossa. Järven rantaviivoilla sijaitsevissa kohteissa pääsy ja logistiikka voivat vaatia erityistä suunnittelua.',
+        fi: 'Kuopiossa kohteet vaihtelevat keskustan ja Niiralan kerrostaloista Petosen ja Saaristokaupungin omakotitaloihin. Järvenrantakohteissa kulkureitti ja pihan koko vaikuttavat siihen, kuinka lähelle autolla pääsee.',
         sv: 'I Kuopio flerfamiljshus påverkar arbetets omfattning ofta gångvägen, hissanvändningen och möjligheten att parkera bilen nära entrén. I fristående hus kan möbler och saker finnas i flera våningar, garaget eller ett separat förråd. I objekt vid sjöstranden kan tillträde och logistik kräva särskild planering.',
         en: 'In Kuopio apartment buildings, the work scope is often affected by access routes, elevator availability, and parking proximity. In detached houses, items may be in multiple floors, garages, or separate storage. Properties on lakefront may require special access and logistics planning.',
       },
       storageDetails: {
-        fi: 'Kuopion asunnoissa on usein kellaritiloja tai osakkaille kuuluvia varastoja. Omakotitaloissa erillisiä varastoja, autotalleja tai ulkovarastoja voi olla. Näiden sijainti ja saatavuus otetaan huomioon työn suunnittelussa.',
+        fi: 'Kerrostaloissa on yleensä kellari- tai vinttivarasto, omakotitaloissa lisäksi autotalli ja pihavarasto. Kerro kaikista tiloista etukäteen, niin ne huomioidaan hinnassa.',
         sv: 'Lägenheter i Kuopio har ofta källarförråd eller förrådsandelar för hyresgäster. Fristående hus kan ha separata förråd, garage eller uthusförråd. Deras plats och tillgänglighet beaktas vid arbetsplaneringen.',
         en: 'Apartments in Kuopio often have basement storage or tenant storage units. Detached houses may have separate storage, garages, or yard storage. Their location and accessibility are considered in job planning.',
       },
       remoteServiceIntro: {
-        fi: 'Asutko Kuopion ulkopuolella tai ulkomailla?',
+        fi: 'Asutko muualla kuin Kuopiossa?',
         sv: 'Bor du utanför Kuopio eller utomlands?',
         en: 'Living outside Kuopio or abroad?',
       },
       remoteServiceBody: {
-        fi: 'Kuolinpesän tai asunnon tyhjennys voidaan järjestää myös etänä. Tärkeää on sovittu dokumentointi, kuvaus työn eri vaiheista ja avainten luovutuksen järjestelyt. Olemme sopiva kumppani pesänhoitajille ja lakitoimistoille.',
+        fi: 'Avaimet voi lähettää postitse tai jättää sovittuun paikkaan, ja säästettävät tavarat kirjataan etukäteen. Saat kuvat ennen ja jälkeen – sinun ei tarvitse matkustaa paikalle.',
         sv: 'En dödsbo eller lägenhetstömning kan också ordnas på distans. Det är viktigt med avtalad dokumentation, fotodokumentation under arbetets olika stadier och arrangemang för nyckelöverlämnande. Vi är lämpliga partners för dödsboförvaltare och juridiska firmor.',
         en: 'Estate or apartment clearing can also be arranged remotely. What matters is agreed documentation, photo reports at different stages, and key handover arrangements. We are a suitable partner for estate administrators and law firms.',
       },
       priceFactors: {
-        fi: 'Tarkka hinta riippuu kohteen koosta, sisällön määrästä, kerrosluvusta, hissin saatavuudesta ja jätteenkäsittelyn laajuudesta. Kuopion sisällä vaihtelevat kuljetusmatkat voivat vaikuttaa hinnoitteluun. Selkeä tarjous annetaan ennen työn aloitusta.',
+        fi: 'Hintaan vaikuttavat tavaramäärä, kerros ja hissi, varastojen määrä ja se, kuinka paljon tavarasta kierrätetään. Kiinteä hinta sovitaan aina ennen aloitusta.',
         sv: 'Det exakta priset beror på objektets storlek, innehållets mängd, antal våningar, tillgång till hiss och omfattningen av avfallshantering. Varierande transportavstånden inom Kuopio kan påverka prissättningen. Ett tydligt erbjudande ges innan arbetet börjar.',
         en: 'The exact price depends on property size, contents volume, number of floors, elevator availability, and waste management scope. Varying transport distances within Kuopio can affect pricing. A clear quote is provided before work begins.',
       },
       nearbyAreasContext: {
-        fi: 'Palvelemme Kuopiota ja lähialueita. Siilinjärvellä ja Suonenjoen alueella toteutetaan kohteita säännöllisesti. Etäisyys ei ole este - mahdolliset kuljetus- ja muut työn kulut sisällytetään aina selkeään tarjoukseen.',
+        fi: 'Kuopion lisäksi tyhjennämme koteja Siilinjärvellä ja Suonenjoella. Matkat sisältyvät kiinteään hintaan.',
         sv: 'Vi betjänar Kuopio och närliggande områden. I Siilinjärvi och Suonenjoki-området utför vi regelbundna uppdrag. Avstånd är inget hinder - eventuella transport- och andra arbetskostnader ingår alltid i det klara erbjudandet.',
         en: 'We serve Kuopio and surrounding areas. In Siilinjärvi and the Suonenjoki area, we regularly carry out jobs. Distance is not a barrier - any transportation and other work costs are always included in the clear quote.',
       },
@@ -328,32 +400,32 @@ export const cities = [
     hasServicePages: false,
     enrichment: {
       operationalContext: {
-        fi: 'Joensuun kerrostaloissa työn laajuuteen vaikuttavat usein kulkureitti, hissin käyttö ja mahdollisuus pysäköidä auto lähelle sisäänkäyntiä. Omakotitaloissa ja vapaa-ajan asunnoissa tavaraa voi olla useassa kerroksessa, autotallissa tai erillisessä varastossa.',
+        fi: 'Joensuussa tyhjennämme keskustan kerrostaloja, Niinivaaran ja Rantakylän asuntoja sekä ympäristön omakotitaloja ja mökkejä. Omakotitaloissa tavaraa on usein useassa kerroksessa ja ulkorakennuksissa.',
         sv: 'I Joensuus flerfamiljshus påverkar arbetets omfattning ofta gångvägen, hissanvändningen och möjligheten att parkera bilen nära entrén. I fristående hus och fritidsbostäder kan möbler och saker finnas i flera våningar, garaget eller ett separat förråd.',
         en: 'In Joensuu apartment buildings, the work scope is often affected by access routes, elevator availability, and parking proximity. In detached houses and cottages, items may be spread across multiple floors, garages, or separate storage buildings.',
       },
       storageDetails: {
-        fi: 'Asuntokohteissa on usein kellaritiloja tai pienempiä varastoja, joissa voi olla säilytettäviä esineitä. Näiden käsittely sovitaan etukäteen tarjouksessa.',
+        fi: 'Kerrostaloasunnoissa on tavallisesti kellarikomero, omakotitaloissa lisäksi autotalli ja liiteri. Ne tyhjennetään samalla käynnillä.',
         sv: 'Bostäder har ofta källarförråd eller mindre förrådsytor med föremål som ska bevaras. Hanteringen av dessa avtalas på förhand i offerten.',
         en: 'Apartments often have basement storage or smaller storage spaces with items to preserve. These are handled according to the agreed quote.',
       },
       remoteServiceIntro: {
-        fi: 'Asutko toisella paikkakunnalla tai ulkomailla?',
+        fi: 'Asutko muualla kuin Joensuussa?',
         sv: 'Bor du på annan ort eller utomlands?',
         en: 'Living elsewhere or abroad?',
       },
       remoteServiceBody: {
-        fi: 'Kohteen tyhjennys voidaan usein järjestää ilman, että tilaajan tarvitsee olla paikalla työn aikana. Etukäteen sovitaan avainten luovutus, työn rajaus, säilytettävät tavarat ja tarvittava dokumentointi.',
+        fi: 'Avaimet voi lähettää postitse tai jättää sovittuun paikkaan, ja säästettävät tavarat kirjataan etukäteen. Saat kuvat ennen ja jälkeen – sinun ei tarvitse matkustaa paikalle.',
         sv: 'Lokalens tömning kan ofta genomföras utan att uppdragsgivaren behöver närvara under arbetets gång. Nyckelöverlämnande, arbetets omfattning, föremål att spara och nödvändig dokumentation avtals på förhand.',
         en: 'Property clearing can often be arranged without you needing to be present during the work. Key handover, work scope, items to preserve, and necessary documentation are agreed in advance.',
       },
       priceFactors: {
-        fi: 'Tarkka hinta riippuu aina kohteesta. Vaikuttavia tekijöitä ovat esimerkiksi asunnon tai tilan koko, tavaramäärä, kerrosluku, hissin saatavuus, kuljettavien tavaroiden paino ja määrä, varastotilojen olemassaolo, sekä tarvittava jätteenkäsittely ja kierrätys.',
+        fi: 'Hinta riippuu tavaramäärästä, kodin koosta, ulkorakennuksista ja kierrätyksen määrästä. Saat yhden kiinteän hinnan ennen työn alkua.',
         sv: 'Det exakta priset beror alltid på objektet. Faktorer som påverkar priset inkluderar lägenhetens eller lokalens storlek, mängden möbler, antal våningar, tillgång till hiss, vikt och mängd möbler att bära, förekomsten av förrådsytor, samt nödvändig avfallshantering och återvinning.',
         en: 'The exact price always depends on the property. Factors include the size of the apartment or space, amount of contents, number of floors, elevator availability, weight and quantity of items to move, storage rooms, and required waste handling and recycling.',
       },
       nearbyAreasContext: {
-        fi: 'Palvelemme Joensuuta ja lähialueita. Lähikunnissa, kuten Kontiolahdella, Liperissä ja Outokummussa, toteutetaan kohteita säännöllisesti. Etäisyys ei ole este - mahdolliset kuljetus- ja muut työn kulut sisällytetään aina selkeään tarjoukseen.',
+        fi: 'Joensuun lisäksi teemme töitä Kontiolahdella, Liperissä, Outokummussa ja muissa lähikunnissa. Matkat lasketaan mukaan hintaan.',
         sv: 'Vi betjänar Joensuu och närliggande områden. I närliggande kommuner som Kontiolahti, Liperi och Outokumpu utför vi regelbundna uppdrag. Avstånd är inget hinder - eventuella transport- och andra arbetskostnader ingår alltid i det klara erbjudandet.',
         en: 'We serve Joensuu and surrounding areas. In nearby municipalities like Kontiolahti, Liperi, and Outokumpu, we regularly carry out jobs. Distance is not a barrier - any transportation and other work costs are always included in the clear quote.',
       },
@@ -378,32 +450,32 @@ export const cities = [
     hasServicePages: false,
     enrichment: {
       operationalContext: {
-        fi: 'Savonlinnan kohteissa vaihtelevat rakentamisen vaiheet ja omistussuhteet. Keskustan vanhoissa rakennuksissa porraskäytävä ja etäisyydet voivat vaikuttaa logistiikkaan. Rantatonteilla ja vapaa-ajan asunnoissa erityisesti kulkureitti ja mahdolliset erillisten rakennusten tyhjennys ovat oleellisia tekijöitä.',
+        fi: 'Savonlinnassa tyhjennettävänä on usein keskustan asuntoja, omakotitaloja ja rantamökkejä. Vanhoissa taloissa portaikot ovat kapeita, ja rantatonteilla tavaraa on usein saunassa, aitassa ja venevajassa.',
         sv: 'I Savonlinnas objekt varierar byggnationsstadium och ägandeförhållanden. I gamla centrumhus kan trappor och avstånd påverka logistiken. På strandtomter och fritidsbostäder är särskilt tillträde och möjliga tömningar av separata byggnader väsentliga faktorer.',
         en: 'In Savonlinna properties, building stages and ownership structures vary. In older downtown buildings, stairs and distances can affect logistics. On waterfront properties and cottages, access routes and clearing of separate buildings are particularly important factors.',
       },
       storageDetails: {
-        fi: 'Savonlinnan asunnot ja vapaa-ajan kiinteistöt voivat omata kellari-, ullakko- tai erillistä varastotilaa. Myös ulkorakennukset, kuten vanhoja varastoja tai pujakoita, voivat sisältää säilytettäviä tai poistettavia tavaroita.',
+        fi: 'Ulkorakennukset, kuten liiterit ja aitat, sisältävät usein vuosikymmenten tavarat. Sovitaan etukäteen, mitkä rakennukset tyhjennetään.',
         sv: 'Savonlinnas bostäder och fritidsfastigheter kan ha källar-, vind- eller separat förrådsyta. Även uthus som gamla magasin eller förråd kan innehålla föremål som ska sparas eller avlägsnas.',
         en: 'Savonlinna homes and cottages may have basement, attic, or separate storage spaces. Outbuildings such as old storage sheds may also contain items to preserve or remove.',
       },
       remoteServiceIntro: {
-        fi: 'Asutko toisella paikkakunnalla tai ulkomailla?',
+        fi: 'Asutko muualla kuin Savonlinnassa?',
         sv: 'Bor du på annan ort eller utomlands?',
         en: 'Living elsewhere or abroad?',
       },
       remoteServiceBody: {
-        fi: 'Kohteen tyhjennys voidaan usein järjestää ilman, että tilaajan tarvitsee olla paikalla. Kuvat, kohdetiedot ja etukäteen sovitut ohjeet auttavat työn suunnittelussa. Tämä sopii hyvin kuolinpesän osakkaille, jotka asuvat muualla.',
+        fi: 'Avaimet voi lähettää postitse tai jättää sovittuun paikkaan, ja säästettävät tavarat kirjataan etukäteen. Saat kuvat ennen ja jälkeen – sinun ei tarvitse matkustaa paikalle.',
         sv: 'Lokalens tömning kan ofta ordnas utan att beställaren behöver närvara. Bilder, objektuppgifter och på förhand avtalade instruktioner hjälper till med arbetsplanering. Detta passar väl för dödsbodelägare som bor på andra orter.',
         en: 'Property clearing can often be arranged without you being present. Photos, property details, and pre-agreed instructions help with work planning. This is ideal for estate shareholders living elsewhere.',
       },
       priceFactors: {
-        fi: 'Hinta muodostuu kohteen koon, sisällön määrän ja erityispiirteiden perusteella. Ulkorakennusten tyhjennys, välimatkat sekä mahdollisen saaripaikan tavoittaminen voivat vaikuttaa kuluihin. Tarjous annetaan aina etukäteen selkeästi.',
+        fi: 'Hintaan vaikuttavat tavaramäärä, ulkorakennukset, kulkureitti ja mahdollinen vesitse kulkeminen saarikohteisiin. Kiinteä hinta sovitaan ennen aloitusta.',
         sv: 'Priset bildas utifrån objektets storlek, innehållets mängd och särskilda karakteristika. Tömning av uthus, distanser och möjlig åtkomst till ösaker kan påverka kostnaderna. Offert ges alltid på förhand tydligt.',
         en: 'Pricing is based on property size, contents volume, and special characteristics. Clearing outbuildings, distances, and possible access considerations can affect costs. A clear quote is always provided in advance.',
       },
       nearbyAreasContext: {
-        fi: 'Palvelemme Savonlinnaa ja lähialueita. Lähikunnissa, kuten Kerimäellä ja Punkaharjulla, toteutetaan kohteita tarpeen mukaan. Erityisesti saarilla ja rantatonteilla kuljetuslogistiikka sovitaan työn yhteydessä.',
+        fi: 'Savonlinnan lisäksi tyhjennämme koteja ja mökkejä Kerimäellä, Punkaharjulla ja Enonkoskella.',
         sv: 'Vi betjänar Savonlinna och närliggande områden. I närliggande kommuner som Kerimäki och Punkaharju utför vi uppdrag efter behov. Särskilt på öar och strandtomter planeras transportlogistiken tillsammans med arbetet.',
         en: 'We serve Savonlinna and surrounding areas. In nearby municipalities like Kerimäki and Punkaharju, we carry out jobs as needed. Transport logistics for island and waterfront properties are planned together with the work.',
       },
@@ -427,32 +499,32 @@ export const cities = [
     hasServicePages: false,
     enrichment: {
       operationalContext: {
-        fi: 'Kuusamossa omakotitalot ja vapaa-ajan kiinteistöt ovat yleisiä. Työn järjestelyihin vaikuttavat kulkureitit, etäisyydet taajamasta ja mahdolliset erilliset rakennukset. Pitkät välimatkat ja paikallisen palvelun saatavuus huomioidaan suunnittelussa.',
+        fi: 'Kuusamossa tyhjennämme pääasiassa omakotitaloja ja loma-asuntoja. Välimatkat ovat pitkiä, joten suunnittelemme työn niin, että se hoituu mahdollisimman harvalla ajokerralla.',
         sv: 'I Kuusamo är fristående hus och fritidsfastigheter vanliga. Arbetets arrangemang påverkas av tillträdesvägar, avstånd från centralorten och möjliga separata byggnader. Långa avstånd och tillgången till lokala tjänster beaktas vid planeringen.',
         en: 'In Kuusamo, detached houses and properties are common. Work arrangements are affected by access routes, distances from town, and separate buildings. Long distances and local service availability are considered in planning.',
       },
       storageDetails: {
-        fi: 'Omakotitaloissa on usein kellari-, autotalli- tai erillistä varastotilaa. Ulkorakennukset, kuten varastot tai pujakoitua, voivat sisältää säilytettäviä tai poistettavia tavaroita.',
+        fi: 'Omakotitaloissa on yleensä kellari, autotalli ja ulkovarasto, loma-asunnoissa usein myös sauna ja liiteri. Kaikki sovitut tilat tyhjennetään samalla.',
         sv: 'Fristående hus har ofta källare, garage eller separat förrådsyta. Uthus som förråd kan innehålla föremål som ska sparas eller avlägsnas.',
         en: 'Detached houses typically have basement, garage, or separate storage spaces. Outbuildings may contain items to preserve or remove.',
       },
       remoteServiceIntro: {
-        fi: 'Asutko toisella paikkakunnalla tai ulkomailla?',
+        fi: 'Asutko muualla kuin Kuusamossa?',
         sv: 'Bor du på annan ort eller utomlands?',
         en: 'Living elsewhere or abroad?',
       },
       remoteServiceBody: {
-        fi: 'Kohteen tyhjennys voidaan usein järjestää etänä. Avainten luovutus, kohdetiedot ja etukäteen sovitut ohjeet mahdollistavat työn suunnittelun ja toteutuksen ilman tilaajan paikallaoloa.',
+        fi: 'Avaimet voi lähettää postitse tai jättää sovittuun paikkaan, ja säästettävät tavarat kirjataan etukäteen. Saat kuvat ennen ja jälkeen – sinun ei tarvitse matkustaa paikalle.',
         sv: 'Lokalens tömning kan ofta ordnas på distans. Nyckelöverlämnande, objektuppgifter och på förhand avtalade instruktioner möjliggör arbetsplanering och genomförande utan att beställaren är närvarande.',
         en: 'Property clearing can often be arranged remotely. Key handover, property details, and pre-agreed instructions enable work planning and execution without your presence.',
       },
       priceFactors: {
-        fi: 'Tarkka hinta riippuu kohteen koosta, sisältöä määrästä, etäisyyksistä ja erityispiirteistä. Kuusamossa välimatkat voivat vaikuttaa logistiikkakustannuksiin. Tarjous annetaan aina selkeästi ennen työn aloittamista.',
+        fi: 'Hinta riippuu tavaramäärästä, rakennusten määrästä ja ajomatkoista. Saat kiinteän hinnan, johon matkat on laskettu valmiiksi.',
         sv: 'Det exakta priset beror på objektets storlek, innehållets mängd, avstånd och särskilda karakteristika. I Kuusamo kan distanser påverka logistikkostnaderna. Offert presenteras alltid tydligt innan arbetet börjar.',
         en: 'The exact price depends on property size, contents volume, distances, and special characteristics. In Kuusamo, distances can affect logistics costs. A clear quote is always provided before work begins.',
       },
       nearbyAreasContext: {
-        fi: 'Palvelemme Kuusamoa. Laajempaa palvelualuetta tarpeen mukaan sovitaan tapauskohtaisesti.',
+        fi: 'Kuusamon ulkopuolisista kohteista sovitaan tapauskohtaisesti – kysy rohkeasti.',
         sv: 'Vi betjänar Kuusamo. Ett större serviceområde avtalas vid behov från fall till fall.',
         en: 'We serve Kuusamo. Broader service areas are agreed on a case-by-case basis as needed.',
       },
@@ -480,32 +552,32 @@ export const cities = [
     hasServicePages: false,
     enrichment: {
       operationalContext: {
-        fi: 'Lappeenrannan kerrostaloissa työn järjestelyyn vaikuttavat porraskäytävät, hissin saatavuus ja pysäköintiin liittyvät tekijät. Omakotitaloissa tavaraa voi sijaita useassa kerroksessa, autotallissa ja erillisessä varastossa. Rantatonteilla rakenteiden erityispiirteet voivat vaikuttaa logistiikkaan.',
+        fi: 'Lappeenrannassa tyhjennämme keskustan ja Sammonlahden kerrostaloja sekä Lauritsalan ja Pontuksen omakotitaloja. Rantakohteissa kulkureitit ja pihat vaikuttavat siihen, miten tavarat saadaan autoon.',
         sv: 'I Lappeenrantas flerfamiljshus påverkar trappor, hissens tillgänglighet och parkeringsfaktorer arbetsarrangemangen. I fristående hus kan möbler och saker finnas i flera våningar, garaget och ett separat förråd. På strandtomter kan byggnadernas särskilda egenskaper påverka logistiken.',
         en: 'In Lappeenranta apartment buildings, stairs, elevator availability, and parking factors affect work arrangements. In detached houses, items may be in multiple floors, garages, and separate storage. On waterfront properties, building characteristics can affect logistics.',
       },
       storageDetails: {
-        fi: 'Asunnoissa on usein kellaritiloja tai osakkaille kuuluvia varastoja. Omakotitaloissa voi olla erillisiä varastoja, ulkovarastoja tai muita säilytystiloja, jotka vaativat erillistä käsittelyä.',
+        fi: 'Taloyhtiöissä on yleensä kellarivarastot, omakotitaloissa lisäksi autotallit ja ulkovarastot. Ne käydään läpi samalla käynnillä.',
         sv: 'Lägenheter har ofta källarförråd eller förrådsandelar som tillhör hyresgästerna. Fristående hus kan ha separata förråd, uthusförråd eller andra förvaringsutrymmen som kräver särskild hantering.',
         en: 'Apartments often have basement storage or tenant storage units. Detached houses may have separate storage buildings, yard storage, or other storage spaces requiring special handling.',
       },
       remoteServiceIntro: {
-        fi: 'Asutko Lappeenrannan ulkopuolella tai ulkomailla?',
+        fi: 'Asutko muualla kuin Lappeenrannassa?',
         sv: 'Bor du utanför Lappeenranta eller utomlands?',
         en: 'Living outside Lappeenranta or abroad?',
       },
       remoteServiceBody: {
-        fi: 'Kuolinpesän tai asunnon tyhjennys voidaan järjestää myös etänä. Tärkeää on sovittu dokumentointi, kuvaus työn eri vaiheista ja avainten luovutuksen järjestelyt. Olemme sopiva kumppani pesänhoitajille ja lakitoimistoille.',
+        fi: 'Avaimet voi lähettää postitse tai jättää sovittuun paikkaan, ja säästettävät tavarat kirjataan etukäteen. Saat kuvat ennen ja jälkeen – sinun ei tarvitse matkustaa paikalle.',
         sv: 'En dödsbo eller lägenhetstömning kan också ordnas på distans. Det är viktigt med avtalad dokumentation, fotodokumentation under arbetets olika stadier och arrangemang för nyckelöverlämnande. Vi är lämpliga partners för dödsboförvaltare och juridiska firmor.',
         en: 'Estate or apartment clearing can also be arranged remotely. What matters is agreed documentation, photo reports at different stages, and key handover arrangements. We are a suitable partner for estate administrators and law firms.',
       },
       priceFactors: {
-        fi: 'Hinta muodostuu kohteen koon, sisällön määrän, kuljetusetäisyyden ja jätteenkäsittelyn perusteella. Lappeenrannan sisällä vaihtelevat kuljetusmatkat voivat vaikuttaa hinnoitteluun. Selkeä tarjous annetaan ennen työn aloitusta.',
+        fi: 'Hinta riippuu tavaramäärästä, kodin koosta, kerroksesta ja kierrätyksen määrästä. Kiinteä hinta sisältää kuljetukset ja jätemaksut.',
         sv: 'Priset beräknas utifrån objektets storlek, mängden innehål, transportavståndet och avfallshantering. Varierande transportavstånd inom Lappeenranta kan påverka prissättningen. Ett tydligt erbjudande ges innan arbetet börjar.',
         en: 'Pricing is based on property size, contents volume, transport distance, and waste management. Varying transport distances within Lappeenranta can affect pricing. A clear quote is provided before work begins.',
       },
       nearbyAreasContext: {
-        fi: 'Palvelemme Lappeenrantaa ja ympäryskuntia. Imatralla, Taipalsaarella ja muissa lähikunnissa, kuten Lemillä ja Luumäellä, toteutetaan kohteita säännöllisesti. Etäisyydet huomioidaan tarjouksessa.',
+        fi: 'Lappeenrannan lisäksi tyhjennämme koteja Imatralla, Taipalsaarella, Lemillä ja Luumäellä.',
         sv: 'Vi betjänar Lappeenranta och omkringliggande kommuner. I Imatra, Taipalsaari och andra närliggande kommuner som Lemi och Luumäki utför vi regelbundna uppdrag. Avstånd beaktas i offerten.',
         en: 'We serve Lappeenranta and surrounding municipalities. In Imatra, Taipalsaari, and other nearby municipalities like Lemi and Luumäki, we regularly carry out jobs. Distances are factored into the quote.',
       },
@@ -533,32 +605,32 @@ export const cities = [
     hasServicePages: false,
     enrichment: {
       operationalContext: {
-        fi: 'Hangon asunnot ja kiinteistöt sijaitsevat usein rannan läheisyydessä, mikä voi vaikuttaa työn logistiikkaan. Keskustan vanhoissa kiinteistöissä porraskäytävät ja etäisyydet voivat vaikuttaa järjestelyihin. Omakotitaloissa ja loma-asunnoissa erillisiä varastoja ja ulkorakennuksia voi olla.',
+        fi: 'Hangossa kohteina on keskustan vanhoja puutaloja, kerrostaloasuntoja ja kesähuviloita. Rannan läheisyys ja kapeat kadut vaikuttavat siihen, miten auto saadaan lähelle ovea.',
         sv: 'Hangös bostäder och fastigheter ligger ofta nära stranden, vilket kan påverka arbetets logistik. I gamla centrumbyggnader kan trappor och avstånd påverka arrangemangen. I fristående hus och fritidsbostäder kan det finnas separata förråd och uthus.',
         en: 'Hanko properties are often located near the coast, which can affect work logistics. In older downtown buildings, stairs and distances can impact arrangements. In detached houses and cottages, there may be separate storage and outbuildings.',
       },
       storageDetails: {
-        fi: 'Hangon asunnot voivat omata kellaritiloja, yläkertoja tai pieniä varastoja. Loma-asunnoissa ja rantatonteilla erillisiä rakennuksia tai pihavarastoja voi olla useita.',
+        fi: 'Huviloissa ja omakotitaloissa on usein useita pihavarastoja ja ulkorakennuksia. Sovitaan etukäteen, mitkä niistä tyhjennetään.',
         sv: 'Hangös lägenheter kan ha källaryta, vind eller små förråd. I fritidsbostäder och på strandtomter kan det finnas flera separata byggnader eller gårdsförråd.',
         en: 'Hanko properties may have basement storage, attic space, or small storage rooms. Cottages and waterfront properties may have several outbuildings or yard storage units.',
       },
       remoteServiceIntro: {
-        fi: 'Asutko Hangon ulkopuolella tai ulkomailla?',
+        fi: 'Asutko muualla kuin Hangossa?',
         sv: 'Bor du utanför Hangö eller utomlands?',
         en: 'Living outside Hanko or abroad?',
       },
       remoteServiceBody: {
-        fi: 'Kohteen tyhjennys voidaan usein järjestää ilman, että tilaajan tarvitsee olla paikalla. Avainten luovutus, kohdetiedot ja etukäteen sovitut ohjeet mahdollistavat etäjärjestelyt. Sopii hyvin kuolinpesän osakkaille ja asuntoja myyvien henkilöiden tilanteeseen.',
+        fi: 'Avaimet voi lähettää postitse tai jättää sovittuun paikkaan, ja säästettävät tavarat kirjataan etukäteen. Saat kuvat ennen ja jälkeen – sinun ei tarvitse matkustaa paikalle.',
         sv: 'Lokalens tömning kan ofta ordnas utan att beställaren behöver närvara. Nyckelöverlämnande, objektuppgifter och på förhand avtalade instruktioner möjliggör fjärrhantering. Passar väl för dödsbodelägare och personer som säljer bostäder.',
         en: 'Property clearing can often be arranged without you being present. Key handover, property details, and pre-agreed instructions enable remote arrangement. Ideal for estate shareholders and those selling properties.',
       },
       priceFactors: {
-        fi: 'Tarkka hinta riippuu kohteen koosta, sisällön määrästä, sijaintiin liittyvistä tekijöistä ja erityispiirteistä. Rantatonteiden erityislogistiikka voidaan huomioida hinnoittelussa. Tarjous annetaan aina etukäteen selkeästi.',
+        fi: 'Hintaan vaikuttavat tavaramäärä, rakennusten määrä ja kulkureitti. Saat kiinteän hinnan ennen työn alkua.',
         sv: 'Det exakta priset beror på objektets storlek, innehållets mängd, platsen och särskilda karakteristika. Speciell logistik för strandtomter kan beaktas i prissättningen. Offert ges alltid på förhand tydligt.',
         en: 'The exact price depends on property size, contents volume, location factors, and special characteristics. Special logistics for waterfront properties can be considered in pricing. A clear quote is always provided in advance.',
       },
       nearbyAreasContext: {
-        fi: 'Palvelemme Hankoa. Tyhjennyspalvelu järjestetään etänä tai paikan päällä sen mukaan, miten asiakkaalle sopii parhaiten.',
+        fi: 'Hangossa työ voidaan hoitaa joko paikan päällä kanssasi tai kokonaan etänä – kumpi sinulle sopii.',
         sv: 'Vi betjänar Hangö. Tömningstjänsten ordnas på distans eller på plats beroende på vad som passar kunden bäst.',
         en: 'We serve Hanko. Clearing service is arranged remotely or on-site, depending on what works best for you.',
       },
@@ -586,32 +658,32 @@ export const cities = [
     hasServicePages: false,
     enrichment: {
       operationalContext: {
-        fi: 'Salon kohteissa vaihtelevat rakennusten koot ja tyypit. Kerrostaloissa hissin saatavuus ja porraskäytävien käytännöllisyys voivat vaikuttaa työn järjestelyihin. Omakotitaloissa tavaraa voi olla useassa kerroksessa, autotallissa tai erillisessä varastossa.',
+        fi: 'Salossa tyhjennämme keskustan kerrostaloja sekä Halikon, Perniön ja ympäristön omakotitaloja. Pientaloissa tavaraa on usein useassa kerroksessa, autotallissa ja ulkovarastossa.',
         sv: 'I Salos objekt varierar byggnadernas storlek och typ. I flerfamiljshus kan hissens tillgänglighet och trappors praktikalitet påverka arbetsarrangemangen. I fristående hus kan möbler och saker finnas i flera våningar, garaget eller ett separat förråd.',
         en: 'In Salo, properties vary in size and type. In apartment buildings, elevator availability and stair practicality can affect work arrangements. In detached houses, items may be in multiple floors, garages, and separate storage.',
       },
       storageDetails: {
-        fi: 'Salonasunnoissa on usein kellaritiloja tai pienemmäksi osakkaiksi kuuluvia varastoja. Omakotitaloissa erillisiä varastoja tai ulkovarastoja voi olla. Näiden erillinen käsittely huomioidaan työn suunnittelussa.',
+        fi: 'Kerrostaloissa on tavallisesti kellarikomerot, omakotitaloissa myös autotalli ja ulkovarasto. Ne tyhjennetään samalla.',
         sv: 'Lägenheter i Salo har ofta källaryta eller förrådsandelar. Fristående hus kan ha separata förråd eller uthusförråd. Deras särskilda hantering beaktas vid arbetsplaneringen.',
         en: 'Apartments in Salo often have basement storage or storage unit shares. Detached houses may have separate storage or yard storage. Their special handling is considered in work planning.',
       },
       remoteServiceIntro: {
-        fi: 'Asutko Salon ulkopuolella tai ulkomailla?',
+        fi: 'Asutko muualla kuin Salossa?',
         sv: 'Bor du utanför Salo eller utomlands?',
         en: 'Living outside Salo or abroad?',
       },
       remoteServiceBody: {
-        fi: 'Kohteen tyhjennys voidaan usein järjestää ilman, että tilaajan tarvitsee olla paikalla työn aikana. Etukäteen sovitaan avainten luovutus, työn rajaus, säilytettävät tavarat ja dokumentointi.',
+        fi: 'Avaimet voi lähettää postitse tai jättää sovittuun paikkaan, ja säästettävät tavarat kirjataan etukäteen. Saat kuvat ennen ja jälkeen – sinun ei tarvitse matkustaa paikalle.',
         sv: 'Lokalens tömning kan ofta genomföras utan att uppdragsgivaren behöver närvara under arbetets gång. Nyckelöverlämnande, arbetets omfattning, föremål att spara och dokumentation avtals på förhand.',
         en: 'Property clearing can often be arranged without you needing to be present during work. Key handover, work scope, items to preserve, and documentation are agreed in advance.',
       },
       priceFactors: {
-        fi: 'Tarkka hinta riippuu kohteen koosta, sisällön määrästä, varastotiloista ja jätteenkäsittelyn laajuudesta. Salon sisällä kuljetusmatkat voivat vaikuttaa hinnoitteluun. Tarjous annetaan aina kirjallisesti etukäteen.',
+        fi: 'Hinta riippuu tavaramäärästä, kodin koosta, varastoista ja kierrätyksen määrästä. Kiinteä hinta kirjallisena ennen aloitusta.',
         sv: 'Det exakta priset beror på objektets storlek, mängden innehål, förrådsytorna och omfattningen av avfallshantering. Transportavstånden inom Salo kan påverka prissättningen. Ett erbjudande presenteras alltid skriftligt på förhand.',
         en: 'The exact price depends on property size, contents volume, storage availability, and waste management scope. Transport distances within Salo can affect pricing. A quote is always provided in writing in advance.',
       },
       nearbyAreasContext: {
-        fi: 'Palvelemme Saloa ja lähikuntia. Halikossa, Pernössä ja muissa lähialueilla, kuten Murulassa ja Kiskossa, toteutetaan kohteita tarpeen mukaan. Kuljetusmatkat otetaan huomioon tarjouksessa.',
+        fi: 'Salon keskustan lisäksi tyhjennämme koteja Halikossa, Perniössä, Kiskossa ja muualla Salon seudulla.',
         sv: 'Vi betjänar Salo och närliggande kommuner. I Halikko, Perniö och andra närområden som Muurla och Kisko utför vi uppdrag efter behov. Transportavstånden beaktas i offerten.',
         en: 'We serve Salo and nearby municipalities. In Halikko, Perniö, and other nearby areas like Muurla and Kisko, we carry out jobs as needed. Transport distances are factored into the quote.',
       },
@@ -639,32 +711,32 @@ export const cities = [
     hasServicePages: false,
     enrichment: {
       operationalContext: {
-        fi: 'Kotkan kerrostaloissa porraskäytävät, hissin saatavuus ja lastausetäisyys voivat vaikuttaa työn järjestelyihin. Omakotitaloissa tavaraa voi olla useassa kerroksessa, autotallissa ja erillisessä varastossa. Teollisuusalueiden kiinteistöissä varastointitilat ja lastausmandollisuudet ovat tärkeitä tekijöitä.',
+        fi: 'Kotkassa tyhjennämme Kotkansaaren ja Karhulan kerrostaloja sekä ympäristön omakotitaloja. Kerrostaloissa hissi ja lastauspaikka ratkaisevat, pientaloissa autotallit ja varastot.',
         sv: 'I Kotkas flerfamiljshus kan trappor, hissens tillgänglighet och lastningsavståndet påverka arbetsarrangemangen. I fristående hus kan möbler och saker finnas i flera våningar, garaget och ett separat förråd. I industrimrådets fastigheter är lagringsytor och lastningsalternativ viktiga faktorer.',
         en: 'In Kotka apartment buildings, stairs, elevator availability, and loading distance can affect work arrangements. In detached houses, items may be in multiple floors, garages, and separate storage. For industrial area properties, storage spaces and loading options are important factors.',
       },
       storageDetails: {
-        fi: 'Asunnoissa on usein kellaritiloja tai osakkaille kuuluvia varastoja. Omakotitaloissa erillisiä varastoja, autotalleja tai ulkovarastoja voi olla. Teollisuusrakennuksissa varastotilat voivat olla laajempia.',
+        fi: 'Taloyhtiöissä on kellarivarastot, omakotitaloissa lisäksi autotallit ja pihavarastot. Kerro kaikista tiloista etukäteen.',
         sv: 'Lägenheter har ofta källarförråd eller förrådsandelar för hyresgäster. Fristående hus kan ha separata förråd, garage eller uthusförråd. I industribyggnader kan förrådsytor vara mer omfattande.',
         en: 'Apartments often have basement storage or tenant storage units. Detached houses may have separate storage, garages, or yard storage. Industrial buildings may have larger storage areas.',
       },
       remoteServiceIntro: {
-        fi: 'Asutko Kotkan ulkopuolella tai ulkomailla?',
+        fi: 'Asutko muualla kuin Kotkassa?',
         sv: 'Bor du utanför Kotka eller utomlands?',
         en: 'Living outside Kotka or abroad?',
       },
       remoteServiceBody: {
-        fi: 'Kuolinpesän tai asunnon tyhjennys voidaan järjestää myös etänä. Tärkeää on sovittu dokumentointi, kuvaus työn eri vaiheista ja avainten luovutuksen järjestelyt. Olemme sopiva kumppani pesänhoitajille ja lakitoimistoille.',
+        fi: 'Avaimet voi lähettää postitse tai jättää sovittuun paikkaan, ja säästettävät tavarat kirjataan etukäteen. Saat kuvat ennen ja jälkeen – sinun ei tarvitse matkustaa paikalle.',
         sv: 'En dödsbo eller lägenhetstömning kan också ordnas på distans. Det är viktigt med avtalad dokumentation, fotodokumentation under arbetets olika stadier och arrangemang för nyckelöverlämnande. Vi är lämpliga partners för dödsboförvaltare och juridiska firmor.',
         en: 'Estate or apartment clearing can also be arranged remotely. What matters is agreed documentation, photo reports at different stages, and key handover arrangements. We are a suitable partner for estate administrators and law firms.',
       },
       priceFactors: {
-        fi: 'Hinta muodostuu kohteen koon, sisällön määrän, kuljetusetäisyyden ja jätteenkäsittelyn perusteella. Kotkan sisällä vaihtelevat kuljetusmatkat voivat vaikuttaa hinnoitteluun. Selkeä tarjous annetaan ennen työn aloitusta.',
+        fi: 'Hinta riippuu tavaramäärästä, kodin koosta, kerroksesta ja kierrätyksen määrästä. Kiinteä hinta sisältää kuljetukset ja jätemaksut.',
         sv: 'Priset beräknas utifrån objektets storlek, mängden innehål, transportavståndet och avfallshantering. Varierande transportavståndet inom Kotka kan påverka prissättningen. Ett tydligt erbjudande ges innan arbetet börjar.',
         en: 'Pricing is based on property size, contents volume, transport distance, and waste management. Varying transport distances within Kotka can affect pricing. A clear quote is provided before work begins.',
       },
       nearbyAreasContext: {
-        fi: 'Palvelemme Kotkaa ja ympäryskuntia. Haminalla, Pyhtäällä ja muissa lähikunnissa, kuten Virolahella ja Miehikkälässä, toteutetaan kohteita säännöllisesti. Kuljetusmatkat otetaan huomioon aikataulussa ja kustannuksissa.',
+        fi: 'Kotkan lisäksi tyhjennämme koteja Haminassa, Pyhtäällä, Virolahdella ja Miehikkälässä.',
         sv: 'Vi betjänar Kotka och omkringliggande kommuner. I Hamina, Pyhtää och andra närliggande kommuner som Virolahti och Miehikkälä utför vi regelbundna uppdrag. Transportavstånden beaktas i schemat och kostnaderna.',
         en: 'We serve Kotka and surrounding municipalities. In Hamina, Pyhtää, and other nearby municipalities like Virolahti and Miehikkälä, we regularly carry out jobs. Transport distances are factored into schedules and costs.',
       },
@@ -686,6 +758,18 @@ export const cities = [
       'Keskusta', 'Meri-Pori', 'Noormarkku', 'Pihlava', 'Väinölä', 'Sampola',
       'Ulvila', 'Vähärauma', 'Toejoki',
     ],
+    // Finnish-only city copy (sv/en sections stay hidden until written).
+    enrichment: {
+      operationalContext: {
+        fi: 'Porissa kohteina on keskustan kerrostaloja sekä Pormestarinluodon, Ruosniemen ja Noormarkun omakotitaloja. Yyterin ja Reposaaren suunnalla tyhjennämme myös kesäasuntoja ulkorakennuksineen.',
+      },
+      priceFactors: {
+        fi: 'Hintaan vaikuttavat tavaramäärä, kodin koko, ulkorakennukset ja kierrätyksen määrä. Saat kiinteän hinnan ennen aloitusta.',
+      },
+      nearbyAreasContext: {
+        fi: 'Porin keskustan lisäksi tyhjennämme koteja koko Porin seudulla, myös Noormarkussa ja Ahlaisissa.',
+      },
+    },
   },
   {
     key: 'porvoo',
@@ -706,6 +790,18 @@ export const cities = [
       'Keskusta', 'Vanha kaupunki', 'Näsi', 'Kevätkumpu', 'Tarmola',
       'Gammelbacka', 'Saksankylä', 'Hamari', 'Emäsalo', 'Haikkoo',
     ],
+    // Finnish-only city copy (sv/en sections stay hidden until written).
+    enrichment: {
+      operationalContext: {
+        fi: 'Porvoossa tyhjennämme Vanhan kaupungin puutaloja, keskustan ja Kevätkummun kerrostaloja sekä Hamarin ja Emäsalon omakotitaloja. Vanhassa kaupungissa kapeat kadut ja portaikot suunnitellaan etukäteen.',
+      },
+      priceFactors: {
+        fi: 'Hinta riippuu tavaramäärästä, kodin koosta ja kantoreitistä. Kiinteä hinta sisältää kuljetukset ja jätemaksut.',
+      },
+      nearbyAreasContext: {
+        fi: 'Porvoon lisäksi tyhjennämme koteja Sipoossa, Askolassa, Myrskylässä ja Pukkilassa.',
+      },
+    },
   },
   {
     key: 'vaasa',
@@ -728,32 +824,32 @@ export const cities = [
     ],
     enrichment: {
       operationalContext: {
-        fi: 'Vaasan kohteet vaihtelevat keskustan kerrostaloasunnoista lähialueiden omakoti- ja rivitaloihin. Työn käytännön järjestelyihin voivat vaikuttaa esimerkiksi kulkureitti, kerros, hissin käyttö, varastotilat sekä mahdollisuus päästä autolla lähelle sisäänkäyntiä.',
+        fi: 'Vaasassa tyhjennämme keskustan kerrostaloja, Palosaaren puutaloja ja Gerbyn, Sundomin ja Ristinummen pientaloja. Kerrostaloissa ratkaisevat hissi ja kantomatka, pientaloissa autotallit ja pihavarastot.',
         sv: 'Objekten i Vasa varierar från höghuslägenheter i centrum till egnahemshus och radhus i närområdena. Det praktiska genomförandet kan påverkas av exempelvis tillträde, våningsplan, hiss, förråd och möjligheten att komma nära entrén med bil.',
         en: 'Vaasa housing varies greatly - apartment buildings downtown, detached and row houses in surrounding areas. Access routes, floors, elevators and parking near the entrance affect how the work is arranged.',
       },
       storageDetails: {
-        fi: 'Vaasan asunnoissa on usein omia varastoja tai yhteisiä kellaritiloja. Joillakin alueilla, erityisesti Sundomissa ja Huutoniemessä, kiinteistöillä voi olla erillisiä pihavarastoja. Näiden sijainti ja saatavuus otetaan huomioon työn suunnittelussa.',
+        fi: 'Kerrostaloissa on yleensä oma varastokoppi tai yhteinen kellari, pientaloissa usein myös erillinen pihavarasto. Kaikki tilat tyhjennetään samalla kertaa.',
         sv: 'Lägenheter i Vasa har ofta privata förråd eller gemensamma källarutrymmen. Vissa områden, särskilt i Sundom och Huutoniemi, kan ha separata gårdsförråd. Deras plats och tillgänglighet beaktas vid arbetsplaneringen.',
         en: 'Vaasa apartments typically have private storage or shared basement areas. Some areas, particularly in Sundom and Huutoniemi, may have separate yard storage. Location and accessibility are considered in job planning.',
       },
       remoteServiceIntro: {
-        fi: 'Asuva toisaalla tai ulkomailla?',
+        fi: 'Asutko muualla kuin Vaasassa?',
         sv: 'Bor du någonstans annars eller utomlands?',
         en: 'Living elsewhere or abroad?',
       },
       remoteServiceBody: {
-        fi: 'Tyhjennys voidaan järjestää etänä. Sovitaan avainten luovutus, työn rajaus ja dokumentointi. Tämä palvelu soveltuu hyvin kuolinpesän osakkaille ja pesänhoitajille, joille etäisyys voi olla este.',
+        fi: 'Avaimet voi lähettää postitse tai jättää sovittuun paikkaan, ja säästettävät tavarat kirjataan etukäteen. Saat kuvat ennen ja jälkeen – sinun ei tarvitse matkustaa paikalle.',
         sv: 'Tömningen kan ordnas på distans. Nyckelöverlämnande, arbetets omfattning och dokumentation avtals. Denna tjänst är väl lämpad för dödsbodelägare och dödsboförvaltare för vilka avstånd kan vara ett hinder.',
         en: 'Clearing can be arranged remotely. Key handover, work scope, and documentation are agreed. This service is ideal for estate shareholders and administrators for whom distance is a barrier.',
       },
       priceFactors: {
-        fi: 'Hinta riippuu kohteen koosta, tavaramäärästä, varastotiloista ja jätteenkäsittelyn laajuudesta. Kuljetusmatkat Vaasan sisällä ja lähialueilla voivat vaikuttaa hintaan. Tarjous annetaan aina kirjallisesti etukäteen.',
+        fi: 'Hinta riippuu tavaramäärästä, varastoista ja kierrätyksen määrästä. Kuljetukset Vaasan sisällä ja lähikuntiin sisältyvät kiinteään hintaan.',
         sv: 'Priset beror på objektets storlek, mängden möbler, förekomsten av förrådsytor och omfattningen av avfallshantering. Transportavstånd inom och omkring Vasa kan påverka priset. Ett erbjudande presenteras alltid skriftligt i förväg.',
         en: 'Pricing depends on property size, contents volume, storage availability, and waste management scope. Transport distances within and around Vaasa can affect the price. A quote is always provided in writing beforehand.',
       },
       nearbyAreasContext: {
-        fi: 'Palvelemme Vaasaa ja lähikuntia, kuten Mustasaarta, Laihiaa, Vöyriä ja Maalahtea. Palvelu näihin kuntiin on säännöllistä. Kuljetusmatkat otetaan huomioon aikataulussa ja kustannuksissa.',
+        fi: 'Vaasan lisäksi tyhjennämme koteja Mustasaaressa, Laihialla, Vöyrillä ja Maalahdessa.',
         sv: 'Vi betjänar Vasa och närliggande kommuner som Mustasaari, Laihia, Vörå och Malax. Tjänsten till dessa kommuner är regelbunden. Transportavstånden beaktas i schemat och kostnaderna.',
         en: 'We serve Vaasa and nearby municipalities including Mustasaari, Laihia, Vörå, and Malax. Service to these municipalities is regular. Transport distances are factored into schedules and costs.',
       },

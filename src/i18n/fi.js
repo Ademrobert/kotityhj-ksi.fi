@@ -12,7 +12,7 @@ export const fi = {
     siteName: 'Kotityhjäksi',
     defaultTitle: 'Kuolinpesän ja asunnon tyhjennys | Kotityhjäksi',
     defaultDescription:
-      'Kuolinpesän, asunnon ja varaston tyhjennys sekä raivaussiivous koko Suomessa. Kiinteä kirjallinen tarjous 24 tunnissa – kuljetus ja kierrätys mukana.',
+      'Koti tyhjäksi yhdellä yhteydenotolla: kuolinpesän, asunnon ja varaston tyhjennys, kuljetus ja kierrätys. Lähetä kuvat – saat kiinteän hinnan 24 tunnissa.',
   },
 
   nav: {
@@ -48,10 +48,10 @@ export const fi = {
   blog: {
     metaTitle: 'Blogi – vinkit tyhjennykseen ja muuttoon | Kotityhjäksi',
     metaDescription:
-      'Vinkkejä ja oppaita kuolinpesän tyhjennykseen, muuttosiivoukseen ja vastuulliseen kierrätykseen. Käytännön apua vaikeaan hetkeen ja arjen muutoksiin.',
+      'Käytännön oppaita kuolinpesän tyhjennykseen, muuttoon, siivoukseen ja kierrätykseen. Kotityhjäksin vinkit kodin tyhjentämiseen.',
     h1: 'Blogi',
     intro:
-      'Kokosimme tähän käytännön oppaita ja vinkkejä kuolinpesän tyhjennykseen, muuttoon, siivoukseen ja kierrätykseen - kirjoitettu niin, että asiat pysyvät selkeinä silloinkin, kun tilanne ei ole helppo.',
+      'Oppaita ja käytännön vinkkejä kuolinpesän tyhjennykseen, muuttoon, siivoukseen ja kierrätykseen – suoraan asiaan, ilman turhaa jargonia.',
     allCategories: 'Kaikki artikkelit',
     readMore: 'Lue artikkeli',
     publishedOn: 'Julkaistu',
@@ -63,9 +63,9 @@ export const fi = {
     noResults: 'Tässä kategoriassa ei ole vielä artikkeleita.',
     relatedPosts: 'Lue myös',
     relatedService: 'Liittyvä palvelu',
-    ctaTitle: 'Tarvitsetko apua juuri nyt?',
-    ctaBody: 'Pyydä ilmainen tarjous - vastaamme 24 tunnin sisällä.',
-    ctaButton: 'Pyydä tarjous 24h',
+    ctaTitle: 'Haluatko, että hoidamme tämän puolestasi?',
+    ctaBody: 'Lähetä kuvat tai kerro kohteesta – saat kiinteän hinnan vuorokaudessa.',
+    ctaButton: 'Pyydä hinta',
     backToBlog: 'Takaisin blogiin',
     breadcrumbHome: 'Etusivu',
   },
@@ -79,11 +79,11 @@ export const fi = {
   },
 
   hero: {
-    eyebrow: 'Koko Suomi · Kuolinpesät · Muutot',
-    h1: 'Asunnon, varaston tai kuolinpesän nopea tyhjennys - tarjous 24 tunnissa',
-    promise: 'Tarjous 24 tunnin sisällä',
+    eyebrow: 'Kuolinpesät · Asunnot · Varastot',
+    h1: 'Koti tyhjäksi helposti – kuolinpesän, asunnon ja varaston tyhjennys',
+    promise: 'Kiinteä hinta 24 tunnissa',
     subtitle:
-      'Autamme kuolinpesän tyhjennyksissä, muutoissa ja siivouksissa useilla paikkakunnilla Suomessa. Selkeä tarjous, sovittu aikataulu ja huolellinen jälki.',
+      'Lähetä muutama kuva tai soita. Kerromme kiinteän hinnan vuorokauden sisällä, ja sen jälkeen hoidamme kantamisen, kuljetuksen ja kierrätyksen puolestasi.',
     ctaQuote: 'Pyydä ilmainen tarjous',
     ctaQuoteToCity: 'Pyydä tarjous {city}',
     ctaCall: 'Soita: {phone}',
@@ -91,50 +91,50 @@ export const fi = {
 
   trustStats: {
     items: [
-      { value: '✓', label: 'Palvelemme laajasti eri puolilla Suomea' },
-      { value: '24h', label: 'sisällä kirjallinen tarjous' },
-      { value: '✓', label: 'Vakuutettu toiminta' },
+      { value: '✓', label: 'Toimimme eri puolilla Suomea' },
+      { value: '24h', label: 'ja tiedät hinnan' },
+      { value: '✓', label: 'Työ on vakuutettu' },
     ],
   },
 
   heroStarter: {
-    title: 'Aloita tarjouspyyntö',
-    city: 'Paikkakunta',
+    title: 'Aloita tästä',
+    city: 'Missä kohde on?',
     cityPlaceholder: 'Valitse paikkakunta',
-    timeline: 'Millä aikataululla?',
+    timeline: 'Milloin koti pitää saada tyhjäksi?',
     timelineOptions: {
-      asap: 'Mahdollisimman pian',
-      weeks: 'Muutaman viikon sisällä',
-      unsure: 'En ole vielä varma',
+      asap: 'Heti kun mahdollista',
+      weeks: 'Parin viikon päästä',
+      unsure: 'Ei vielä tiedossa',
     },
-    cta: 'Jatka tarjouspyyntöä',
+    cta: 'Seuraava vaihe',
   },
 
   comparisonTable: {
-    title: 'Kun järjestät vaiheet erikseen',
+    title: 'Itse järjestäen vai meidän kanssa?',
     subtitle: 'vs. Kotityhjäksi',
-    oldWayHeading: 'Useita yhteydenottoja',
-    usHeading: 'Yksi sopimus',
+    oldWayHeading: 'Teet kaiken itse',
+    usHeading: 'Kotityhjäksi hoitaa',
     rows: [
-      { oldWay: 'Tyhjennys, kuljetus ja siivous erikseen', us: 'Kaikki vaiheet yhdellä toimeksiannolla' },
-      { oldWay: 'Asiakkaan pitää järjestää kuljetukset', us: 'Hoidamme sovitun poisviennin ja kuljetuksen' },
-      { oldWay: 'Jäteasemajärjestelyt asiakkaan vastuulla', us: 'Kuljetus ja jätteenkäsittely mukana' },
-      { oldWay: 'Asiakkaan pitää olla paikalla usein', us: 'Avainten nouto voidaan sopia' },
-      { oldWay: 'Usean toimijan aikataulut yhteensovitettava', us: 'Nopea aloitus, parhaimmillaan seuraavana päivänä' },
+      { oldWay: 'Etsit erikseen kantajat, auton ja siivoojan', us: 'Yksi tilaus kattaa tyhjennyksen, kuljetuksen ja siivouksen' },
+      { oldWay: 'Vuokraat peräkärryn ja ajat itse', us: 'Me tuomme auton ja hoidamme kuljetukset' },
+      { oldWay: 'Selvität jäteaseman maksut ja aukioloajat', us: 'Jätemaksut ja kierrätys kuuluvat hintaan' },
+      { oldWay: 'Joudut olemaan paikalla joka päivä', us: 'Avaimet voi jättää meille, ja saat kuvat valmiista' },
+      { oldWay: 'Aikataulu venyy viikkoja', us: 'Aloitus onnistuu parhaimmillaan jo seuraavana päivänä' },
     ],
   },
 
   objectionNote: {
-    body: 'Mietitkö, paljonko tämä maksaa, tarvitseeko sinun olla paikalla, vai mitä tavaroille tapahtuu? Vastaamme yleisimpiin kysymyksiin {faqLink}.',
-    linkText: 'usein kysytyissä kysymyksissä',
+    body: 'Askarruttaako hinta, paikalla oleminen tai tavaroiden kohtalo? Kokosimme vastaukset {faqLink}.',
+    linkText: 'usein kysyttyihin kysymyksiin',
   },
 
   empathy: {
-    title: 'Ymmärrämme, että tilanne voi olla vaikea',
+    title: 'Tiedämme, ettei tämä ole helppoa',
     bodyFamily:
-      'Autamme sinua vaikeana hetkenä - hoidamme läheisen kodin tyhjennyksen kunnioittavasti ja huolella, aikataulussasi.',
+      'Läheisen kodin tyhjentäminen on raskasta. Me teemme fyysisen työn rauhassa ja huolella, ja sinä päätät tahdin.',
     bodyProfessional:
-      'Toimimme myös luotettavana kumppanina pesänhoitajille ja asianajajille: kirjallinen tarjous nopeasti, selkeä lasku ja dokumentoitu kierrätys.',
+      'Pesänhoitajille ja asianajajille olemme suoraviivainen kumppani: nopea kirjallinen tarjous, eritelty lasku ja dokumentoitu kierrätys.',
   },
 
   // Homepage editorial feature - the "kuolinpesä deserves its own large
@@ -142,139 +142,139 @@ export const fi = {
   // See src/components/KuolinpesaFeature.astro.
   homeFeature: {
     eyebrow: 'Kuolinpesät',
-    title: 'Kun kyseessä on kuolinpesä',
-    body: 'Kuolinpesän tyhjennys voidaan hoitaa kokonaisuutena, vaikka osakkaat eivät olisi samalla paikkakunnalla. Sovimme avainten luovutuksen, työn rajauksen ja yhteydenpidon etukäteen.',
+    title: 'Kuolinpesän tyhjennys ilman lisähuolia',
+    body: 'Hoidamme kuolinpesän tyhjennyksen alusta loppuun, vaikka perilliset asuisivat eri puolilla Suomea tai ulkomailla. Sovimme etukäteen, mitä säästetään, kuka saa avaimet ja miten pidämme sinut ajan tasalla.',
     points: [
-      'Kirjallinen tarjous',
-      'Arvoesineiden ja asiakirjojen erillinen käsittely',
-      'Kierrätys ja jätteenkäsittely',
-      'Loppusiivous tarvittaessa',
-      'Onnistuu myös etänä',
+      'Kiinteä hinta kirjallisena',
+      'Arvoesineet ja paperit talteen ensin',
+      'Kierrätys ja jätehuolto hoidettuna',
+      'Loppusiivous halutessasi',
+      'Voit hoitaa kaiken etänä',
     ],
-    cta: 'Kuolinpesän tyhjennys',
-    ctaSecondary: 'Palvelut pesänhoitajille',
+    cta: 'Lue kuolinpesän tyhjennyksestä',
+    ctaSecondary: 'Pesänhoitajille',
   },
 
   // Homepage "hassle-free / one agreed quote" editorial section - links to
   // /kuolinpesan-tyhjennys-hinta instead of repeating its content. See
   // src/components/CompleteServiceFeature.astro.
   homeComplete: {
-    eyebrow: 'Hinnoittelu',
-    title: 'Yksi toimeksianto. Koko sovittu kokonaisuus.',
-    body: 'Jokainen kohde on erilainen, joten emme käytä keinotekoisia vakiohintoja. Sovittuun tarjoukseen voidaan sisällyttää tyhjennys, lajittelu, kuljetus, kierrätys- ja jätteenkäsittelymaksut sekä tarvittaessa loppusiivous - asiakkaan ei tarvitse järjestää niitä erikseen.',
-    breakdownItems: ['Tyhjennys', 'Lajittelu', 'Kuljetus', 'Kierrätys', 'Loppusiivous'],
-    cta: 'Mistä hinta muodostuu?',
+    eyebrow: 'Hinta',
+    title: 'Yksi hinta, joka kattaa kaiken sovitun',
+    body: 'Emme laskuta tunneista tai yllätyslisistä. Kun tiedämme kohteen koon ja tavaramäärän, saat yhden kiinteän hinnan, johon kuuluvat kantaminen, lajittelu, kuljetus, kierrätys ja jätemaksut – ja halutessasi myös loppusiivous.',
+    breakdownItems: ['Kantaminen', 'Lajittelu', 'Kuljetus', 'Kierrätys', 'Loppusiivous'],
+    cta: 'Näin hinta muodostuu',
   },
 
   // Homepage dual B2B teaser - both /pesanhoitajille and
   // /kiinteistonvalittajille get real visibility, not just a footer link.
   // See src/components/ProfessionalsTeaser.astro.
   homePro: {
-    eyebrow: 'Ammattilaisille',
-    title: 'Pesänhoitajille ja kiinteistönvälittäjille',
-    body: 'Kuolinpesien ja myytävien kohteiden käytännön järjestelyt yhdellä kumppanilla - kirjallinen tarjous, selkeä prosessi ja tarvittaessa etäjärjestelyt.',
-    card1Title: 'Pesänhoitajille ja lakitoimistoille',
-    card1Desc: 'Dokumentointi, selkeä laskutus ja tapauskohtaisesti jopa 90 päivän maksuaika.',
-    card1Cta: 'Palvelut pesänhoitajille',
-    card2Title: 'Kiinteistönvälittäjille',
-    card2Desc: 'Kohde valmiiksi kuvausta, näyttöä tai luovutusta varten.',
-    card2Cta: 'Kiinteistönvälittäjille',
+    eyebrow: 'Yhteistyö',
+    title: 'Pesänhoitajat ja kiinteistönvälittäjät',
+    body: 'Kun kuolinpesä tai myytävä asunto pitää saada tyhjäksi, hoidamme käytännön työn yhdellä sopimuksella – myös silloin, kun kukaan ei pääse paikalle.',
+    card1Title: 'Pesänhoitajat ja lakitoimistot',
+    card1Desc: 'Eritelty lasku, kuvadokumentointi ja tarvittaessa jopa 90 päivän maksuaika kuolinpesälle.',
+    card1Cta: 'Pesänhoitajien palvelu',
+    card2Title: 'Kiinteistönvälittäjät',
+    card2Desc: 'Asunto tyhjäksi ja siistiksi ennen kuvausta, näyttöä tai luovutusta.',
+    card2Cta: 'Välittäjien palvelu',
   },
 
   process: {
-    title: 'Näin se toimii',
+    title: 'Neljä askelta tyhjään kotiin',
     steps: [
       {
-        title: 'Kerro kohteesta',
-        desc: 'Kerro lyhyesti tilanteesta lomakkeella tai soittamalla. Vastaamme nopeasti.',
+        title: 'Lähetä kuvat tai soita',
+        desc: 'Kerro, missä kohde on ja mitä pitää tyhjentää. WhatsApp, lomake tai puhelu – mikä sinulle sopii.',
       },
       {
-        title: 'Saat kirjallisen tarjouksen',
-        desc: 'Teemme selkeän, kiinteän tarjouksen yhden arkipäivän sisällä.',
+        title: 'Saat kiinteän hinnan',
+        desc: 'Lähetämme kirjallisen tarjouksen vuorokauden sisällä. Hinta ei muutu kesken työn.',
       },
       {
-        title: 'Sovimme yksityiskohdat',
-        desc: 'Sovimme aikataulun ja käytännön asiat sinulle sopivalla tavalla.',
+        title: 'Valitse päivä',
+        desc: 'Sovitaan aloitus ja avainasiat. Sinun ei tarvitse olla paikalla.',
       },
       {
-        title: 'Hoidamme työn',
-        desc: 'Teemme työn sovittuna päivänä ja jätämme kodin siistiksi.',
+        title: 'Koti on tyhjä',
+        desc: 'Kannamme, lajittelemme ja viemme tavarat. Lopuksi saat kuvat tyhjästä kodista.',
       },
     ],
   },
 
   services: {
-    title: 'Palvelut',
-    allServicesNote: 'Katso kaikki palvelut ja niiden sisältö tarkemmin omalta sivultaan.',
-    situationTitle: 'Mitä tarvitset?',
+    title: 'Mitä tyhjennämme',
+    allServicesNote: 'Jokaisella palvelulla on oma sivunsa, jossa kerromme tarkemmin, mitä hintaan kuuluu.',
+    situationTitle: 'Mikä kuvaa tilannettasi?',
     groups: {
-      wholeProperty: { title: 'Kodit ja asunnot', desc: 'Kun kohteesta pitää tyhjentää kaikki.' },
-      itemsOnly: { title: 'Tavaroiden poisvienti', desc: 'Kun tarvitset vain yksittäisten tavaroiden tai tilan tyhjennyksen.' },
-      cleaning: { title: 'Siivous', desc: 'Kun asunto pitää saada luovutus- tai myyntikuntoon.' },
-      business: { title: 'Yrityksille', desc: 'Toimitilat, varastot ja muut yritystilat.' },
+      wholeProperty: { title: 'Koko koti tai mökki', desc: 'Kaikki tavarat pois kerralla.' },
+      itemsOnly: { title: 'Vain osa tavaroista', desc: 'Yksittäiset huonekalut, varasto tai kellari.' },
+      cleaning: { title: 'Siivous', desc: 'Asunto puhtaaksi myyntiä tai luovutusta varten.' },
+      business: { title: 'Yritykset ja taloyhtiöt', desc: 'Toimistot, liiketilat ja yhteiset varastot.' },
     },
   },
 
   servicesPage: {
     metaTitle: 'Tyhjennys- ja siivouspalvelut | Kotityhjäksi',
     metaDescription:
-      'Kaikki Kotityhjäksin palvelut yhdellä sivulla: kuolinpesän tyhjennys, muuttosiivous, asunnon ja varaston tyhjennys, huonekalujen poisvienti, loppusiivous ja yrityspalvelut. Tarjous 24 tunnin sisällä.',
+      'Kuolinpesän, asunnon, varaston ja mökin tyhjennys, huonekalujen poisvienti sekä loppu- ja muuttosiivous. Kiinteä hinta 24 tunnissa – Kotityhjäksi.',
     eyebrow: 'Palvelut',
-    h1: 'Miten voimme auttaa?',
+    h1: 'Mitä haluat saada tyhjäksi?',
     intro:
-      'Valitse tilanteeseesi sopiva palvelu. Voimme hoitaa koko kohteen tyhjennyksen tai auttaa yksittäisten tavaroiden, varaston, kierrätyksen tai loppusiivouksen kanssa.',
+      'Tyhjennämme koko kodin, yksittäisen varaston tai pelkän sohvan. Valitse alta lähin vaihtoehto – tai lähetä kuvat, niin kerromme, mikä sopii.',
     ctaQuote: 'Pyydä tarjous',
-    ctaPhotos: 'Lähetä kuvat kohteesta',
+    ctaPhotos: 'Lähetä kuvat',
 
-    needSelectorTitle: 'Mitä tarvitset?',
+    needSelectorTitle: 'Valitse tilanne',
     needSelectorItems: [
       {
         title: 'Kuolinpesä',
-        body: 'Läheisen koti tai asunto pitää tyhjentää.',
+        body: 'Edesmenneen läheisen koti pitää tyhjentää.',
         cta: 'Kuolinpesän tyhjennys',
       },
       {
-        title: 'Koko asunto tyhjäksi',
-        body: 'Muutto, myynti tai muu tilanne.',
+        title: 'Koko asunto',
+        body: 'Muutto, myynti tai vuokralaisen lähtö.',
         cta: 'Asunnon tyhjennys',
       },
       {
-        title: 'Asunto myyntiin',
-        body: 'Kohde tyhjäksi ja tarvittaessa siistiksi ennen seuraavaa vaihetta.',
+        title: 'Myyntiä varten',
+        body: 'Tyhjä ja siisti asunto ennen kuvausta tai näyttöä.',
         cta: 'Asunto myyntikuntoon',
       },
       {
-        title: 'Vain tavaraa pois',
-        body: 'Sohva, sänky, kaapit tai muuta irtaimistoa.',
+        title: 'Muutama huonekalu',
+        body: 'Sohva, sänky, kaappi tai kodinkone pois.',
         cta: 'Huonekalujen poisvienti',
       },
       {
-        title: 'Varasto tai kellari',
-        body: 'Tila pitää saada tyhjäksi.',
+        title: 'Varasto, kellari tai vintti',
+        body: 'Vuosien tavarat pois yhdellä kertaa.',
         cta: 'Varaston tyhjennys',
       },
       {
-        title: 'Siivous',
-        body: 'Loppusiivous tai muuttosiivous.',
+        title: 'Pelkkä siivous',
+        body: 'Loppu- tai muuttosiivous tyhjään asuntoon.',
         cta: 'Siivouspalvelut',
       },
     ],
 
-    primaryTitle: 'Kokonaispalvelut',
-    secondaryTitle: 'Muita palveluita',
+    primaryTitle: 'Isommat kokonaisuudet',
+    secondaryTitle: 'Pienemmät työt',
 
-    chainTitle: 'Yksi toimeksianto. Sovittu kokonaisuus.',
-    chainItems: ['Tyhjennys', 'Lajittelu', 'Kuljetus', 'Kierrätys / jätteenkäsittely', 'Tarvittaessa loppusiivous'],
+    chainTitle: 'Kaikki samalla tilauksella',
+    chainItems: ['Kantaminen', 'Lajittelu', 'Kuljetus', 'Kierrätys ja jätehuolto', 'Loppusiivous halutessasi'],
     chainBody:
-      'Sinun ei tarvitse järjestää jokaista vaihetta eri palveluntarjoajalta.',
+      'Yksi yhteydenotto riittää – sinun ei tarvitse etsiä erikseen kuljetusta, jäteasemaa ja siivoojaa.',
 
-    professionalsTitle: 'Ammattilaisille',
+    professionalsTitle: 'Yhteistyökumppaneille',
     professionalsBody:
-      'Palvelemme pesänhoitajia, asianajajia ja kiinteistönvälittäjiä koko Suomessa.',
+      'Teemme töitä pesänhoitajien, asianajajien ja kiinteistönvälittäjien kanssa eri puolilla Suomea.',
 
-    finalCtaTitle: 'Etkö tiedä, mikä palvelu sopii tilanteeseesi?',
+    finalCtaTitle: 'Et ole varma, mikä palvelu sopii?',
     finalCtaBody:
-      'Lähetä muutama kuva tai kerro lyhyesti kohteesta. Autamme valitsemaan oikean kokonaisuuden.',
+      'Ei tarvitsekaan olla. Lähetä kuvat tai kerro tilanteesta muutamalla lauseella, niin ehdotamme sopivan ratkaisun ja hinnan.',
     finalCtaPrimary: 'Lähetä kuvat',
     finalCtaSecondary: 'Pyydä tarjous',
   },
@@ -282,109 +282,109 @@ export const fi = {
   cleaningPage: {
     metaTitle: 'Loppusiivous ja muuttosiivous | Kotityhjäksi',
     metaDescription:
-      'Siivouspalvelu asuntojen myyntiin, luovutukseen ja remontin jälkeen. Loppusiivous, muuttosiivous ja tyhjennyksen jälkeinen siivous. Tarjous 24 tunnissa.',
+      'Loppusiivous, muuttosiivous ja tyhjennyksen jälkeinen siivous myyntiä, luovutusta tai remonttia varten. Kiinteä hinta 24 tunnissa – Kotityhjäksi.',
     eyebrow: 'Siivous',
-    h1: 'Siivous, kun asunto pitää saada valmiiksi seuraavaan vaiheeseen',
+    h1: 'Tyhjän asunnon siivous, kun avaimet vaihtavat omistajaa',
     intro:
-      'Tyhjennyksen yhteydessä tai erillisenä työnä hoidamme sovitun siivouksen esimerkiksi ennen asunnon myyntiä, luovutusta, remonttia tai uuden asukkaan muuttoa.',
+      'Siivoamme asunnon tyhjennyksen päätteeksi tai erikseen – ennen myyntiä, vuokralaisen vaihtoa, remonttia tai avainten luovutusta.',
 
-    whenTitle: 'Milloin siivouspalvelua tarvitaan?',
+    whenTitle: 'Tilanteita, joissa siivouksesta on apua',
     whenItems: [
-      { title: 'Kuolinpesän tyhjennyksen jälkeen', desc: 'Asunto siistiksi myyntiä tai luovutusta varten.' },
-      { title: 'Vuokralaisen poismuuton jälkeen', desc: 'Asunto luovutuskuntoon ennen uutta vuokralaista.' },
-      { title: 'Ennen asunnon myyntiä', desc: 'Kohde siistiksi kuvausta ja näyttöä varten.' },
-      { title: 'Ennen uuden vuokralaisen muuttoa', desc: 'Puhdas asunto odottamassa uutta asukasta.' },
-      { title: 'Ennen luovutusta', desc: 'Myynti- tai vuokrasopimuksen mukainen loppusiivous.' },
-      { title: 'Raivaustyhjennyksen jälkeen', desc: 'Perusteellinen siivous, kun tavarat on viety pois.' },
+      { title: 'Kuolinpesän jälkeen', desc: 'Tyhjennetty koti puhtaaksi ennen myyntiä tai luovutusta.' },
+      { title: 'Vuokralaisen lähdettyä', desc: 'Asunto valmiiksi seuraavaa vuokralaista varten.' },
+      { title: 'Ennen myynti-ilmoitusta', desc: 'Siisti koti näyttää paremmalta kuvissa ja näytöllä.' },
+      { title: 'Ennen muuttoa sisään', desc: 'Uusi koti puhtaana jo ensimmäisenä päivänä.' },
+      { title: 'Luovutuspäivä edessä', desc: 'Kauppakirjan mukainen kunto ilman omaa vaivaa.' },
+      { title: 'Raivauksen jälkeen', desc: 'Perusteellinen puhdistus, kun tavaraa on ollut paljon.' },
     ],
 
-    servicesTitle: 'Siivouspalvelut',
-    servicesIntro: 'Tarjoamme siivousta tilanteen mukaan - erillisenä tai osana kokonaistyhjennystä.',
+    servicesTitle: 'Siivousvaihtoehdot',
+    servicesIntro: 'Siivouksen voi tilata yksinään tai lisätä samaan tilaukseen tyhjennyksen kanssa.',
     servicesItems: [
       {
         key: 'final-cleaning',
         title: 'Loppusiivous',
-        desc: 'Perusteellinen puhdistus myyntiin, luovutukseen tai remontin jälkeen.',
+        desc: 'Lattiasta kattoon ennen myyntiä, luovutusta tai remontin jälkeen.',
       },
       {
         key: 'move-out-cleaning',
         title: 'Muuttosiivous',
-        desc: 'Vuokra-asunto luovutuskuntoon ajallaan.',
+        desc: 'Vuokra-asunto vuokranantajan vaatimaan kuntoon.',
       },
       {
         key: 'after-clearing',
-        title: 'Tyhjennyksen jälkeinen siivous',
-        desc: 'Kun tavarat on viety pois, asunto siivotaan seuraavaa vaihetta varten.',
+        title: 'Siivous tyhjennyksen jälkeen',
+        desc: 'Heti kun tavarat on viety, sama tiimi siivoaa jäljet.',
       },
       {
         key: 'deep-clearing',
         title: 'Raivaussiivous',
-        desc: 'Vaativampi siivous, kun tilassa on paljon jälkeenjäänyttä likaa, pölyä tai roskaa.',
+        desc: 'Vaativa siivous, kun asunnossa on kertynyttä roskaa, likaa tai hajuja.',
       },
     ],
 
-    combinedTitle: 'Tyhjäksi ja puhtaaksi samalla toimeksiannolla',
+    combinedTitle: 'Tyhjä ja puhdas samalla kertaa',
     combinedBody:
-      'Kun asunto tai muu tila pitää saada tyhjäksi, voimme sopia samalla myös tarvittavasta loppu- tai raivaussiivouksesta. Sinun ei tarvitse järjestää tyhjennystä ja siivousta eri palveluntarjoajilta.',
+      'Kun tilaat tyhjennyksen ja siivouksen yhdessä, ne tehdään peräkkäin samalla aikataululla. Yksi tilaus, yksi lasku, valmis asunto.',
 
-    processTitle: 'Näin se toimii',
+    processTitle: 'Näin siivous etenee',
     processSteps: [
-      { title: 'Kerro kohteesta', desc: 'Kerro lyhyesti tilanteesta ja toiveista.' },
-      { title: 'Saat tarjouksen', desc: 'Sovittu siivous tai tyhjennys + siivous kirjallisena tarjouksena.' },
-      { title: 'Sovitaan aikataulu', desc: 'Aikataulu räätälöidään tilanteesi mukaan.' },
-      { title: 'Asunto valmiiksi', desc: 'Siivouksen jälkeen tila on valmis seuraavaan vaiheeseen.' },
+      { title: 'Kerro asunnosta', desc: 'Koko, tilanne ja toivottu valmistumispäivä.' },
+      { title: 'Saat hinnan', desc: 'Pelkkä siivous tai tyhjennys + siivous – kiinteä hinta kirjallisena.' },
+      { title: 'Sovitaan päivä', desc: 'Aikataulu sovitetaan luovutukseen tai näyttöön.' },
+      { title: 'Valmis', desc: 'Asunto on puhdas ja valmis seuraavalle.' },
     ],
 
-    areasTitle: 'Palvelemme koko Suomea',
+    areasTitle: 'Siivoamme samoilla alueilla kuin tyhjennämme',
     areasBody:
-      'Siivouspalvelu on saatavilla samoilla alueilla kuin tyhjennyspalvelumme. Tarkista omasi Palvelualueet-sivulta.',
-    areasCta: 'Katso palvelualueet',
+      'Siivous on saatavilla kaikilla palvelualueillamme. Katso oma paikkakuntasi palvelualueiden sivulta.',
+    areasCta: 'Palvelualueet',
 
-    faqTitle: 'Usein kysyttyä siivouksesta',
+    faqTitle: 'Kysymyksiä siivouksesta',
     faq: [
       {
-        q: 'Sisältyykö siivous automaattisesti tyhjennykseen?',
-        a: 'Ei. Siivous sovitaan erikseen ja sisällytetään tarjoukseen tarpeen mukaan.',
+        q: 'Kuuluuko siivous tyhjennyksen hintaan?',
+        a: 'Ei automaattisesti. Lisäämme siivouksen tarjoukseen, jos haluat asunnon samalla puhtaaksi.',
       },
       {
-        q: 'Voiko tilata vain siivouksen ilman tyhjennystä?',
-        a: 'Kyllä. Siivouksen voi tilata itsenäisenä palveluna, kun tila on jo tyhjä.',
+        q: 'Voinko tilata pelkän siivouksen?',
+        a: 'Voit. Jos asunto on jo tyhjä, siivous on oma, erillinen työnsä.',
       },
       {
-        q: 'Mitä eroa on loppusiivouksella ja muuttosiivouksella?',
-        a: 'Muuttosiivous on suunnattu vuokra-asunnon luovutukseen. Loppusiivous sopii myös myyntiä, remonttia ja muita tilanteita varten.',
+        q: 'Mikä ero on loppusiivouksella ja muuttosiivouksella?',
+        a: 'Muuttosiivous tehdään vuokra-asunnon luovutusta varten. Loppusiivous on laajempi ja sopii myös myyntiin, remontin jälkeen ja kuolinpesiin.',
       },
       {
-        q: 'Kuinka nopeasti siivous saadaan tehtyä?',
-        a: 'Aikataulu sovitaan tilanteen mukaan. Tarjouksen saat yleensä vuorokauden sisällä.',
+        q: 'Kuinka nopeasti siivous onnistuu?',
+        a: 'Hinnan saat yleensä vuorokauden sisällä, ja päivä sovitaan luovutuksen tai näytön mukaan.',
       },
     ],
 
-    finalCtaTitle: 'Tarvitsetko siivousta tai tyhjennystä ja siivousta?',
+    finalCtaTitle: 'Pelkkä siivous vai tyhjennys ja siivous?',
     finalCtaBody:
-      'Kerro kohteesta ja toiveistasi, niin ehdotamme oikeaa kokonaisuutta ja kiinteää tarjousta.',
+      'Kerro asunnosta ja aikataulusta, niin ehdotamme sopivan yhdistelmän ja kiinteän hinnan.',
     finalCtaPrimary: 'Pyydä tarjous',
-    finalCtaSecondary: 'Katso palvelualueet',
+    finalCtaSecondary: 'Palvelualueet',
   },
 
   whyUs: {
-    title: 'Miksi valita Kotityhjäksi',
+    title: 'Miksi Kotityhjäksi?',
     points: [
       {
         title: 'Renovim Oy, Y-tunnus {businessId}',
-        desc: 'Rekisteröity suomalainen yritys, ei harmaata taloutta.',
+        desc: 'Suomalainen yritys, joka hoitaa verot ja vakuutukset kuten kuuluu.',
       },
       {
-        title: 'Vakuutettu toiminta',
-        desc: 'Työmme on vakuutettu, joten voit luottaa siihen huoletta.',
+        title: 'Vakuutettu työ',
+        desc: 'Jos jotain sattuu, vahingot korvataan – sinun ei tarvitse kantaa riskiä.',
       },
       {
-        title: 'Vastuullinen kierrätys',
-        desc: 'Kierrätämme ja ohjaamme uudelleenkäyttöön soveltuvia tavaroita mahdollisuuksien mukaan. Loput toimitetaan asianmukaiseen jätehuoltoon.',
+        title: 'Tavarat uusiin käsiin',
+        desc: 'Ehjät huonekalut ja tavarat menevät kierrätykseen ja lahjoituksiin. Vain loput päätyvät jätehuoltoon.',
       },
       {
-        title: 'Palvelemme koko Suomea',
-        desc: 'Teemme tyhjennyksiä ja siivouksia useilla paikkakunnilla ympäri Suomen.',
+        title: 'Paikallisesti eri puolilla Suomea',
+        desc: 'Tyhjennämme ja siivoamme koteja yli 20 paikkakunnalla.',
       },
     ],
   },
@@ -392,214 +392,107 @@ export const fi = {
   areasPage: {
     metaTitle: 'Palvelualueet | Kotityhjäksi',
     metaDescription:
-      'Kotityhjäksi palvelee useilla paikkakunnilla ympäri Suomen. Tarkista kaupunki tai postinumero, katso palvelut ja pyydä tarjous.',
+      'Katso, millä paikkakunnilla Kotityhjäksi tyhjentää koteja, kuolinpesiä ja varastoja. Tarkista oma alueesi postinumerolla ja pyydä tarjous.',
     eyebrow: 'Palvelualueet',
     h1: 'Tyhjennyspalvelu lähelläsi',
     intro:
-      'Valitse paikkakunta tai tarkista postinumerolla, palvelemmeko alueellasi.',
+      'Etsi paikkakuntasi listasta tai kirjoita postinumero – näet heti, tulemmeko alueellesi.',
 
-    searchTitle: 'Missä tarvitset palvelua?',
-    searchLabel: 'Kaupunki tai postinumero',
-    searchPlaceholder: 'esim. Tampere tai 33100',
+    searchTitle: 'Missä kohde sijaitsee?',
+    searchLabel: 'Paikkakunta tai postinumero',
+    searchPlaceholder: 'esim. Vaasa tai 65100',
     searchButton: 'Tarkista',
-    searchInvalid: 'Anna kelvollinen kaupungin nimi tai 5-numeroinen postinumero.',
-    searchMatchPrefix: '✓ Palvelemme ',
-    searchMatchSuffix: ' ja lähialueilla.',
-    searchNoMatch: 'Emme tunnistaneet aluetta suoraan. Ota yhteyttä, niin tarkistamme saatavuuden alueellesi.',
-    searchContactCta: 'Kysy palvelusta',
+    searchInvalid: 'Kirjoita paikkakunnan nimi tai viisinumeroinen postinumero.',
+    searchMatchPrefix: '✓ Tulemme ',
+    searchMatchSuffix: ' ja lähikuntiin.',
+    searchNoMatch: 'Aluetta ei löytynyt listalta. Kysy meiltä – usein pääsemme myös listan ulkopuolelle.',
+    searchContactCta: 'Kysy aluettasi',
 
-    topCitiesTitle: 'Suurimmat palvelualueet',
-    regionsTitle: 'Palvelualueet maakunnittain',
+    topCitiesTitle: 'Suosituimmat paikkakunnat',
+    regionsTitle: 'Paikkakunnat maakunnittain',
 
-    promiseTitle: 'Sama selkeä palvelu paikkakunnasta riippumatta',
+    promiseTitle: 'Sama palvelu, missä tahansa asut',
     promiseFeatures: [
-      'Kirjallinen tarjous',
-      'Sovittu kokonaisuus',
-      'Tyhjennys ja kuljetus',
-      'Kierrätys / jätteenkäsittely',
-      'Loppusiivous tarvittaessa',
+      'Kiinteä hinta kirjallisena',
+      'Yksi tilaus kaikkeen',
+      'Kantaminen ja kuljetus',
+      'Kierrätys ja jätemaksut',
+      'Loppusiivous halutessasi',
     ],
 
-    finalCtaTitle: 'Etkö löytänyt omaa aluettasi?',
+    finalCtaTitle: 'Eikö paikkakuntasi ole listalla?',
     finalCtaBody:
-      'Ota yhteyttä ja kerro, missä tarvitset apua. Tarkistamme mielellämme, voimmme palvella alueellasi.',
+      'Kerro, missä kohde on. Katsomme mielellämme, saammeko sen mahtumaan aikatauluun.',
     finalCtaPrimary: 'Pyydä tarjous',
-    finalCtaSecondary: 'Soita meille',
+    finalCtaSecondary: 'Soita',
   },
 
   areas: {
-    title: 'Keskeisiä palvelualueitamme',
-    subtitle: 'Palvelemme myös monilla muilla paikkakunnilla. Tarkista saatavuus postinumerolla tai pyydä tarjous.',
+    title: 'Paikkakuntia, joilla toimimme',
+    subtitle: 'Lista ei ole kattava – kysy myös muilta paikkakunnilta tai tarkista postinumerolla.',
     viewCity: 'Katso {city}',
-    serviceEyebrow: 'Palvelumme',
+    serviceEyebrow: 'Miten autamme',
     serviceHeadline:
-      'Saat meiltä kokonaisvaltaisen palvelun tilan tyhjennyksestä tavaroiden lajitteluun, kierrätykseen ja tarvittaessa loppusiivoukseen.',
+      'Sinä kerrot, mitä pitää tyhjentää. Me hoidamme kantamisen, lajittelun, kuljetuksen, kierrätyksen ja tarvittaessa siivouksen.',
     features: [
       {
-        title: 'Aikaa ja mielenrauhaa',
-        desc: 'Vapautamme aikaanne ja vähennämme stressiä - hoidamme irtaimiston poiston, lajittelun ja tarvittaessa siivouksen yhdellä sopimuksella.',
+        title: 'Säästät viikonloppusi',
+        desc: 'Ei peräkärryä, jonottamista jäteasemalla tai selkäkipuja – teemme raskaan työn puolestasi.',
       },
       {
-        title: 'Asiantuntevaa apua',
-        desc: 'Käymme jokaisen kohteen huolellisesti läpi, olipa kyse henkilökohtaisista esineistä tai suurista huonekaluista.',
+        title: 'Huolellinen käsittely',
+        desc: 'Muistoesineet ja paperit käsitellään yhtä tarkasti kuin isot huonekalut.',
       },
       {
-        title: 'Reilua hinnoittelua',
-        desc: 'Ei yllätyksiä eikä piilokuluja. Saatte aina kiinteän tarjouksen etukäteen, ennen kuin sitoudutte mihinkään.',
+        title: 'Hinta tiedossa etukäteen',
+        desc: 'Kiinteä hinta ennen työn alkua. Ei tuntilaskutusta, ei jälkikäteen tulevia lisiä.',
       },
     ],
   },
 
   testimonials: {
     title: 'Asiakkaiden kokemuksia',
-    // Used on a city page instead of the city-specific testimonialsTitle
-    // when there aren't enough genuinely local reviews to back that claim
-    // up (see Testimonials.astro's MIN_LOCAL threshold) - explicitly says
-    // "around Finland" so it never implies these are local when they're
-    // not.
-    nationalFallbackTitle: 'Asiakkaidemme kokemuksia ympäri Suomen',
-    seeMore: 'Lisää asiakkaiden kokemuksia',
-    items: [
-      {
-        quote:
-          'Isäni kodin tyhjennys hoitui kunnioittavasti ja ilman kiirettä. Sain tarjouksen jo seuraavana päivänä.',
-        name: 'Anja',
-        context: 'Helsinki',
-        rating: 5,
-      },
-      {
-        quote:
-          'Pesänhoitajana arvostan sitä, että lasku ja aikataulu olivat selvät heti alusta. Suosittelen kollegoille.',
-        name: 'Markku',
-        context: 'asianajaja',
-        rating: 5,
-      },
-      {
-        quote:
-          'Muuttosiivous oli huolellinen ja asunto luovutuskunnossa ajallaan. Kiitos avusta raskaana aikana.',
-        name: 'Liisa',
-        context: 'Tampere',
-        rating: 5,
-      },
-      {
-        quote: 'Kellarikomero oli täynnä vuosikymmenten tavaraa. Nyt se on tyhjä ja siisti, yhdessä päivässä.',
-        name: 'Pekka',
-        context: 'Espoo',
-        rating: 5,
-      },
-      {
-        quote:
-          'Tilasin loppusiivouksen ennen asunnon myyntiä. Välittäjä kehui jälkeä, ja asunto meni nopeasti kaupaksi.',
-        name: 'Sari',
-        context: 'Turku',
-        rating: 5,
-      },
-      {
-        quote: 'Yksi vanha sohva piti saada pois, eikä mikään muuttofirma huolinut niin pientä keikkaa. Nämä ottivat.',
-        name: 'Jussi',
-        context: 'Oulu',
-        rating: 5,
-      },
-      {
-        quote:
-          'Isäntäni jäi hoivakotiin ja asunto piti tyhjentää nopealla aikataululla. Homma hoitui viikossa alusta loppuun.',
-        name: 'Minna',
-        context: 'Vantaa',
-        rating: 5,
-      },
-      {
-        quote: 'Isännöitsijänä tilaan taloyhtiön kellaritalkoot heiltä joka vuosi. Aina samalla laadulla ja aikataulussa.',
-        name: 'Antti',
-        context: 'isännöitsijä',
-        rating: 5,
-      },
-      {
-        quote: 'Arvoesineet ja paperit käytiin läpi ennen muuta tavaraa, aivan kuten oli sovittu. Se toi rauhan.',
-        name: 'Riitta',
-        context: 'Jyväskylä',
-        rating: 5,
-      },
-      {
-        quote: 'Nopea nouto, reilu hinta. Ei tarvinnut selittää mitään kahdesti.',
-        name: 'Timo',
-        context: 'Lahti',
-        rating: 5,
-      },
-      {
-        quote:
-          'Muutimme kiireellä toiselle paikkakunnalle. Siivous oli valmiina juuri silloin kun avaimet piti luovuttaa.',
-        name: 'Hanna',
-        context: 'Kuopio',
-        rating: 5,
-      },
-      {
-        quote: 'Vanhempieni ullakko oli täynnä laatikoita, joita kukaan ei ollut avannut vuosiin. Nyt tila on käytössä.',
-        name: 'Olli',
-        context: 'Pori',
-        rating: 5,
-      },
-      {
-        quote:
-          'Teen paljon yhteistyötä eri palveluntarjoajien kanssa, ja tämä on ollut yksi luotettavimmista. Aikataulut pitävät.',
-        name: 'Kaisa',
-        context: 'pesänhoitaja',
-        rating: 5,
-      },
-      {
-        quote: 'Soitin yhdestä sohvasta, ja he tulivat samalla viikolla. Ei mitään ylimääräistä säätöä.',
-        name: 'Ville',
-        context: 'Raisio',
-        rating: 5,
-      },
-      {
-        quote: 'Remontin jälkeinen pöly oli joka raosta. Loppusiivouksen jälkeen asunto tuoksui ihan uudelta.',
-        name: 'Elina',
-        context: 'Nokia',
-        rating: 5,
-      },
-      {
-        quote: 'Tyhjensimme vanhan toimitilan yrityksen puolesta. Lasku meni suoraan yritykselle, kuten oli sovittu.',
-        name: 'Matti',
-        context: 'Kangasala',
-        rating: 5,
-      },
-    ],
+    nationalFallbackTitle: 'Asiakkaiden kokemuksia',
+    seeMore: 'Lisää kokemuksia',
+    // Kotityhjäksi is a new brand: only real, Kotityhjäksi-specific reviews
+    // go here (the section is hidden while the list is empty).
+    items: [],
   },
 
   form: {
     title: 'Pyydä tarjous',
-    subtitle: 'Täytä lomake, niin olemme yhteydessä 24 tunnin sisällä.',
+    subtitle: 'Täytä tiedot, niin saat kiinteän hinnan vuorokauden sisällä.',
     name: 'Nimi',
-    phone: 'Puhelinnumero',
+    phone: 'Puhelin',
     email: 'Sähköposti',
     city: 'Paikkakunta',
     cityPlaceholder: 'Valitse paikkakunta',
-    service: 'Palvelu',
-    servicePlaceholder: 'Valitse palvelu',
-    serviceOther: 'Muu / en ole varma',
-    timeline: 'Millä aikataululla? (valinnainen)',
-    timelinePlaceholder: 'Valitse, jos tiedät jo',
-    message: 'Kerro lyhyesti tilanteesta',
-    messagePlaceholder: 'Esim. asunnon koko, aikataulutoive tai muu tärkeä tieto',
-    submit: 'Lähetä tarjouspyyntö',
+    service: 'Mitä tyhjennetään?',
+    servicePlaceholder: 'Valitse',
+    serviceOther: 'Jotain muuta / en tiedä',
+    timeline: 'Milloin? (vapaaehtoinen)',
+    timelinePlaceholder: 'Valitse, jos tiedossa',
+    message: 'Kerro kohteesta',
+    messagePlaceholder: 'Esim. neliöt, kerros, onko hissiä, toivottu päivä',
+    submit: 'Lähetä',
     submitting: 'Lähetetään…',
-    reassurance: ['Ei sitoumuksia', 'Vastaus 24 tunnin sisällä', 'Tietosi käsitellään turvallisesti'],
-    privacyNote: 'Tietosi käsitellään luottamuksellisesti. Lue {privacyLink}.',
+    reassurance: ['Maksuton', 'Hinta 24 tunnissa', 'Tiedot pysyvät meillä'],
+    privacyNote: 'Käsittelemme tietosi luottamuksellisesti. Katso {privacyLink}.',
     privacyLinkText: 'tietosuojaseloste',
-    successTitle: 'Kiitos yhteydenotostasi!',
-    successBody: 'Olemme sinuun yhteydessä 24 tunnin sisällä.',
+    successTitle: 'Kiitos, viesti tuli perille!',
+    successBody: 'Palaamme asiaan vuorokauden sisällä.',
     errorTitle: 'Jotain meni pieleen',
-    errorBody: 'Yritä hetken kuluttua uudelleen tai soita meille suoraan: {phone}.',
-    errorRequired: 'Täytä tämä kenttä.',
-    errorEmail: 'Tarkista sähköpostiosoite.',
-    errorPhone: 'Tarkista puhelinnumero.',
+    errorBody: 'Kokeile hetken päästä uudelleen tai soita suoraan: {phone}.',
+    errorRequired: 'Tämä tieto tarvitaan.',
+    errorEmail: 'Sähköpostiosoite näyttää virheelliseltä.',
+    errorPhone: 'Puhelinnumero näyttää virheelliseltä.',
     honeypotLabel: 'Jätä tämä kenttä tyhjäksi',
   },
 
   footer: {
     company: 'Kotityhjäksi · Renovim Oy',
     businessId: 'Y-tunnus',
-    tagline: 'Kodin tyhjennys ja siivous kunnioittavasti eri puolilla Suomea.',
+    tagline: 'Kodit, kuolinpesät ja varastot tyhjäksi – kiinteällä hinnalla.',
     contact: 'Yhteystiedot',
     links: 'Linkit',
     legal: 'Tietosuoja ja ehdot',
@@ -611,221 +504,207 @@ export const fi = {
   professionals: {
     metaTitle: 'Kuolinpesän tyhjennys pesänhoitajille ja lakitoimistoille',
     metaDescription:
-      'Kuolinpesien tyhjennys pesänhoitajille ja lakitoimistoille: kirjallinen tarjous, dokumentointi, etäjärjestelyt ja jopa 90 päivän maksuaika.',
-    eyebrow: 'Pesänhoitajille ja lakitoimistoille',
-    h1: 'Kuolinpesien tyhjennyspalvelu pesänhoitajille ja lakitoimistoille',
+      'Pesänhoitajille ja lakitoimistoille: kuolinpesän tyhjennys kiinteällä hinnalla, eritelty lasku, kuvadokumentointi ja tarvittaessa jopa 90 päivän maksuaika.',
+    eyebrow: 'Pesänhoitajat ja lakitoimistot',
+    h1: 'Kuolinpesän tyhjennys pesänhoitajan ja asianajajan tueksi',
     intro:
-      'Yksi kumppani tyhjennykseen, dokumentointiin, kierrätykseen ja asunnon luovutus- tai myyntikuntoon saattamiseen.',
+      'Hoidamme kuolinpesän käytännön puolen – tyhjennyksen, kierrätyksen, dokumentoinnin ja siivouksen – niin että sinä voit keskittyä pesän hallintoon.',
     audience:
-      'Palvelemme pesänselvittäjiä, pesänjakajia, asianajotoimistoja, testamentin toimeenpanijoita ja kuolinpesien osakkaita eri puolilla Suomea.',
+      'Toimeksiantajinamme ovat pesänselvittäjät, pesänjakajat, asianajotoimistot, testamentin toimeenpanijat ja kuolinpesien osakkaat eri puolilla Suomea.',
     problem:
-      'Kuolinpesän tyhjennys on usein vain yksi osa laajempaa kokonaisuutta. Asunto voidaan joutua saattamaan nopeasti myyntikuntoon, osakkaita voi olla useita ja eri paikkakunnilla, samalla kun kustannukset ja tavaroiden käsittely täytyy pystyä dokumentoimaan selkeästi.',
-    ctaQuote: 'Pyydä kirjallinen tarjous',
-    ctaPartnership: 'Kysy yhteistyömallista',
+      'Kuolinpesän tyhjennykseen liittyy usein kiire, useita osakkaita eri paikkakunnilla ja tarve todentaa kulut. Siksi teemme jokaisesta vaiheesta läpinäkyvän: hinta, työn rajaus ja lopputulos ovat kirjallisina tallessa.',
+    ctaQuote: 'Pyydä tarjous kuolinpesästä',
+    ctaPartnership: 'Kysy jatkuvasta yhteistyöstä',
 
-    // Four compact benefit cards right under the hero.
     trustCards: [
-      { title: 'Tarjous nopeasti', desc: 'Kirjallinen ja eritelty tarjous.', icon: 'document-check' },
-      { title: 'Jopa 90 pv maksuaikaa', desc: 'Sovitaan tapauskohtaisesti.', icon: 'calendar-check' },
-      { title: 'Dokumentoitu työ', desc: 'Yhteenveto ja kuvallinen dokumentointi tarvittaessa.', icon: 'shield-check' },
-      { title: 'Etänä hoidettavissa', desc: 'Osakkaiden ei tarvitse välttämättä olla paikalla.', icon: 'map-pin' },
+      { title: 'Hinta vuorokaudessa', desc: 'Eritelty kirjallinen tarjous.', icon: 'document-check' },
+      { title: 'Maksuaikaa jopa 90 pv', desc: 'Tapauskohtaisesti, kirjallisesti sovittuna.', icon: 'calendar-check' },
+      { title: 'Kuvat ja raportti', desc: 'Työn eteneminen ja lopputulos todennettuna.', icon: 'shield-check' },
+      { title: 'Ei tarvetta matkustaa', desc: 'Osakkaiden ei tarvitse tulla paikalle.', icon: 'map-pin' },
     ],
 
-    whyTitle: 'Miksi pesänhoitajat ja lakitoimistot käyttävät Kotityhjäksiä?',
+    whyTitle: 'Mitä pesänhoitaja saa Kotityhjäksiltä?',
     whyPoints: [
       {
-        title: 'Kirjallinen tarjous',
-        desc: 'Työn laajuus ja kustannukset sovitaan kirjallisesti ennen työn aloittamista, valmiina liitettäväksi pesän asiakirjoihin.',
+        title: 'Hinta paperilla etukäteen',
+        desc: 'Kirjallinen tarjous kertoo työn laajuuden ja kokonaishinnan ennen aloitusta – helppo liittää pesän asiakirjoihin.',
       },
       {
-        title: 'Selkeä laskutus',
-        desc: 'Lasku voidaan osoittaa sovitun mukaisesti suoraan kuolinpesälle tai toimeksiantavalle taholle, eritellyin kustannuksin.',
+        title: 'Eritelty lasku',
+        desc: 'Laskutamme kuolinpesää tai toimeksiantajaa sovitusti, ja kustannukset on eritelty selkeästi.',
       },
       {
-        title: 'Joustava maksuaika',
-        desc: 'Kuolinpesälle voidaan tapauskohtaisesti sopia pidempi maksuaika, enintään 90 päivää - ks. tarkemmin alla.',
+        title: 'Pidempi maksuaika',
+        desc: 'Kuolinpesälle voidaan tapauskohtaisesti sopia enintään 90 päivän maksuaika – lue lisää alempaa.',
       },
       {
-        title: 'Dokumentointi',
-        desc: 'Työn eteneminen ja lopputulos voidaan tarvittaessa dokumentoida sovitulla tavalla, esimerkiksi kuvin.',
+        title: 'Todennettu työ',
+        desc: 'Kuvaamme kohteen ennen ja jälkeen sekä tarvittaessa työn aikana, jotta lopputulos on helppo osoittaa.',
       },
       {
-        title: 'Etänä hoidettava toimeksianto',
-        desc: 'Osakkaiden, pesänhoitajan tai asianajajan ei tarvitse välttämättä olla itse paikalla - avainten luovutus ja yhteydenpito voidaan sopia etänä.',
+        title: 'Toimii etänä',
+        desc: 'Avaimet, ohjeet ja yhteydenpito hoituvat etäyhteyksin – kenenkään ei tarvitse matkustaa kohteeseen.',
       },
       {
-        title: 'Yksi yhteyshenkilö',
-        desc: 'Viestintä voi kulkea pesänhoitajan tai asianajotoimiston kautta, tai sovittaessa suoraan osakkaiden kanssa.',
+        title: 'Viestintä sinun ehdoillasi',
+        desc: 'Asioimme vain toimeksiantajan kanssa tai suoraan osakkaiden kanssa – kuten sovitaan.',
       },
     ],
 
-    // Section 2 / 28: the 90-day payment term. Wording deliberately stays
-    // within the brief's exact safety boundaries - "voimme sopia",
-    // "tapauskohtaisesti", "enintään 90 päivää", always agreed in writing
-    // before work starts. Never call it credit, financing, or a loan;
-    // never say payment depends on the property being sold; never imply
-    // automatic approval or that every estate qualifies.
     paymentTerm: {
-      title: 'Joustava maksuaika kuolinpesille, jopa 90 päivää',
-      body: 'Ymmärrämme, että kuolinpesän varat eivät aina ole heti käytettävissä, vaikka asunto pitäisi tyhjentää nopeasti esimerkiksi myyntiä tai luovutusta varten.',
+      title: 'Kuolinpesälle maksuaikaa jopa 90 päivää',
+      body: 'Pesän varat eivät aina ole heti käytössä, vaikka asunto pitäisi saada pian tyhjäksi myyntiä tai luovutusta varten.',
       body2:
-        'Siksi voimme sopia kuolinpesälle tapauskohtaisesti pidemmän maksuajan, enintään 90 päivää työn valmistumisesta.',
+        'Siksi voimme tapauskohtaisesti sopia kuolinpesän kanssa pidemmästä maksuajasta, enintään 90 päivää työn valmistumisesta.',
       body3:
-        'Näin tyhjennystä ja asunnon myyntiin valmistelua ei tarvitse välttämättä siirtää vain siksi, että pesän varojen vapautuminen vie aikaa.',
-      note: 'Pidennetystä maksuajasta sovitaan aina kirjallisesti ennen työn aloittamista.',
+        'Tyhjennystä ei siis tarvitse lykätä vain siksi, että pesän varojen vapautuminen kestää.',
+      note: 'Pidennetty maksuaika sovitaan aina kirjallisesti ennen työn aloittamista.',
     },
 
-    scopeTitle: 'Kuolinpesä voidaan hoitaa yhdellä toimeksiannolla',
-    scopeIntro: 'Toimeksiannon laajuudesta sovitaan aina tapauskohtaisesti - kaikki kohdat eivät sisälly automaattisesti jokaiseen toimeksiantoon.',
+    scopeTitle: 'Koko kuolinpesä yhdellä toimeksiannolla',
+    scopeIntro: 'Sovimme laajuuden aina kohteen mukaan – kaikki alla oleva ei kuulu automaattisesti jokaiseen työhön.',
     scopeItems: [
-      { title: 'Kuolinpesän tyhjennys', desc: 'Irtaimiston lajittelu, kantaminen ja poisvienti.' },
+      { title: 'Tyhjennys', desc: 'Irtaimisto lajitellaan, kannetaan ja viedään pois.' },
       {
-        title: 'Tärkeiden asiakirjojen ja arvoesineiden erottelu',
-        desc: 'Sovitut tavarat jätetään koskematta tai erotellaan myöhempää käsittelyä varten.',
+        title: 'Asiakirjat ja arvoesineet erikseen',
+        desc: 'Sovitut tavarat jätetään paikalleen tai kerätään talteen myöhempää käsittelyä varten.',
       },
       {
         title: 'Kierrätys ja jätehuolto',
-        desc: 'Käyttökelpoiset tavarat ja materiaalit ohjataan mahdollisuuksien mukaan uudelleenkäyttöön tai kierrätykseen, ja jätteet asianmukaiseen jätehuoltoon.',
+        desc: 'Ehjät tavarat ohjataan uusiokäyttöön ja kierrätykseen, loput asianmukaiseen jätehuoltoon.',
       },
-      { title: 'Loppusiivous', desc: 'Tarvittaessa asunto siivotaan luovutus- tai myyntikuntoon.' },
-      { title: 'Dokumentointi', desc: 'Kohde ja työn lopputulos voidaan tarvittaessa dokumentoida kuvilla.' },
+      { title: 'Siivous', desc: 'Asunto siivotaan tarvittaessa myynti- tai luovutuskuntoon.' },
+      { title: 'Kuvadokumentointi', desc: 'Kohde ja lopputulos kuvataan sovitusti.' },
     ],
 
-    saleProcessTitle: 'Kun asunto pitää saada nopeasti myyntiin',
+    saleProcessTitle: 'Kun asunto halutaan nopeasti myyntiin',
     saleProcessSteps: [
-      'Kohteen tiedot tai kuvat toimitetaan Kotityhjäksille',
-      'Kirjallinen tarjous toimitetaan',
-      'Avainten luovutus ja työn rajaus sovitaan',
-      'Säilytettävät tavarat tunnistetaan',
-      'Tyhjennys, lajittelu ja poisvienti tehdään',
-      'Tarvittaessa tehdään loppusiivous',
-      'Sovittu dokumentaatio toimitetaan',
-      'Kohde voidaan siirtää seuraavaan vaiheeseen, esimerkiksi välittäjälle',
+      'Saamme kohteen tiedot tai kuvat',
+      'Lähetämme kirjallisen tarjouksen',
+      'Sovitaan avaimet ja työn rajaus',
+      'Säästettävät tavarat merkitään',
+      'Tyhjennämme, lajittelemme ja viemme tavarat',
+      'Siivoamme, jos niin sovitaan',
+      'Toimitamme kuvat ja yhteenvedon',
+      'Asunto on valmis välittäjälle tai luovutukseen',
     ],
 
-    remoteTitle: 'Ettekö itse ole samalla paikkakunnalla?',
+    remoteTitle: 'Asutteko muualla kuin kohteen paikkakunnalla?',
     remoteBody:
-      'Ei haittaa. Kuolinpesän tyhjennys voidaan sopia myös silloin, kun pesänhoitaja, asianajaja tai osakkaat asuvat toisella paikkakunnalla tai ulkomailla.',
+      'Se on meille arkea. Moni pesänhoitaja, asianajaja ja osakas hoitaa tyhjennyksen kokonaan toiselta paikkakunnalta tai ulkomailta.',
     remoteBody2:
-      'Avainten luovutus, työn rajaus ja yhteydenpito voidaan sopia etänä. Tarvittaessa työn etenemistä ja lopputulosta voidaan dokumentoida kuvilla.',
-    remoteCta: 'Pyydä tarjous etänä hoidettavaan kohteeseen',
+      'Avaimet, työohjeet ja yhteydenpito sovitaan etänä, ja saat kuvat työn eri vaiheista.',
+    remoteCta: 'Pyydä tarjous etänä hoidettavasta kohteesta',
 
-    cooperationTitle: 'Hoidatteko useita kuolinpesiä?',
+    cooperationTitle: 'Hoidatteko useita kuolinpesiä vuodessa?',
     cooperationBody:
-      'Jos toimistonne tai organisaationne hoitaa säännöllisesti kuolinpesiä, voimme sopia yhtenäisestä yhteistyömallista.',
+      'Säännöllisesti kuolinpesiä hoitaville toimistoille sovimme vakiintuneen toimintatavan.',
     cooperationBody2:
-      'Tavoitteena on vähentää jokaisen uuden toimeksiannon hallinnollista työtä ja käyttää samaa sovittua toimintatapaa tarjouspyyntöihin, yhteydenpitoon, dokumentointiin ja laskutukseen.',
+      'Silloin jokainen uusi pesä käynnistyy samalla tavalla: sama yhteyshenkilö, sama tarjousmalli, sama dokumentointi ja sama laskutus.',
     cooperationBenefits: [
-      'Yksi yhteydenottokanava',
-      'Yhtenäinen tarjousprosessi',
-      'Yhdenmukainen dokumentointi',
-      'Sovittu laskutuskäytäntö',
-      'Sovitut toimintatavat',
-      'Kattavuus useilla paikkakunnilla saatavuuden mukaan',
+      'Yksi yhteyshenkilö',
+      'Vakiomuotoinen tarjous',
+      'Samanlainen dokumentointi joka kerta',
+      'Sovittu laskutustapa',
+      'Selkeät pelisäännöt',
+      'Palvelu useilla paikkakunnilla',
     ],
-    cooperationCta: 'Kysy yhteistyömallista',
+    cooperationCta: 'Kysy jatkuvasta yhteistyöstä',
 
-    // Section 10: two simple customer paths.
     dualCta: {
-      single: { title: 'Yksittäinen kuolinpesä', cta: 'Pyydä tarjous' },
-      firm: { title: 'Lakitoimisto tai useita toimeksiantoja', cta: 'Kysy yhteistyömallista' },
+      single: { title: 'Yksi kuolinpesä', cta: 'Pyydä tarjous' },
+      firm: { title: 'Toimisto, jolla on useita pesiä', cta: 'Kysy yhteistyöstä' },
     },
 
     processDiagram: [
       'Yhteydenotto',
       'Tarjous',
-      'Ohjeistus ja avaimet',
+      'Avaimet ja ohjeet',
       'Tyhjennys',
-      'Dokumentointi / siivous',
-      'Laskutus',
+      'Kuvat ja siivous',
+      'Lasku',
     ],
 
-    // Compact fact panel on the hero's right side - every value here is
-    // pulled from copy that already exists elsewhere on the page (24 h from
-    // the FAQ/ctaBody, 90 days from paymentTerm, "etänä" from trustCards),
-    // so this is a restructuring of existing claims, not a new one.
     heroPanel: {
       scopeLabel: 'Toimeksianto',
       offerLabel: 'Tarjous',
       offerValue: '24 h',
       paymentLabel: 'Maksuaika',
       paymentValue: 'Jopa 90 päivää',
-      remoteLabel: 'Toimeksianto voidaan hoitaa',
+      remoteLabel: 'Hoidettavissa',
       remoteValue: 'Etänä',
       daysUnit: 'päivää maksuaikaa',
     },
 
-    ctaTitle: 'Pyydä tarjous pesänhoitoon',
-    ctaBody: 'Kerro pesän osoite ja arvioitu laajuus, niin saatte kirjallisen tarjouksen 24 tunnin sisällä.',
+    ctaTitle: 'Pyydä tarjous kuolinpesän tyhjennyksestä',
+    ctaBody: 'Kerro pesän osoite ja suunnilleen, kuinka paljon tavaraa on. Saat kirjallisen tarjouksen vuorokauden sisällä.',
 
-    finalCtaTitle: 'Tarvitsetteko luotettavan kumppanin kuolinpesän tyhjennykseen?',
+    finalCtaTitle: 'Etsitkö kuolinpesille luotettavaa tekijää?',
     finalCtaBody:
-      'Lähettäkää kohteen perustiedot, paikkakunta ja mahdollisuuksien mukaan muutama kuva. Saatte kirjallisen tarjouksen ja ehdotuksen työn toteutuksesta.',
+      'Lähetä kohteen perustiedot, paikkakunta ja muutama kuva, jos mahdollista. Saat kirjallisen tarjouksen ja ehdotuksen toteutuksesta.',
 
     faq: [
       {
-        q: 'Voiko laskun osoittaa suoraan kuolinpesälle?',
-        a: 'Laskutus sovitaan toimeksiannon yhteydessä. Lasku voidaan osoittaa sovitun mukaisesti kuolinpesälle tai muulle toimeksiantavalle taholle.',
+        q: 'Voiko laskun osoittaa kuolinpesälle?',
+        a: 'Voi. Sovimme laskutuksesta toimeksiannon alussa, ja lasku osoitetaan kuolinpesälle tai muulle toimeksiantajalle.',
       },
       {
-        q: 'Voiko kuolinpesälle saada pidemmän maksuajan?',
-        a: 'Kyllä. Voimme sopia tapauskohtaisesti enintään 90 päivän maksuajasta työn valmistumisesta. Pidennetystä maksuajasta sovitaan aina kirjallisesti ennen työn aloittamista.',
+        q: 'Saako kuolinpesä pidemmän maksuajan?',
+        a: 'Tapauskohtaisesti kyllä – enintään 90 päivää työn valmistumisesta. Maksuajasta sovitaan kirjallisesti ennen aloitusta.',
       },
       {
-        q: 'Miten aikataulu sovitetaan perunkirjoituksen ja muiden määräaikojen kanssa?',
-        a: 'Kerromme aina, kuinka nopeasti tyhjennys voidaan toteuttaa, ja sovimme ajankohdan niin, että se sopii perunkirjoitukseen ja muihin pesän aikatauluihin. Kirjallinen tarjous annetaan 24 tunnin sisällä.',
+        q: 'Miten tyhjennys sovitetaan perunkirjoitukseen?',
+        a: 'Kerromme tarjouksessa, kuinka pian pääsemme aloittamaan, ja valitsemme ajankohdan pesän muiden määräaikojen mukaan. Tarjous tulee vuorokauden sisällä.',
       },
       {
-        q: 'Pitääkö osakkaiden olla paikalla?',
-        a: 'Ei välttämättä. Avainten luovutus, työn rajaus ja yhteydenpito voidaan sopia etänä, myös silloin kun osakkaat asuvat toisella paikkakunnalla tai ulkomailla.',
+        q: 'Täytyykö osakkaiden tulla paikalle?',
+        a: 'Ei. Avaimet, työn rajaus ja yhteydenpito hoituvat etänä, vaikka osakkaat asuisivat ulkomailla.',
       },
       {
-        q: 'Mitä tapahtuu, jos löydätte tärkeitä asiakirjoja tai arvoesineitä?',
-        a: 'Sovitut tavarat, kuten tärkeät asiakirjat ja arvoesineet, jätetään koskematta tai erotellaan myöhempää käsittelyä varten sovitun ohjeistuksen mukaisesti.',
+        q: 'Entä jos löydätte asiakirjoja tai arvoesineitä?',
+        a: 'Toimimme etukäteen annettujen ohjeiden mukaan: sovitut tavarat jätetään paikoilleen tai kerätään talteen myöhempää käsittelyä varten.',
       },
       {
-        q: 'Voitteko dokumentoida työn?',
-        a: 'Kyllä, kohde ja työn lopputulos voidaan tarvittaessa dokumentoida sovitulla tavalla, esimerkiksi kuvin.',
+        q: 'Saanko työstä dokumentaation?',
+        a: 'Saat. Kuvaamme kohteen ja lopputuloksen sovitulla tavalla.',
       },
       {
-        q: 'Voitteko tehdä loppusiivouksen?',
-        a: 'Kyllä, tarvittaessa asunto siivotaan luovutus- tai myyntikuntoon osana toimeksiantoa.',
+        q: 'Siivoatteko asunnon tyhjennyksen jälkeen?',
+        a: 'Kyllä, loppusiivouksen voi liittää samaan toimeksiantoon.',
       },
       {
-        q: 'Voitteko olla yhteydessä suoraan osakkaisiin?',
-        a: 'Voitte valita, hoidammeko yhteydenpidon suoraan osakkaiden kanssa vai kulkeeko kaikki pesänhoitajan tai asianajotoimiston kautta.',
+        q: 'Voitteko asioida suoraan osakkaiden kanssa?',
+        a: 'Sinä päätät: yhteydenpito voi kulkea pelkästään toimistosi kautta tai suoraan osakkaille.',
       },
       {
-        q: 'Palveletteko lakitoimistoja jatkuvana kumppanina?',
-        a: 'Kyllä. Jos toimistonne hoitaa säännöllisesti kuolinpesiä, voimme sopia yhtenäisestä yhteistyömallista tarjouspyyntöihin, dokumentointiin ja laskutukseen.',
+        q: 'Teettekö jatkuvaa yhteistyötä lakitoimistojen kanssa?',
+        a: 'Teemme. Säännöllisesti kuolinpesiä hoitavien toimistojen kanssa sovimme vakiintuneen tavan tarjouksiin, dokumentointiin ja laskutukseen.',
       },
     ],
 
-    // Extra quote-form fields shown only on this page (see
-    // FooterContactForm.astro's `professionalContext` prop).
     form: {
-      intentQuestion: 'Miten voimme auttaa?',
+      intentQuestion: 'Millaista apua tarvitset?',
       clientType: {
-        label: 'Toimeksiantaja',
+        label: 'Olen',
         placeholder: 'Valitse',
         options: [
           { value: 'heir', label: 'Kuolinpesän osakas' },
-          { value: 'law-firm', label: 'Lakitoimisto' },
+          { value: 'law-firm', label: 'Lakitoimistosta' },
           { value: 'estate-administrator', label: 'Pesänselvittäjä / pesänjakaja' },
           { value: 'executor', label: 'Testamentin toimeenpanija' },
           { value: 'real-estate-agent', label: 'Kiinteistönvälittäjä' },
           { value: 'other', label: 'Muu' },
         ],
       },
-      organisation: { label: 'Organisaatio / lakitoimisto (jos kyseessä)' },
+      organisation: { label: 'Toimisto tai organisaatio (jos on)' },
       paymentInterest: {
-        label: 'Tarvitaanko pidennettyä maksuaikaa?',
+        label: 'Tarvitaanko pidempää maksuaikaa?',
         options: [
           { value: 'no', label: 'Ei' },
-          { value: 'maybe', label: 'Mahdollisesti' },
-          { value: 'yes', label: 'Kyllä, haluamme keskustella asiasta' },
+          { value: 'maybe', label: 'Ehkä' },
+          { value: 'yes', label: 'Kyllä, keskustellaan' },
         ],
-        note: 'Pidennetystä maksuajasta sovitaan tapauskohtaisesti ja kirjallisesti ennen työn aloittamista.',
+        note: 'Pidennetty maksuaika sovitaan tapauskohtaisesti ja kirjallisesti ennen aloitusta.',
       },
     },
   },
@@ -838,89 +717,89 @@ export const fi = {
   // (real SEO value, different angle) but now links here as the
   // authoritative answer rather than competing for the same query.
   pricingGuide: {
-    metaTitle: 'Kuolinpesän tyhjennys hinta | Mistä kokonaishinta muodostuu? | Kotityhjäksi',
+    metaTitle: 'Kuolinpesän tyhjennys hinta – näin se lasketaan | Kotityhjäksi',
     metaDescription:
-      'Katso, mistä kuolinpesän tyhjennyksen hinta muodostuu. Saat selkeän kirjallisen tarjouksen, jossa sovittu työ, kuljetus, kierrätys ja muut kulut huomioidaan etukäteen.',
-    eyebrow: 'Hinnoittelu',
-    h1: 'Mitä kuolinpesän tyhjennys maksaa?',
+      'Paljonko kuolinpesän tyhjennys maksaa? Katso, mitkä asiat vaikuttavat hintaan ja mitä kiinteään hintaan kuuluu. Lähetä kuvat – saat hinnan 24 tunnissa.',
+    eyebrow: 'Hinta',
+    h1: 'Paljonko kuolinpesän tyhjennys maksaa?',
     intro:
-      'Jokainen kohde on erilainen, joten emme käytä keinotekoisia vakiohintoja. Tällä sivulla kerromme, mistä hinta muodostuu ja miten saatte selkeän, kilpailukykyisen tarjouksen ennen työn aloittamista.',
-    ctaQuote: 'Pyydä kirjallinen tarjous',
-    ctaPhoto: 'Lähetä kuvat kohteesta',
+      'Hinta riippuu siitä, mitä kodissa on ja miten sinne pääsee. Tältä sivulta näet, mistä hinta koostuu – ja miten saat oman kohteesi kiinteän hinnan nopeasti.',
+    ctaQuote: 'Pyydä hinta omasta kohteesta',
+    ctaPhoto: 'Lähetä kuvat',
     footerLinkLabel: 'Kuolinpesän tyhjennys hinta',
 
-    whyTitle: 'Miksi emme julkaise kiinteitä hintoja?',
+    whyTitle: 'Miksi sivulla ei ole hinnastoa?',
     whyBody1:
-      'Hintaan vaikuttavat asunnon koko, tavaramäärä, kerros ja hissin puuttuminen, tarvittavan lajittelun laajuus sekä se, tarvitaanko myös loppusiivousta. Kaksi näennäisesti samankokoista kohdetta voi vaatia hyvin erilaisen määrän työtä.',
+      'Kaksi samankokoista kaksiota voi olla täysin eri työ: toisessa on hissi ja vähän tavaraa, toisessa neljäs kerros ilman hissiä ja täysi kellarikomero. Hinta riippuu tavaramäärästä, kantomatkoista ja siitä, tarvitaanko lajittelua tai siivousta.',
     whyBody2:
-      'Siksi emme julkaise verkkosivulla arvioita, jotka osoittautuisivat harhaanjohtaviksi useimmille kohteille. Sen sijaan annamme jokaiselle kohteelle oman, kirjallisen tarjouksen sovitusta kokonaisuudesta.',
+      'Yleinen hinnasto olisi siksi useimmille väärä. Annamme mieluummin jokaiselle kohteelle oman kiinteän hinnan – yleensä jo kuvien perusteella.',
 
-    breakdownTitle: 'Mistä sovittu kokonaistarjous muodostuu?',
-    breakdownIntro: 'Tarjoukseen voidaan sisällyttää kohteen tarpeen mukaan:',
+    breakdownTitle: 'Mitä kiinteään hintaan kuuluu?',
+    breakdownIntro: 'Kohteen mukaan hintaan sisältyy:',
     breakdownItems: [
       'Tyhjennystyö',
       'Lajittelu',
       'Kantaminen',
       'Kuljetus',
-      'Kierrätys ja jätteenkäsittely',
-      'Sovitut lisäpalvelut, esimerkiksi loppusiivous',
+      'Kierrätys ja jätemaksut',
+      'Halutessasi loppusiivous',
     ],
-    breakdownResult: 'Sovittu kokonaistarjous',
+    breakdownResult: 'Yksi kiinteä hinta',
 
-    factorsTitle: 'Mikä vaikuttaa hintaan?',
+    factorsTitle: 'Nämä vaikuttavat hintaan',
     factors: [
-      { title: 'Asunnon koko ja tavaramäärä', desc: 'Neliöt ja tavaran määrä ratkaisevat eniten työn keston.' },
-      { title: 'Kerros ja hissi', desc: 'Hissitön kerrostalo tai ahdas porraskäytävä lisää kantamiseen kuluvaa aikaa.' },
-      { title: 'Tarvittava lajittelu', desc: 'Säilytettävien, myytävien ja kierrätettävien tavaroiden erottelu vie enemmän aikaa kuin suora poisvienti.' },
-      { title: 'Loppusiivous', desc: 'Jos kohde pitää saada myynti- tai luovutuskuntoon, siivous sovitaan osaksi samaa tarjousta.' },
-      { title: 'Aikataulu', desc: 'Hyvin kiireellinen aikataulu voi vaikuttaa työn järjestelyyn.' },
+      { title: 'Tavaramäärä', desc: 'Tärkein yksittäinen tekijä – se ratkaisee, kuinka kauan työ kestää.' },
+      { title: 'Kerros ja hissi', desc: 'Portaat ilman hissiä ja pitkä matka autolle lisäävät kantamista.' },
+      { title: 'Lajittelun tarve', desc: 'Säästettävien, myytävien ja kierrätettävien erottelu vie aikaa.' },
+      { title: 'Siivous', desc: 'Jos asunto pitää saada myyntikuntoon, siivous lisätään samaan hintaan.' },
+      { title: 'Kiire', desc: 'Hyvin tiukka aikataulu voi vaatia lisää tekijöitä.' },
     ],
 
-    recyclingTitle: 'Kierrätys- ja jätteenkäsittelykulut osana tarjousta',
+    recyclingTitle: 'Jätemaksut kuuluvat hintaan',
     recyclingBody1:
-      'Tarjouksessa huomioidaan sovitun työn lisäksi kohteeseen liittyvät kuljetus-, kierrätys- ja jätteenkäsittelykulut mahdollisimman selkeästi etukäteen.',
+      'Kuljetukset, kierrätys ja jäteaseman maksut lasketaan mukaan jo tarjoukseen, joten lopullinen lasku ei yllätä.',
     recyclingBody2:
-      'Teidän ei tarvitse itse selvittää Sortti-aseman, jäteaseman tai muun vastaanottopisteen maksuja ja kuljetusjärjestelyjä - ne sisältyvät sovittuun kokonaisuuteen.',
+      'Sinun ei tarvitse selvittää jäteaseman hinnastoja tai aukioloaikoja – hoidamme ne osana työtä.',
 
-    processTitle: 'Miten tarjous tehdään?',
+    processTitle: 'Näin saat hinnan',
     processSteps: [
-      'Kerrotte kohteesta lyhyesti',
-      'Saatte kirjallisen tarjouksen 24 tunnin sisällä',
-      'Sovimme aikataulun',
-      'Työ tehdään sovitun tarjouksen mukaisesti',
+      'Lähetät kuvat tai kerrot kohteesta',
+      'Saat kiinteän hinnan vuorokauden sisällä',
+      'Valitset sopivan päivän',
+      'Teemme työn sovitulla hinnalla',
     ],
 
-    photoTitle: 'Kuvat nopeuttavat tarjousta',
+    photoTitle: 'Kuvilla hinta nopeammin',
     photoBody:
-      'Muutama kuva ja kohteen perustiedot auttavat arvioimaan työn laajuuden nopeasti ja tarkasti - usein jo ennen kuin olemme käyneet paikan päällä.',
+      'Muutama kuva jokaisesta huoneesta, varastosta ja kellarista riittää usein tarkkaan hintaan ilman käyntiä paikan päällä.',
 
-    competitiveTitle: 'Selkeä ja kilpailukykyinen tarjous - ei halvin hinta -lupausta',
+    competitiveTitle: 'Reilu hinta, ei halpuuslupauksia',
     competitiveBody:
-      'Emme lupaa olevamme markkinoiden halvin. Lupaamme selkeän ja kilpailukykyisen tarjouksen sovitusta kokonaisuudesta, jonka näette kirjallisena ennen kuin sitoudutte mihinkään.',
+      'Emme kilpaile olemalla halvimpia vaan siinä, että hinta pitää. Näet kokonaishinnan kirjallisena ennen kuin päätät mitään.',
 
-    paymentTermNote: 'Kuolinpesille voimme tapauskohtaisesti sopia myös pidennetystä maksuajasta.',
-    paymentTermLink: 'Katso lisää pesänhoitajille suunnatulta sivultamme',
+    paymentTermNote: 'Kuolinpesille voidaan tapauskohtaisesti sopia myös pidempi maksuaika.',
+    paymentTermLink: 'Lue lisää pesänhoitajien sivulta',
 
     faq: [
       {
-        q: 'Miksette kerro edes suuntaa-antavaa hintaa?',
-        a: 'Kuolinpesien koko ja tavaramäärä vaihtelevat niin paljon, että yksi suuntaa-antava hinta johtaisi useimpia asiakkaita harhaan. Kerromme mieluummin tarkasti, mistä hinta muodostuu, ja annamme sen jälkeen kiinteän tarjouksen juuri teidän kohteestanne.',
+        q: 'Miksi ette kerro edes suuntaa-antavaa hintaa?',
+        a: 'Koska kohteet vaihtelevat niin paljon, että yksi luku johtaisi useimpia harhaan. Lähetä kuvat, niin saat oikean hinnan omasta kohteestasi vuorokauden sisällä.',
       },
       {
-        q: 'Voinko saada tarjouksen ilman käyntiä paikan päällä?',
-        a: 'Usein kyllä. Kohteen tiedot ja muutama kuva riittävät monessa tapauksessa kirjallisen tarjouksen tekemiseen. Erityisen laajoissa tai poikkeuksellisissa kohteissa voimme ehdottaa lyhyttä katselmusta.',
+        q: 'Saanko hinnan ilman käyntiä?',
+        a: 'Yleensä kyllä – kuvat ja muutama tieto kohteesta riittävät. Hyvin isoissa kohteissa saatamme ehdottaa lyhyttä käyntiä.',
       },
       {
-        q: 'Sisältyykö loppusiivous hintaan?',
-        a: 'Loppusiivous ei sisälly automaattisesti jokaiseen toimeksiantoon, mutta se voidaan sisällyttää tarjoukseen tarpeen mukaan - kertokaa vain, että kohde pitää saada myynti- tai luovutuskuntoon.',
+        q: 'Kuuluuko siivous hintaan?',
+        a: 'Ei automaattisesti, mutta sen voi lisätä samaan tarjoukseen.',
       },
       {
-        q: 'Voiko hinta muuttua kesken työn?',
-        a: 'Sovittu tarjous kattaa etukäteen sovitun kokonaisuuden. Jos työn aikana ilmenee jotain merkittävästi tarjouksesta poikkeavaa, sovimme siitä aina kanssanne ennen kuin jatkamme.',
+        q: 'Voiko hinta nousta kesken työn?',
+        a: 'Kiinteä hinta pitää sovitun työn osalta. Jos kohteesta paljastuu jotain olennaisesti erilaista, sovimme siitä kanssasi ennen kuin jatkamme.',
       },
       {
-        q: 'Voiko kuolinpesälle saada pidemmän maksuajan?',
-        a: 'Kyllä, kuolinpesille voimme tapauskohtaisesti sopia pidennetystä maksuajasta, enintään 90 päivää - aina kirjallisesti ennen työn aloittamista.',
+        q: 'Voiko kuolinpesä maksaa myöhemmin?',
+        a: 'Tapauskohtaisesti voidaan sopia enintään 90 päivän maksuajasta – aina kirjallisesti ennen työn alkua.',
       },
     ],
   },
@@ -933,119 +812,119 @@ export const fi = {
   realEstateAgents: {
     metaTitle: 'Tyhjennys ennen asunnon myyntiä – välittäjille | Kotityhjäksi',
     metaDescription:
-      'Asunto valmiiksi kuvausta, näyttöä tai luovutusta varten. Tyhjennys, poisvienti, kierrätys ja loppusiivous yhdellä toimeksiannolla – tarjous 24 h.',
-    eyebrow: 'Kiinteistönvälittäjille',
-    h1: 'Tyhjennyspalvelu, joka auttaa saamaan kohteen valmiiksi myyntiin',
+      'Kiinteistönvälittäjille: myytävä asunto tyhjäksi ja siistiksi ennen kuvausta, näyttöä tai luovutusta. Yksi tilaus, kiinteä hinta 24 tunnissa.',
+    eyebrow: 'Kiinteistönvälittäjät',
+    h1: 'Myytävä asunto tyhjäksi ennen kuvausta ja näyttöä',
     intro:
-      'Kun asunto, kuolinpesä tai muu kohde pitää tyhjentää ennen kuvausta, näyttöjä, myyntiä tai luovutusta, hoidamme sovitun kokonaisuuden yhdellä toimeksiannolla.',
+      'Kun kohde on täynnä tavaraa, myynti ei pääse alkamaan. Me tyhjennämme asunnon, viemme tavarat ja siivoamme jäljet – yhdellä tilauksella.',
     audience:
-      'Tyhjennys, lajittelu, poisvienti, kierrätys ja tarvittaessa loppusiivous voidaan sopia samalla kertaa, jolloin teidän ei tarvitse koordinoida useita palveluntarjoajia.',
-    ctaQuote: 'Pyydä tarjous asiakkaalle',
-    ctaPartnership: 'Kysy yhteistyömallista',
+      'Sinun tai asiakkaasi ei tarvitse etsiä erikseen kantajia, kuljetusta, jäteasemaa ja siivoojaa. Yksi yhteydenotto riittää.',
+    ctaQuote: 'Pyydä tarjous asiakkaasi kohteesta',
+    ctaPartnership: 'Kysy yhteistyöstä',
 
     trustCards: [
-      { title: 'Yksi kumppani', desc: 'Tyhjennys, kuljetus, kierrätys ja siivous.' },
-      { title: 'Selkeä tarjous', desc: 'Sovittu kokonaisuus ennen työn aloittamista.' },
-      { title: 'Etäjärjestelyt', desc: 'Myyjän ei tarvitse välttämättä olla paikalla.' },
-      { title: 'Kohde seuraavaan vaiheeseen', desc: 'Valmiiksi esimerkiksi kuvausta, näyttöä tai luovutusta varten.' },
+      { title: 'Kaikki yhdeltä', desc: 'Tyhjennys, kuljetus, kierrätys ja siivous.' },
+      { title: 'Kiinteä hinta', desc: 'Kokonaishinta tiedossa ennen aloitusta.' },
+      { title: 'Myyjä voi olla muualla', desc: 'Avaimet ja ohjeet hoituvat etänä.' },
+      { title: 'Valmis kuvauksiin', desc: 'Tyhjä ja siisti kohde kuvaajalle ja näyttöön.' },
     ],
 
-    whyTitle: 'Milloin Kotityhjäksistä on apua?',
+    whyTitle: 'Tyypillisiä tilanteita, joissa autamme',
     whyPoints: [
-      { title: 'Kuolinpesä myyntiin', desc: 'Asunto pitää tyhjentää ennen kuvausta tai myynnin aloittamista.' },
-      { title: 'Myyjä asuu toisella paikkakunnalla', desc: 'Avainten luovutus ja käytännön järjestelyt voidaan sopia etänä.' },
-      { title: 'Asunto on täynnä irtaimistoa', desc: 'Huonekalut, varastot ja muu irtaimisto voidaan tyhjentää sovitusti.' },
-      { title: 'Kohde pitää saada kuvauskuntoon', desc: 'Tyhjennyksen jälkeen voidaan sopia loppusiivouksesta.' },
-      { title: 'Luovutus lähestyy', desc: 'Kohde voidaan saattaa sovittuun luovutuskuntoon ennen avainten siirtymistä.' },
+      { title: 'Kuolinpesän asunto', desc: 'Perikunta haluaa myydä, mutta koti on vielä täynnä tavaraa.' },
+      { title: 'Myyjä asuu kaukana', desc: 'Hoidamme työn avainten ja kirjallisten ohjeiden avulla.' },
+      { title: 'Paljon irtaimistoa', desc: 'Huonekalut, kellari ja vintti tyhjäksi sovitusti.' },
+      { title: 'Kuvaus on tulossa', desc: 'Tyhjennyksen perään loppusiivous, jotta kuvat näyttävät hyviltä.' },
+      { title: 'Luovutus lähestyy', desc: 'Kohde sovittuun kuntoon ennen avainten siirtoa ostajalle.' },
     ],
 
     processDiagram: [
       'Kohteen tiedot',
-      'Kirjallinen tarjous',
-      'Tyhjennys ja lajittelu',
-      'Poisvienti ja kierrätys',
-      'Tarvittaessa loppusiivous',
-      'Kohde seuraavaan vaiheeseen',
+      'Kiinteä hinta',
+      'Tyhjennys',
+      'Kuljetus ja kierrätys',
+      'Siivous tarvittaessa',
+      'Valmis myyntiin',
     ],
 
-    scopeTitle: 'Yksi yhteydenotto, sovittu kokonaisuus',
-    scopeIntro: 'Asiakkaan ei tarvitse itse kilpailuttaa erikseen kuljetusta, tyhjennystä, jätteenkäsittelyä ja siivousta.',
+    scopeTitle: 'Yksi soitto, valmis kohde',
+    scopeIntro: 'Asiakkaasi ei tarvitse kilpailuttaa erikseen kuljetusta, tyhjennystä, jätehuoltoa ja siivousta.',
     scopeItems: [
-      { title: 'Tyhjennys', desc: 'Irtaimiston lajittelu, kantaminen ja poisvienti.' },
-      { title: 'Kuljetus', desc: 'Tavaroiden kuljetus eteenpäin sovitulla tavalla.' },
-      { title: 'Kierrätys', desc: 'Käyttökelpoiset tavarat ohjataan uudelleenkäyttöön tai kierrätykseen.' },
-      { title: 'Jätteenkäsittely', desc: 'Loput toimitetaan asianmukaiseen jätehuoltoon.' },
-      { title: 'Loppusiivous', desc: 'Kohde saatetaan tarvittaessa myynti- tai luovutuskuntoon.' },
+      { title: 'Tyhjennys', desc: 'Irtaimisto lajitellaan ja kannetaan ulos.' },
+      { title: 'Kuljetus', desc: 'Tavarat viedään eteenpäin sovitusti.' },
+      { title: 'Kierrätys', desc: 'Käyttökelpoinen tavara uusiokäyttöön.' },
+      { title: 'Jätehuolto', desc: 'Loput asianmukaisesti jätehuoltoon.' },
+      { title: 'Siivous', desc: 'Kohde puhtaaksi myyntiä tai luovutusta varten.' },
     ],
 
-    saleProcessTitle: 'Kohde valmiiksi seuraavaan vaiheeseen',
+    saleProcessTitle: 'Näin kohde saadaan myyntikuntoon',
     saleProcessSteps: [
-      'Kohteen tiedot tai kuvat toimitetaan Kotityhjäksille',
-      'Kirjallinen tarjous toimitetaan',
-      'Aikataulu sovitaan kuvauksen, näytön tai luovutuksen mukaan',
-      'Tyhjennys, lajittelu ja poisvienti tehdään',
-      'Tarvittaessa tehdään loppusiivous',
-      'Kohde on valmis seuraavaan vaiheeseen',
+      'Saamme kohteen tiedot tai kuvat',
+      'Lähetämme kirjallisen tarjouksen',
+      'Aikataulu sovitetaan kuvaukseen, näyttöön tai luovutukseen',
+      'Tyhjennämme ja viemme tavarat',
+      'Siivoamme, jos niin sovitaan',
+      'Kohde on valmis myyntiin',
     ],
 
-    remoteTitle: 'Myyjä tai kuolinpesän osakkaat toisella paikkakunnalla?',
+    remoteTitle: 'Myyjä tai perilliset asuvat toisella paikkakunnalla?',
     remoteBody:
-      'Tyhjennyspalvelu voidaan järjestää myös silloin, kun myyjä tai kuolinpesän osakkaat eivät asu kohteen lähellä.',
+      'Ei hätää. Hoidamme tyhjennyksen, vaikka kukaan omistajista ei pääsisi paikalle.',
     remoteBody2:
-      'Avainten luovutus, työohjeet ja yhteydenpito voidaan sopia etukäteen. Tarvittaessa lopputulos voidaan dokumentoida kuvilla.',
+      'Avainten luovutus, työohjeet ja yhteydenpito sovitaan etukäteen, ja lopputuloksesta saa kuvat.',
     remoteCta: 'Kysy etänä hoidettavasta kohteesta',
 
     cooperationEyebrow: 'Yhteistyö',
-    cooperationTitle: 'Kumppani, kun kohde tarvitsee enemmän kuin välityspalvelun',
+    cooperationTitle: 'Kumppani, kun kohde ei vielä ole myyntikunnossa',
     cooperationBody:
-      'Kotityhjäksi täydentää välittäjän palvelua silloin, kun kohde ei ole vielä valmis markkinoille tai luovutukseen. Voitte ohjata asiakkaan suoraan meille, jolloin hoidamme tarjouspyynnön ja toimeksiannon suoraan asiakkaan kanssa - palvelun tilaaja ja laskutus sovitaan aina asiakkaan kanssa erikseen.',
+      'Voit ohjata asiakkaasi suoraan meille: hoidamme tarjouksen ja työn asiakkaan kanssa, ja tilaajana ja laskutettavana on aina asiakas itse.',
     cooperationBody2:
-      'Jos toimistonne kohtaa säännöllisesti tyhjennystä tarvitsevia kohteita, voimme sopia yhtenäisestä yhteydenotto- ja toimintatavasta.',
+      'Jos toimistollesi tulee usein tyhjennystä tarvitsevia kohteita, sovitaan yhteinen, nopea toimintatapa.',
     cooperationBenefits: [
-      'Yksi yhteyspiste',
-      'Selkeä tarjousprosessi',
-      'Etäjärjestelyt',
-      'Sovittu kokonaisuus',
-      'Palvelu useilla paikkakunnilla',
+      'Yksi yhteyshenkilö',
+      'Nopea tarjous',
+      'Toimii etänä',
+      'Kaikki samalla tilauksella',
+      'Useilla paikkakunnilla',
     ],
-    cooperationCta: 'Kysy yhteistyömallista',
+    cooperationCta: 'Kysy yhteistyöstä',
 
-    estateTitle: 'Kuolinpesän asunto myyntiin',
+    estateTitle: 'Kun myytävänä on kuolinpesän asunto',
     estateBody:
-      'Kuolinpesän asunto voidaan joutua tyhjentämään ennen kuin kuvaus, arviointi tai myynti voidaan viedä eteenpäin. Kotityhjäksi voi hoitaa käytännön tyhjennyksen yhdessä kuolinpesän osakkaiden, pesänhoitajan tai muun nimetyn yhteyshenkilön kanssa.',
+      'Kuolinpesän asunto pitää usein tyhjentää ennen kuin arviointi, kuvaus tai myynti voi edetä. Teemme työn osakkaiden, pesänhoitajan tai muun sovitun yhteyshenkilön kanssa.',
 
-    finalCtaTitle: 'Autetaanko kohde valmiiksi seuraavaan vaiheeseen?',
+    finalCtaTitle: 'Saadaanko kohteesi myyntikuntoon?',
     finalCtaBody:
-      'Lähettäkää kohteen perustiedot, paikkakunta ja mahdollisuuksien mukaan muutama kuva. Saatte kirjallisen tarjouksen ja ehdotuksen työn toteutuksesta.',
+      'Lähetä kohteen perustiedot, paikkakunta ja muutama kuva, jos mahdollista. Saat kirjallisen tarjouksen ja aikatauluehdotuksen.',
 
     faq: [
       {
         q: 'Voiko välittäjä pyytää tarjouksen asiakkaan puolesta?',
-        a: 'Kyllä. Tarjouspyynnön käytännön järjestely voidaan aloittaa välittäjän kautta, mutta palvelun tilaaja ja laskutus sovitaan aina asiakkaan kanssa erikseen.',
+        a: 'Voi. Välittäjä voi käynnistää tarjouspyynnön, mutta tilaajana ja laskutettavana on aina asiakas.',
       },
       {
-        q: 'Voiko asiakas tilata palvelun suoraan?',
-        a: 'Kyllä. Voitte ohjata asiakkaan suoraan Kotityhjäksiin, jolloin hoidamme tarjouspyynnön ja toimeksiannon hänen kanssaan.',
+        q: 'Voiko asiakas tilata suoraan?',
+        a: 'Totta kai. Ohjaa asiakas meille, niin hoidamme tarjouksen ja työn suoraan hänen kanssaan.',
       },
       {
-        q: 'Voitteko tyhjentää asunnon ennen valokuvausta?',
-        a: 'Kyllä, työn aikataulu voidaan sopia suhteessa kohteen suunniteltuun kuvaukseen tai muuhun myynnin valmisteluun.',
+        q: 'Ehtiikö asunto tyhjäksi ennen kuvausta?',
+        a: 'Sovitamme aikataulun kuvauspäivään ja muuhun myynnin valmisteluun.',
       },
       {
-        q: 'Voitteko tehdä loppusiivouksen samalla?',
-        a: 'Kyllä, loppusiivous voidaan sisällyttää toimeksiantoon tarpeen mukaan.',
+        q: 'Siivoatteko samalla?',
+        a: 'Kyllä, loppusiivouksen voi lisätä samaan tilaukseen.',
       },
       {
-        q: 'Voiko palvelun hoitaa, vaikka myyjä asuu muualla?',
-        a: 'Kyllä. Avainten luovutus, työohjeet ja yhteydenpito voidaan sopia etänä, eikä myyjän tarvitse välttämättä olla itse paikalla.',
+        q: 'Onnistuuko, vaikka myyjä asuu muualla?',
+        a: 'Onnistuu. Avaimet, ohjeet ja yhteydenpito hoituvat etänä, eikä myyjän tarvitse tulla paikalle.',
       },
       {
-        q: 'Palveletteko kuolinpesien asuntoja?',
-        a: 'Kyllä, katso myös kuolinpesän tyhjennys -palvelumme ja pesänhoitajille suunnattu sivumme.',
+        q: 'Tyhjennättekö kuolinpesien asuntoja?',
+        a: 'Kyllä – katso myös kuolinpesän tyhjennys -sivumme ja pesänhoitajille tarkoitettu palvelumme.',
       },
       {
-        q: 'Voiko välitysliike tehdä jatkuvaa yhteistyötä kanssanne?',
-        a: 'Kyllä. Jos toimistonne kohtaa säännöllisesti tyhjennystä tarvitsevia kohteita, sovimme mielellämme yhtenäisestä yhteydenotto- ja toimintatavasta.',
+        q: 'Voiko välitystoimisto tehdä jatkuvaa yhteistyötä kanssanne?',
+        a: 'Voi. Jos teillä on usein tyhjennettäviä kohteita, sovitaan yhteinen toimintatapa.',
       },
     ],
   },
@@ -1053,65 +932,65 @@ export const fi = {
   professionalsHub: {
     metaTitle: 'Ammattilaisille | Kotityhjäksi',
     metaDescription:
-      'Kotityhjäksi on pesänhoitajien, asianajajien ja kiinteistönvälittäjien kumppani. Kirjallinen tarjous, dokumentointi ja etäjärjestelyt koko Suomessa.',
+      'Kotityhjäksi pesänhoitajille, asianajajille ja kiinteistönvälittäjille: kiinteä hinta, kuvadokumentointi ja etäjärjestelyt eri puolilla Suomea.',
     eyebrow: 'Ammattilaisille',
-    h1: 'Luotettava kumppani pesänhoitajille ja kiinteistönvälittäjille',
+    h1: 'Tyhjennyskumppani pesänhoitajille ja välittäjille',
     intro:
-      'Tarjoamme yhteistyökumppaneille selkeän prosessin, jolla kodit ja kuolinpesät saadaan tyhjennettyä, siivottua ja luovutuskuntoon sovitussa aikataulussa.',
+      'Selkeä toimintatapa, jolla kuolinpesät ja myytävät kodit saadaan tyhjiksi, siivotuiksi ja luovutuskuntoon sovitussa ajassa.',
     audience:
-      'Palvelemme pesänhoitajia, asianajajia, boutredareita ja kiinteistönvälittäjiä koko Suomessa.',
+      'Asiakkainamme on pesänhoitajia, asianajajia, perunkirjoittajia ja kiinteistönvälittäjiä eri puolilla Suomea.',
     ctaQuote: 'Pyydä tarjous',
-    ctaPartnership: 'Kysy yhteistyömallista',
+    ctaPartnership: 'Kysy yhteistyöstä',
 
     trustCards: [
-      { title: 'Kirjallinen tarjous', desc: 'Saat tarjouksen yleensä 24 tunnin sisällä.' },
-      { title: 'Dokumentointi', desc: 'Työn tulokset kuvataan tarvittaessa.' },
-      { title: 'Etäjärjestelyt', desc: 'Toimeksianto voidaan sopia myös etänä.' },
-      { title: 'Yksi kumppani', desc: 'Tyhjennys, kierrätys ja siivous samalla sopimuksella.' },
+      { title: 'Kirjallinen hinta', desc: 'Yleensä vuorokauden sisällä.' },
+      { title: 'Kuvadokumentointi', desc: 'Lopputulos todennettuna.' },
+      { title: 'Etänä', desc: 'Kenenkään ei tarvitse matkustaa.' },
+      { title: 'Kaikki yhdeltä', desc: 'Tyhjennys, kierrätys ja siivous.' },
     ],
 
     hubCards: [
       {
-        title: 'Pesänhoitajille ja asianajajille',
-        desc: 'Kuolinpesän tyhjennys, jossa dokumentointi, eritelty laskutus ja tarvittaessa joustava maksuaika ovat osa palvelua.',
-        cta: 'Tutustu pesänhoitajien palveluun',
+        title: 'Pesänhoitajat ja asianajajat',
+        desc: 'Kuolinpesän tyhjennys eritellyllä laskulla, kuvadokumentoinnilla ja tarvittaessa pidemmällä maksuajalla.',
+        cta: 'Pesänhoitajien palvelu',
       },
       {
-        title: 'Kiinteistönvälittäjille',
-        desc: 'Saa asunto kuvaus-, näyttö- tai luovutuskuntoon yhdellä toimeksiannolla.',
-        cta: 'Tutustu välittäjien palveluun',
+        title: 'Kiinteistönvälittäjät',
+        desc: 'Myytävä asunto tyhjäksi ja siistiksi kuvausta, näyttöä tai luovutusta varten.',
+        cta: 'Välittäjien palvelu',
       },
     ],
 
-    whyTitle: 'Miksi valita Kotityhjäksi yhteistyökumppaniksi?',
+    whyTitle: 'Miksi ammattilaiset valitsevat Kotityhjäksin?',
     whyPoints: [
-      { title: 'Selkeä prosessi', desc: 'Jokainen vaihe sovitaan kirjallisesti etukäteen.' },
-      { title: 'Nopea tarjous', desc: 'Tarjouspyyntöön vastataan yleensä vuorokauden sisällä.' },
-      { title: 'Joustavuus', desc: 'Toimeksianto voidaan järjestää myös silloin, kun osapuolet ovat eri paikkakunnilla.' },
-      { title: 'Vastuullinen kierrätys', desc: 'Käytetyt tavarat ohjataan uudelleenkäyttöön tai kierrätykseen.' },
-      { title: 'Suomen kattavuus', desc: 'Palvelemme useilla paikkakunnilla koko Suomessa.' },
-      { title: 'Yksi yhteyshenkilö', desc: 'Toimeksiannolle nimetään oma yhteyshenkilö.' },
+      { title: 'Ennustettava', desc: 'Jokainen vaihe sovitaan kirjallisesti ennen aloitusta.' },
+      { title: 'Nopea', desc: 'Tarjous tulee yleensä vuorokauden sisällä.' },
+      { title: 'Joustava', desc: 'Toimii, vaikka osapuolet ovat eri paikkakunnilla.' },
+      { title: 'Vastuullinen', desc: 'Käyttökelpoinen tavara uusiokäyttöön ja kierrätykseen.' },
+      { title: 'Laaja alue', desc: 'Toimimme yli 20 paikkakunnalla.' },
+      { title: 'Oma yhteyshenkilö', desc: 'Jokaisella toimeksiannolla on nimetty yhteyshenkilö.' },
     ],
 
-    processTitle: 'Yhteistyön vaiheet',
-    processSteps: ['Yhteydenotto', 'Tarjous', 'Aikataulu ja ohjeet', 'Toteutus', 'Dokumentointi ja laskutus'],
+    processTitle: 'Yhteistyö vaihe vaiheelta',
+    processSteps: ['Yhteydenotto', 'Tarjous', 'Aikataulu ja ohjeet', 'Työ', 'Kuvat ja lasku'],
 
-    finalCtaTitle: 'Aloitetaanko yhteistyö?',
+    finalCtaTitle: 'Aloitetaanko?',
     finalCtaBody:
-      'Ota yhteyttä ja kerro, millaisia kohteita hoidat. Kerromme, miten Kotityhjäksi voi toimia apunasi.',
+      'Kerro, millaisia kohteita hoidat, niin kerromme, miten voimme helpottaa työtäsi.',
 
     faq: [
       {
-        q: 'Voiko toimeksiannon sopia etänä?',
-        a: 'Kyllä. Avainten luovutus, ohjeet ja yhteydenpito voidaan sopia etänä, ja kohteen voi hoitaa kirjallisten ohjeiden perusteella.',
+        q: 'Voiko kaiken sopia etänä?',
+        a: 'Voi. Avaimet, ohjeet ja yhteydenpito hoituvat etäyhteyksin, ja työ tehdään kirjallisten ohjeiden mukaan.',
       },
       {
-        q: 'Sopiiko palvelu vain kuolinpesille?',
-        a: 'Ei. Hoidamme myös myyntikuntoon laitettavia asuntoja, tyhjiä asuntoja ja muita kohteita, joissa tarvitaan luotettavaa kumppania.',
+        q: 'Onko palvelu vain kuolinpesille?',
+        a: 'Ei. Tyhjennämme myös myytäviä, tyhjilleen jääviä ja vuokralaisen jättämiä asuntoja.',
       },
       {
-        q: 'Miten tarjouspyyntöön vastataan?',
-        a: 'Vastaamme yleensä vuorokauden sisällä ja toimitamme kirjallisen tarjouksen, jossa työn sisältö ja aikataulu on määritelty.',
+        q: 'Kuinka nopeasti saan tarjouksen?',
+        a: 'Yleensä vuorokauden sisällä. Tarjouksessa on työn sisältö, aikataulu ja kiinteä hinta.',
       },
     ],
   },
@@ -1119,70 +998,70 @@ export const fi = {
   saleReady: {
     metaTitle: 'Asunto myyntikuntoon | Kotityhjäksi',
     metaDescription:
-      'Saa asunto myyntikuntoon yhdellä toimeksiannolla: tyhjennys, poisvienti, kierrätys ja loppusiivous. Pyydä tarjous 24 tunnin sisällä.',
+      'Asunto tyhjäksi ja siistiksi ennen myyntiä: tyhjennys, kuljetus, kierrätys ja loppusiivous yhdellä tilauksella. Kiinteä hinta 24 tunnissa.',
     eyebrow: 'Myyntikuntoon',
     shortTitle: 'Asunto myyntikuntoon',
-    h1: 'Asunto myyntikuntoon - tyhjennys, poisvienti ja loppusiivous',
+    h1: 'Asunto myyntikuntoon – tyhjäksi ja siistiksi yhdellä tilauksella',
     intro:
-      'Kun asunto pitää saada valmiiksi kuvaukseen, näyttöön tai luovutukseen, hoidamme tyhjennyksen, tavaroiden poisviennin ja tarvittaessa loppusiivouksen yhdellä sopimuksella.',
+      'Ennen kuvausta, näyttöä tai luovutusta asunnon pitää olla tyhjä ja puhdas. Me viemme tavarat ja siivoamme jäljet, sinä keskityt myyntiin.',
     ctaQuote: 'Pyydä tarjous',
 
-    whenUsefulTitle: 'Milloin palvelu on tarpeen?',
+    whenUsefulTitle: 'Milloin tästä on hyötyä?',
     whenUsefulItems: [
-      { title: 'Kuolinpesä myyntiin', desc: 'Kuolinpesän asunto tyhjennetään ja siivotaan, jotta myynti voidaan aloittaa.' },
-      { title: 'Myyjä asuu muualla', desc: 'Koko prosessi voidaan sopia etänä; myyjän ei tarvitse olla paikan päällä.' },
-      { title: 'Asunto on tavaroita täynnä', desc: 'Kalusteet, varastot ja muu irtaimisto poistetaan sovitusti.' },
-      { title: 'Kuvaus tai luovutus lähestyy', desc: 'Aikataulu sovitetaan valokuvauksen, näytön tai luovutuksen mukaan.' },
+      { title: 'Perikunta myy kotia', desc: 'Kuolinpesän asunto tyhjäksi ja siistiksi, jotta myynti pääsee alkuun.' },
+      { title: 'Asut toisella paikkakunnalla', desc: 'Kaikki hoituu etänä – sinun ei tarvitse matkustaa.' },
+      { title: 'Tavaraa on paljon', desc: 'Huonekalut, kellari ja vintti tyhjäksi kerralla.' },
+      { title: 'Kuvauspäivä on lyöty lukkoon', desc: 'Aikataulu sovitetaan kuvaukseen, näyttöön tai luovutukseen.' },
     ],
 
-    processTitle: 'Miten asunto saadaan myyntikuntoon?',
+    processTitle: 'Näin asunto valmistuu myyntiin',
     processSteps: [
-      'Lähetä kohteen tiedot ja kuvat',
-      'Saat kirjallisen tarjouksen',
-      'Sovitaan aikataulu',
-      'Tyhjennetään ja lajitellaan tavarat',
-      'Tarvittaessa tehdään loppusiivous',
-      'Kohde on valmis seuraavaan vaiheeseen',
+      'Lähetät tiedot ja kuvat',
+      'Saat kiinteän hinnan',
+      'Sovitaan päivä',
+      'Tyhjennämme ja lajittelemme',
+      'Siivoamme, jos niin sovitaan',
+      'Asunto on valmis myyntiin',
     ],
 
-    includedTitle: 'Mitä toimeksianto voi sisältää?',
-    includedIntro: 'Uppaksumme sovitaan aina tapauskohtaisesti - kaikki alla olevat kohdat eivät kuulu automaattisesti jokaiseen tarjoukseen.',
+    includedTitle: 'Mitä tilaukseen voi kuulua?',
+    includedIntro: 'Sisältö sovitaan kohteen mukaan – kaikki alla oleva ei kuulu automaattisesti jokaiseen tarjoukseen.',
     includedItems: [
-      { title: 'Tavaroiden tyhjennys', desc: 'Kalusteet ja irtaimisto poistetaan huolellisesti.' },
-      { title: 'Kierrätys ja poisvienti', desc: 'Tavarat lajitellaan kierrätettäväksi, lahjoitettavaksi tai hävitettäväksi.' },
-      { title: 'Loppusiivous', desc: 'Asunto siivotaan kuvaus- tai luovutuskuntoon.' },
-      { title: 'Dokumentointi', desc: 'Työn lopputulos kuvataan tarvittaessa.' },
+      { title: 'Tyhjennys', desc: 'Huonekalut ja muu irtaimisto kannetaan pois huolellisesti.' },
+      { title: 'Kierrätys ja kuljetus', desc: 'Tavarat kierrätykseen, lahjoitukseen tai jätehuoltoon.' },
+      { title: 'Loppusiivous', desc: 'Asunto puhtaaksi kuvausta tai luovutusta varten.' },
+      { title: 'Kuvat', desc: 'Lopputulos kuvattuna, jos haluat.' },
     ],
 
-    pricingTitle: 'Miten hinta muodostuu?',
+    pricingTitle: 'Mistä hinta koostuu?',
     pricingBody:
-      'Hinta riippuu asunnon koosta, tavaroiden määrästä, kerroksesta, hissin saatavuudesta ja siivouksen laajuudesta. Saat aina kirjallisen tarjouksen ennen työn aloittamista.',
+      'Hintaan vaikuttavat asunnon koko, tavaramäärä, kerros, hissi ja siivouksen laajuus. Saat aina kiinteän hinnan kirjallisena ennen aloitusta.',
 
-    agentCrossTitle: 'Kiinteistönvälittäjälle',
+    agentCrossTitle: 'Oletko kiinteistönvälittäjä?',
     agentCrossBody:
-      'Jos olet välittäjä, voit ohjata asiakkaan suoraan meille. Hoidamme tarjouspyynnön ja toimeksiannon yhteistyössä asiakkaan kanssa.',
-    agentCrossCta: 'Katso välittäjien yhteistyömahdollisuudet',
+      'Voit ohjata asiakkaasi suoraan meille. Hoidamme tarjouksen ja työn asiakkaan kanssa.',
+    agentCrossCta: 'Välittäjien yhteistyö',
 
-    finalCtaTitle: 'Pyydä tarjous asunnon tyhjennyksestä',
+    finalCtaTitle: 'Pyydä hinta asunnon tyhjennyksestä',
     finalCtaBody:
-      'Kerro asunnon sijainti, koko ja tilanne, ja liitä mukaan muutama kuva. Saat tarjouksen yleensä vuorokauden sisällä.',
+      'Kerro asunnon sijainti, koko ja tilanne – kuvat nopeuttavat. Saat hinnan yleensä vuorokauden sisällä.',
 
     faq: [
       {
-        q: 'Mitä tarkoittaa myyntikunto?',
-        a: 'Asunto on siivottu ja tyhjennetty niin, että se on valmis valokuvaukseen, näyttöön tai luovutukseen.',
+        q: 'Mitä myyntikunto tarkoittaa?',
+        a: 'Asunto on tyhjä ja siivottu niin, että sen voi kuvata, esitellä tai luovuttaa uudelle omistajalle.',
       },
       {
-        q: 'Tarviiko myyjän olla paikan päällä?',
-        a: 'Ei välttämättä. Kaikki voidaan sopia etänä kirjallisilla ohjeilla ja avainten luovutuksella.',
+        q: 'Täytyykö minun olla paikalla?',
+        a: 'Ei. Kaiken voi hoitaa etänä avainten ja kirjallisten ohjeiden avulla.',
       },
       {
-        q: 'Sisältyykö hintaan loppusiivous?',
-        a: 'Loppusiivous voidaan sisällyttää tarjoukseen tarpeen mukaan.',
+        q: 'Kuuluuko siivous hintaan?',
+        a: 'Sen voi lisätä samaan tarjoukseen, jos haluat asunnon myös puhtaaksi.',
       },
       {
-        q: 'Kuinka nopeasti työ saadaan tehtyä?',
-        a: 'Aikataulu sovitetaan aina tilanteen mukaan. Tarjouspyyntöön vastataan yleensä vuorokauden sisällä.',
+        q: 'Kuinka pian työ voidaan tehdä?',
+        a: 'Hinnan saat yleensä vuorokaudessa, ja päivä sovitaan myynnin aikataulun mukaan.',
       },
     ],
   },
@@ -1190,37 +1069,37 @@ export const fi = {
   remoteEstate: {
     metaTitle: 'Kuolinpesän tyhjennys etänä | Kotityhjäksi',
     metaDescription:
-      'Kuolinpesän tyhjennys onnistuu myös etänä: avainten luovutus, kirjalliset ohjeet, kuvadokumentointi ja loppusiivous. Pyydä tarjous koko Suomessa.',
-    eyebrow: 'Etäpalvelu',
-    h1: 'Kuolinpesän tyhjennys etänä - kun et ole paikan päällä',
+      'Asutko kaukana? Kuolinpesän tyhjennys hoituu etänä: avaimet postitse, kirjalliset ohjeet, kuvat työn eri vaiheista ja loppusiivous. Kiinteä hinta 24 tunnissa.',
+    eyebrow: 'Etänä',
+    h1: 'Kuolinpesän tyhjennys etänä – sinun ei tarvitse matkustaa',
     intro:
-      'Jos pesänhoitaja, osakas tai muu läheinen ei pääse paikan päälle, kuolinpesän tyhjennys voidaan hoitaa luotettavasti etänä kirjallisten ohjeiden ja avainten luovutuksen avulla.',
+      'Asutpa toisella puolella Suomea tai ulkomailla, kuolinpesän tyhjennys onnistuu ilman paikalla käyntiä. Avaimet, ohjeet ja kuvat kulkevat etäyhteyksin.',
 
-    keyHandoverTitle: 'Avainten luovutus',
+    keyHandoverTitle: 'Avaimet',
     keyHandoverBody:
-      'Avaimet voidaan toimittaa meille postitse, noutaa sovitusta paikasta tai luovuttaa paikallisen yhteyshenkilön kautta. Luovutustapa sovitaan kirjallisesti.',
+      'Lähetä avaimet postitse, jätä ne sovittuun paikkaan tai anna ne paikalliselle yhteyshenkilölle. Luovutustapa sovitaan kirjallisesti.',
 
-    instructionsTitle: 'Kirjalliset ohjeet',
+    instructionsTitle: 'Ohjeet paperilla',
     instructionsBody:
-      'Laadimme yhdessä selkeät ohjeet siitä, mitkä tavarat säilytetään, mitkä hävitetään ja miten asuntoa koskevat erityistoiveet huomioidaan.',
+      'Kirjataan yhdessä, mitä säästetään, mitä viedään ja onko kodissa jotain, mihin pitää suhtautua erityisellä tavalla.',
 
-    keepItemsTitle: 'Säilytettävät tavarat',
+    keepItemsTitle: 'Säästettävät tavarat',
     keepItemsBody:
-      'Tärkeät asiakirjat, arvoesineet ja muistoesineet erotellaan huolellisesti ja toimitetaan sovitulle taholle tai säilytetään turvallisesti.',
+      'Asiakirjat, arvoesineet ja muistot erotellaan ensimmäiseksi ja toimitetaan sovitulle henkilölle tai säilytetään turvassa.',
 
-    communicationTitle: 'Yhteydenpito',
+    communicationTitle: 'Pysyt ajan tasalla',
     communicationBody:
-      'Pidämme yhteyttä puhelimitse, sähköpostitse tai viestein koko prosessin ajan. Voit seurata etenemistä ja antaa lisäohjeita tarvittaessa.',
+      'Kerromme työn etenemisestä puhelimitse, sähköpostilla tai WhatsAppissa. Voit tarkentaa ohjeita milloin tahansa.',
 
-    photoDocTitle: 'Kuvadokumentointi',
+    photoDocTitle: 'Kuvat työn vaiheista',
     photoDocBody:
-      'Tarvittaessa dokumentoimme työn eri vaiheet ja lopputuloksen kuvilla, jotta saat kuvan asunnon tilasta ilman paikan päällä käyntiä.',
+      'Kuvaamme kodin ennen ja jälkeen sekä tarvittaessa työn aikana – näet lopputuloksen matkustamatta.',
 
-    finalCleanTitle: 'Loppusiivous',
+    finalCleanTitle: 'Siivous lopuksi',
     finalCleanBody:
-      'Asunto siivotaan tarvittaessa luovutus- tai myyntikuntoon, jotta se on valmis seuraavaan vaiheeseen.',
+      'Halutessasi siivoamme asunnon valmiiksi myyntiä tai luovutusta varten.',
 
-    crossLinksTitle: 'Katso myös',
+    crossLinksTitle: 'Lue myös',
     crossLinks: [
       { label: 'Pesänhoitajille', target: 'professionals' },
       { label: 'Kuolinpesän tyhjennys', target: 'estateClearing' },
@@ -1228,26 +1107,26 @@ export const fi = {
 
     ctaQuote: 'Pyydä tarjous etätyhjennyksestä',
 
-    finalCtaTitle: 'Haluatko tyhjentää kuolinpesän etänä?',
+    finalCtaTitle: 'Hoidetaanko kuolinpesä etänä?',
     finalCtaBody:
-      'Kerro kohteen tiedot ja toiveet, niin laadimme tarjouksen ja ehdotamme turvallista etäjärjestelyä.',
+      'Kerro kohteen tiedot ja toiveesi, niin saat tarjouksen ja ehdotuksen siitä, miten avaimet ja yhteydenpito hoidetaan.',
 
     faq: [
       {
-        q: 'Voiko avaimet lähettää postitse?',
-        a: 'Kyllä, avainten turvallinen toimittaminen postitse tai sovitun yhteyshenkilön kautta on mahdollista.',
+        q: 'Voinko lähettää avaimet postissa?',
+        a: 'Voit. Avaimet voi lähettää postitse tai toimittaa sovitun yhteyshenkilön kautta.',
       },
       {
-        q: 'Miten varmistan, että tärkeät tavarat eivät katoa?',
-        a: 'Laadimme yhdessä yksityiskohtaiset ohjeet säilytettävistä tavaroista ja dokumentoimme työn vaiheet.',
+        q: 'Miten varmistan, ettei mitään tärkeää katoa?',
+        a: 'Kirjaamme säästettävät tavarat yhdessä etukäteen ja kuvaamme työn vaiheet.',
       },
       {
-        q: 'Sopiiko etätyhjennys ulkomailla asuvalle?',
-        a: 'Kyllä. Yhteydenpito ja ohjeet toimivat sähköpostitse ja puhelimitse riippumatta sijainnista.',
+        q: 'Onnistuuko ulkomailta käsin?',
+        a: 'Onnistuu. Yhteydenpito hoituu sähköpostilla, puhelimella tai WhatsAppissa, missä ikinä asut.',
       },
       {
-        q: 'Saanko kuvia lopputuloksesta?',
-        a: 'Kyllä, kuvadokumentointi voidaan sisällyttää toimeksiantoon.',
+        q: 'Saanko kuvat valmiista kodista?',
+        a: 'Saat. Kuvat voidaan sisällyttää jokaiseen etätoimeksiantoon.',
       },
     ],
   },
@@ -1255,63 +1134,63 @@ export const fi = {
   quotePage: {
     metaTitle: 'Pyydä tarjous | Kotityhjäksi',
     metaDescription:
-      'Täytä tarjouspyyntö ja liitä kuvia kohteesta. Vastaamme 24 tunnin sisällä ja toimitamme kirjallisen tarjouksen.',
+      'Pyydä kiinteä hinta kodin, kuolinpesän tai varaston tyhjennyksestä. Kerro kohteesta, niin vastaamme vuorokauden sisällä.',
     h1: 'Pyydä tarjous',
     intro:
-      'Kerro lyhyesti kohteesta ja liitä halutessasi kuvia. Saat kirjallisen tarjouksen, jossa työn sisältö ja hinta on määritelty etukäteen.',
+      'Kerro muutamalla klikkauksella, mitä pitää tyhjentää. Saat kiinteän hinnan kirjallisena – maksutta ja sitoumuksetta.',
 
-    stepLabelLocation: '1. Paikkakunta',
-    stepLabelWhat: '2. Mitä tarvitset?',
-    stepLabelPhotos: '3. Lisää kuvia',
+    stepLabelLocation: '1. Missä?',
+    stepLabelWhat: '2. Mitä tyhjennetään?',
+    stepLabelPhotos: '3. Kuvat',
     stepLabelContact: '4. Yhteystiedot',
 
-    photoLabel: 'Lisää kuvia kohteesta',
-    photoHelp: 'Voit lisätä useita kuvia. Kuvien nimet ja koot liitetään tarjouspyyntöön, jotta voimme arvioida kohteen tarkemmin.',
-    photoNone: 'Ei vielä valittuja kuvia',
+    photoLabel: 'Kuvat kohteesta',
+    photoHelp: 'Valitse kuvia kohteesta. Kuvatiedostojen nimet ja koot tulevat mukaan tarjouspyyntöön – voit lähettää itse kuvat myös WhatsAppissa.',
+    photoNone: 'Ei valittuja kuvia',
     photoSelected: 'Valitut kuvat:',
     photoRemove: 'Poista',
 
-    stepNext: 'Jatka',
-    stepBack: 'Takaisin',
+    stepNext: 'Seuraava',
+    stepBack: 'Edellinen',
 
-    referralLabel: 'Mistä kuulit meistä? (valinnainen)',
-    referralPlaceholder: 'Esim. Google, suosittelu, kiinteistönvälittäjä',
+    referralLabel: 'Mistä löysit meidät? (vapaaehtoinen)',
+    referralPlaceholder: 'Esim. Google, tuttu, välittäjä',
 
-    reassurance: ['Ei sitoutumista', 'Vastaus 24 tunnin sisällä', 'Tietosi käsitellään turvallisesti'],
-    privacyNote: 'Tietosi käsitellään luottamuksellisesti. Lue {privacyLink}.',
+    reassurance: ['Maksuton', 'Hinta 24 tunnissa', 'Tiedot pysyvät meillä'],
+    privacyNote: 'Käsittelemme tietosi luottamuksellisesti. Katso {privacyLink}.',
     privacyLinkText: 'tietosuojaseloste',
 
-    submit: 'Lähetä tarjouspyyntö',
+    submit: 'Lähetä',
     submitting: 'Lähetetään…',
-    successTitle: 'Kiitos tarjouspyynnöstä!',
-    successBody: 'Vastaamme sinulle 24 tunnin sisällä.',
+    successTitle: 'Kiitos, saimme pyyntösi!',
+    successBody: 'Palaamme asiaan vuorokauden sisällä.',
     errorTitle: 'Jotain meni vikaan',
-    errorBody: 'Yritä hetken kuluttua uudelleen tai soita suoraan: {phone}.',
-    errorRequired: 'Täytä tämä kenttä.',
-    errorEmail: 'Tarkista sähköpostiosoite.',
-    errorPhone: 'Tarkista puhelinnumero.',
+    errorBody: 'Kokeile hetken päästä uudelleen tai soita suoraan: {phone}.',
+    errorRequired: 'Tämä tieto tarvitaan.',
+    errorEmail: 'Sähköpostiosoite näyttää virheelliseltä.',
+    errorPhone: 'Puhelinnumero näyttää virheelliseltä.',
     errorFileSize: 'Yksittäinen tiedosto saa olla enintään 10 Mt.',
   },
 
   references: {
     metaTitle: 'Referenssit | Kotityhjäksi',
     metaDescription:
-      'Kotityhjäksin referenssit. Julkaisemme tarkistettuja asiakaskokemuksia ja toimeksiantoesimerkkejä sitä mukaa, kun niitä kertyy.',
+      'Kotityhjäksin referenssit ja asiakaskokemukset. Julkaisemme vain todellisia, asiakkaan luvalla jaettuja kokemuksia.',
     h1: 'Referenssit',
     intro:
-      'Tälle sivulle kokoamme tarkistettuja asiakaskokemuksia ja toimeksiantoesimerkkejä. Tällä hetkellä julkaistuja referenssejä ei ole vielä kertynyt.',
+      'Kokoamme tälle sivulle Kotityhjäksin tekemiä töitä ja asiakkaiden kokemuksia. Ensimmäiset julkaistaan pian.',
 
-    placeholderTitle: 'Referensseja kerätään parhaillaan',
+    placeholderTitle: 'Ensimmäiset referenssit tulossa',
     placeholderBody:
-      'Emme keksi asiakkaita tai tapausesimerkkejä. Julkaisemme täällä ainoastaan oikeiden asiakkaiden luvalla kerättyjä, tarkistettuja kokemuksia.',
+      'Julkaisemme vain oikeita kokemuksia, joihin asiakas on antanut luvan. Emme keksi tapauksia emmekä asiakkaita.',
 
-    modelTitle: 'Miten referenssit toimivat?',
+    modelTitle: 'Miten referenssit julkaistaan?',
     modelBody:
-      'Jokainen julkaistava referenssi varmennetaan, ja siihen sisältyy asiakkaan suostumus. Kerromme kohteen tyypin, palvelun ja yleisen kokemuksen ilman yksityiskohtia, jotka voisivat tunnistaa asiakkaan.',
+      'Jokainen referenssi tarkistetaan ja julkaistaan asiakkaan suostumuksella. Kerromme kohteen tyypin ja palvelun, mutta emme tietoja, joista asiakkaan voisi tunnistaa.',
 
-    ctaTitle: 'Haluatko jakaa kokemuksesi?',
+    ctaTitle: 'Teimmekö työn sinulle?',
     ctaBody:
-      'Jos olet käyttänyt palveluamme ja haluat antaa luvan referenssin julkaisemiseen, ota meihin yhteyttä.',
+      'Jos olit tyytyväinen ja haluat jakaa kokemuksesi, ota yhteyttä – tai jätä arvio Googleen.',
     ctaButton: 'Ota yhteyttä',
   },
 
@@ -1320,31 +1199,35 @@ export const fi = {
     h1: 'Tietosuojaseloste',
     updated: 'Päivitetty',
     intro:
-      'Tässä tietosuojaselosteessa kerromme, miten Renovim Oy käsittelee henkilötietoja EU:n yleisen tietosuoja-asetuksen (GDPR) mukaisesti.',
+      'Tässä selosteessa kerrotaan, miten Renovim Oy (Kotityhjäksi) käsittelee henkilötietoja EU:n yleisen tietosuoja-asetuksen (GDPR) mukaisesti.',
     sections: [
       {
         title: '1. Rekisterinpitäjä',
-        body: 'Renovim Oy, Y-tunnus {businessId}. Yhteystiedot alla kohdassa "Yhteydenotot".',
+        body: 'Renovim Oy, Y-tunnus {businessId}. Palvelua markkinoidaan nimellä Kotityhjäksi. Yhteystiedot kohdassa 7.',
       },
       {
-        title: '2. Kerättävät tiedot',
-        body: 'Keräämme tarjouspyynnön yhteydessä nimen, puhelinnumeron, sähköpostiosoitteen, paikkakunnan sekä viestin sisällön. Emme kerää tarpeetonta tietoa.',
+        title: '2. Mitä tietoja keräämme',
+        body: 'Tarjouspyynnön yhteydessä nimi, puhelinnumero, sähköpostiosoite, paikkakunta ja viestisi sisältö. Emme kerää muuta kuin tarjouksen tekemiseen tarvittavaa.',
       },
       {
-        title: '3. Käyttötarkoitus',
-        body: 'Tietoja käytetään ainoastaan tarjouksen laatimiseen, yhteydenpitoon ja palvelun toteuttamiseen. Emme myy tietoja kolmansille osapuolille.',
+        title: '3. Mihin tietoja käytetään',
+        body: 'Tarjouksen laatimiseen, yhteydenpitoon ja tilatun työn toteuttamiseen. Emme myy tai luovuta tietoja markkinointiin.',
       },
       {
-        title: '4. Säilytys ja tietoturva',
-        body: 'Tiedot tallennetaan suojattuun Supabase-tietokantaan, ja niitä säilytetään vain niin kauan kuin on tarpeen. Pääsy tietoihin on rajattu.',
+        title: '4. Lomakkeiden käsittelijä',
+        body: 'Sivuston lomakkeet välitetään sähköpostiimme Web3Forms-palvelun (web3forms.com) kautta, joka toimii henkilötietojen käsittelijänä. Tiedot eivät jää sivustolle.',
       },
       {
-        title: '5. Rekisteröidyn oikeudet',
-        body: 'Sinulla on oikeus tarkastaa, oikaista ja pyytää poistamaan tietosi. Ota yhteyttä: {email}.',
+        title: '5. Säilytys ja tietoturva',
+        body: 'Säilytämme tiedot vain niin kauan kuin tarjouksen, työn ja kirjanpidon takia on tarpeen. Pääsy tietoihin on rajattu.',
       },
       {
-        title: '6. Yhteydenotot',
-        body: 'Renovim Oy, {email}, {phone}.',
+        title: '6. Sinun oikeutesi',
+        body: 'Voit tarkastaa ja korjata tietosi sekä pyytää niiden poistamista. Ota yhteyttä: {email}.',
+      },
+      {
+        title: '7. Yhteystiedot',
+        body: 'Renovim Oy / Kotityhjäksi, {email}, {phone}.',
       },
     ],
   },
@@ -1353,24 +1236,24 @@ export const fi = {
     metaTitle: 'Evästekäytäntö | Kotityhjäksi',
     h1: 'Evästekäytäntö',
     intro:
-      'Tämä sivusto käyttää evästeitä sivuston toiminnan varmistamiseksi ja käytön ymmärtämiseksi.',
+      'Käytämme evästeitä, jotta sivusto toimii ja jotta näemme, miten sitä käytetään.',
     sections: [
       {
         title: 'Välttämättömät evästeet',
-        body: 'Näitä tarvitaan sivuston perustoimintoihin, kuten kieliasetuksen muistamiseen. Niitä ei voi kytkeä pois.',
+        body: 'Tarvitaan sivuston toimintaan, esimerkiksi kielivalinnan muistamiseen. Näitä ei voi poistaa käytöstä.',
       },
       {
-        title: 'Analytiikkaevästeet',
-        body: 'Käytämme Google Analytics 4 -palvelua ymmärtääksemme, miten sivustoa käytetään. Google Analytics ladataan ja analytiikkaevästeet asetetaan vasta, kun hyväksyt ne.',
+        title: 'Analytiikka',
+        body: 'Google Analytics 4 kertoo meille, miten sivustoa käytetään. Se otetaan käyttöön ja sen evästeet tallennetaan vain, jos hyväksyt ne.',
       },
       {
-        title: 'Evästeiden hallinta',
-        body: 'Voit muuttaa valintaasi milloin tahansa alla olevasta painikkeesta tai selaimesi asetuksista.',
+        title: 'Muuta valintaasi',
+        body: 'Voit vaihtaa valintasi milloin tahansa alla olevalla painikkeella tai selaimen asetuksista.',
       },
     ],
     banner: {
-      text: 'Käytämme valinnaisia analytiikkaevästeitä sivuston käytön ymmärtämiseen. Lue lisää {cookiesLink}.',
-      linkText: 'evästekäytännöstämme',
+      text: 'Käytämme vapaaehtoisia analytiikkaevästeitä sivuston kehittämiseen. Lue {cookiesLink}.',
+      linkText: 'evästekäytäntö',
       accept: 'Hyväksy kaikki',
       necessaryOnly: 'Vain välttämättömät',
     },
@@ -1380,88 +1263,88 @@ export const fi = {
   about: {
     metaTitle: 'Meistä – tyhjennyspalvelu koko Suomessa | Kotityhjäksi',
     metaDescription:
-      'Kotityhjäksi on Renovim Oy:n palvelu, joka tyhjentää ja siivoaa koteja kunnioittavasti useilla paikkakunnilla Suomessa. Lue lisää yrityksestämme.',
+      'Kotityhjäksi tyhjentää koteja, kuolinpesiä ja varastoja kiinteällä hinnalla eri puolilla Suomea. Taustalla on suomalainen Renovim Oy.',
     h1: 'Meistä',
     intro:
-      'Kotityhjäksi on osa Renovim Oy:tä. Autamme perheitä ja yrityksiä kotien, varastojen ja kuolinpesien tyhjennyksissä sekä siivouksissa useilla paikkakunnilla Suomessa - kunnioittavasti, luotettavasti ja aina kirjallisella tarjouksella.',
-    missionTitle: 'Miksi teemme tätä työtä',
+      'Kotityhjäksi syntyi yhdestä ajatuksesta: kodin tyhjentämisen pitäisi olla yksi yhteydenotto, ei viikkojen projekti. Palvelun takana on suomalainen Renovim Oy.',
+    missionTitle: 'Mitä varten olemme olemassa',
     missionBody:
-      'Kodin tyhjentäminen liittyy usein isoon elämänmuutokseen - läheisen kuolemaan, muuttoon tai uuteen alkuun. Haluamme tehdä siitä prosessin, joka tuntuu turvalliselta ja helpolta, oli kyse sitten perheestä tai ammattilaisesta, kuten pesänhoitajasta.',
-    valuesTitle: 'Arvomme',
+      'Kun koti pitää tyhjentää, taustalla on usein iso muutos – läheisen kuolema, muutto, myynti tai uusi alku. Silloin kenenkään ei pitäisi joutua kantamaan sohvia neljännestä kerroksesta tai jonottamaan jäteasemalla. Me hoidamme sen, jotta sinä voit keskittyä tärkeämpään.',
+    valuesTitle: 'Miten toimimme',
     values: [
-      { title: 'Kunnioitus', desc: 'Kohtelemme jokaista kotia ja sen tarinaa arvostavasti.' },
-      { title: 'Luotettavuus', desc: 'Renovim Oy on rekisteröity, vakuutettu suomalainen yritys.' },
-      { title: 'Vastuullisuus', desc: 'Kierrätämme ja ohjaamme soveltuvia tavaroita uudelleenkäyttöön mahdollisuuksien mukaan.' },
-      { title: 'Selkeys', desc: 'Kiinteä tarjous ja selkeä aikataulu, ei yllätyksiä.' },
+      { title: 'Rauhallisesti', desc: 'Jokaisessa kodissa on tarina. Teemme työn kiirehtimättä ja arvostaen.' },
+      { title: 'Rehellisesti', desc: 'Renovim Oy on rekisteröity ja vakuutettu suomalainen yritys.' },
+      { title: 'Kierrättäen', desc: 'Ehjä tavara saa uuden kodin aina kun se on mahdollista.' },
+      { title: 'Suoraan', desc: 'Kiinteä hinta, sovittu päivä – ei yllätyksiä laskussa.' },
     ],
     teamNote:
-      'Takanamme on kokenut tiimi, joka on tehnyt satoja tyhjennyksiä ympäri Suomen.',
+      'Tiimillämme on vuosien kokemus kotien ja kuolinpesien tyhjentämisestä eri puolilla Suomea.',
   },
 
   contact: {
     metaTitle: 'Yhteystiedot | Kotityhjäksi',
-    metaDescription: 'Ota yhteyttä Kotityhjäksiin - puhelin, sähköposti ja tarjouslomake. Vastaamme 24 tunnin sisällä.',
+    metaDescription: 'Ota yhteyttä Kotityhjäksiin puhelimella, WhatsAppilla, sähköpostilla tai lomakkeella. Kiinteä hinta vuorokauden sisällä.',
     h1: 'Ota yhteyttä',
-    intro: 'Helpoin tapa on soittaa tai täyttää lomake alla - vastaamme 24 tunnin sisällä.',
-    callTitle: 'Soita meille',
-    callDesc: 'Nopein tapa - vastaamme arkisin ja annamme tarjouksen usein jo puhelun aikana.',
-    emailTitle: 'Lähetä sähköpostia',
-    emailDesc: 'Kerro tilanteesta lyhyesti, niin vastaamme 24 tunnin sisällä.',
+    intro: 'Soita, lähetä WhatsApp-viesti tai täytä lomake – vastaamme vuorokauden sisällä.',
+    callTitle: 'Soita',
+    callDesc: 'Nopein tapa. Usein pystymme arvioimaan hinnan jo puhelun aikana.',
+    emailTitle: 'Sähköposti',
+    emailDesc: 'Kerro kohteesta muutamalla lauseella, niin palaamme asiaan vuorokauden sisällä.',
     companyTitle: 'Yritystiedot',
   },
 
   faqPage: {
     metaTitle: 'Usein kysytyt kysymykset | Kotityhjäksi',
     metaDescription:
-      'Vastauksia yleisimpiin kysymyksiin Kotityhjäksin palveluista, hinnoittelusta ja aikatauluista.',
+      'Vastaukset kysymyksiin kodin ja kuolinpesän tyhjennyksestä: hinta, aikataulu, alueet, vakuutus ja mitä tavaroille tapahtuu.',
     h1: 'Usein kysytyt kysymykset',
     intro:
-      'Kokosimme tähän yleisimmät kysymykset. Palvelukohtaiset kysymykset löydät kunkin palvelun omalta sivulta.',
+      'Tässä vastaukset kysymyksiin, joita meiltä kysytään useimmin. Palvelukohtaiset kysymykset löytyvät kunkin palvelun sivulta.',
     items: [
       {
-        q: 'Missä päin Suomea toimitte?',
-        a: 'Palvelemme yli 20 paikkakunnalla ympäri Suomen, katso tarkempi lista Palvelualueet-osiosta etusivulla.',
+        q: 'Millä paikkakunnilla toimitte?',
+        a: 'Yli 20 paikkakunnalla eri puolilla Suomea. Näet listan ja voit tarkistaa postinumerosi palvelualueiden sivulla.',
       },
       {
-        q: 'Kuinka nopeasti saan tarjouksen?',
-        a: 'Annamme aina kirjallisen tarjouksen 24 tunnin sisällä yhteydenotosta.',
+        q: 'Kuinka pian saan hinnan?',
+        a: 'Vuorokauden sisällä yhteydenotosta. Kuvat nopeuttavat arviota.',
       },
       {
-        q: 'Onko toimintanne vakuutettu?',
-        a: 'Kyllä, Renovim Oy:n toiminta on vakuutettu.',
+        q: 'Onko työ vakuutettu?',
+        a: 'On. Renovim Oy:llä on toiminnan kattava vakuutus.',
       },
       {
-        q: 'Miten tietojani käsitellään?',
-        a: 'Katso tietosuojaselosteemme - emme myy tietoja kolmansille osapuolille.',
+        q: 'Mitä tiedoilleni tapahtuu?',
+        a: 'Käytämme niitä vain tarjoukseen ja työhön emmekä luovuta niitä markkinointiin. Lisää tietosuojaselosteessa.',
       },
       {
-        q: 'Voinko peruuttaa tai siirtää sovitun ajan?',
-        a: 'Kyllä, ota yhteyttä mahdollisimman pian, niin sovimme uuden ajan.',
+        q: 'Voinko siirtää sovittua päivää?',
+        a: 'Voit. Ilmoita meille mahdollisimman aikaisin, niin sovitaan uusi päivä.',
       },
       {
-        q: 'Sitouduttaako tarjouksen pyytäminen mihinkään?',
-        a: 'Ei. Tarjouksen pyytäminen on maksutonta eikä velvoita tilaamaan palvelua - päätätte rauhassa, sopiiko tarjous teille.',
+        q: 'Sitoudunko johonkin, jos pyydän tarjouksen?',
+        a: 'Et. Tarjous on maksuton, ja päätät itse, tilaatko työn.',
       },
       {
-        q: 'Mitä tavaroille tapahtuu tyhjennyksen jälkeen?',
-        a: 'Lajittelemme tavarat säilytettäviin, myytäviin, lahjoitettaviin ja kierrätettäviin, jotta mahdollisimman vähän päätyy kaatopaikalle.',
+        q: 'Mihin tavarat päätyvät?',
+        a: 'Lajittelemme ne: ehjät tavarat kierrätykseen ja lahjoituksiin, metalli ja elektroniikka omiin keräyksiinsä ja loput jätehuoltoon.',
       },
       {
-        q: 'Onnistuuko työ myös iltaisin tai viikonloppuisin?',
-        a: 'Kyllä, sovimme ajankohdan aina teidän aikataulunne mukaan, tarvittaessa myös iltaisin ja viikonloppuisin.',
+        q: 'Teettekö töitä iltaisin tai viikonloppuisin?',
+        a: 'Tarvittaessa kyllä – sovitaan aikataulu sinun tilanteesi mukaan.',
       },
       {
-        q: 'Entä jos asunnossa on poikkeuksellisen paljon tavaraa?',
-        a: 'Ei haittaa - kertokaa tilanne etukäteen, niin varaamme riittävästi aikaa ja tarvittaessa useamman tekijän.',
+        q: 'Entä jos tavaraa on todella paljon?',
+        a: 'Se on meille tavallista. Kerro tilanteesta etukäteen, niin varaamme riittävästi aikaa ja tekijöitä.',
       },
     ],
   },
 
   common: {
-    readFaq: 'Usein kysyttyä',
+    readFaq: 'Kysymyksiä ja vastauksia',
     backHome: 'Etusivulle',
     phoneAria: 'Soita numeroon {phone}',
-    callToAction: 'Pyydä tarjous 24 tunnissa',
+    callToAction: 'Pyydä kiinteä hinta',
     skipLink: 'Siirry pääsisältöön',
   },
 
@@ -1474,62 +1357,62 @@ export const fi = {
       'Tyhjennyspalvelu {city}: kuolinpesän, asunnon ja varaston tyhjennys {cityIn}{nearbyShortSuffix}. Kiinteä tarjous 24 tunnissa.',
     h1: 'Tyhjennyspalvelu {city} – asunnot, kuolinpesät ja varastot',
     introLead:
-      'Kotityhjäksi palvelee {cityIn} ja koko {regionIn}. Hoidamme asuntojen, kuolinpesien, varastojen ja yksittäisten tavaroiden tyhjennykset sekä tarvittaessa loppusiivouksen.',
+      'Pitääkö {cityIn} oleva koti, kuolinpesä tai varasto saada tyhjäksi? Kotityhjäksi hoitaa kantamisen, kuljetuksen ja kierrätyksen kiinteällä hinnalla – myös muualla {regionIn}.',
     introBody:
-      'Palvelemme {cityIn} eri alueilla ja lähikunnissa. Hoidamme tyhjennykset ja siivoukset esimerkiksi {neighborhoods}-alueilla, sekä lähikunnissa kuten {nearby}.',
-    servicesTitle: 'Palvelumme {cityIn}',
+      'Tyhjennämme koteja kaikkialla {cityIn}, esimerkiksi alueilla {neighborhoods}, sekä lähikunnissa. Lähetä kuvat, niin saat hinnan vuorokauden sisällä.',
+    servicesTitle: 'Mitä tyhjennämme {cityIn}',
     areasTitle: 'Tyhjennyspalvelu {cityIn} ja lähialueilla',
     neighborhoodsLabel: 'Alueita {cityIn}',
     nearbyLabel: 'Lähikunnat',
-    postcodeLine: 'Palvelemme kaikilla {cityGen} postinumeroalueilla {pcFrom}–{pcTo} sekä ympäröivissä kunnissa.',
+    postcodeLine: 'Tulemme kaikille {cityGen} postinumeroalueille ({pcFrom}–{pcTo}) ja ympäröiviin kuntiin.',
     recyclingTitle: 'Kierrätys ja jätehuolto {cityIn}',
     recyclingBodyNamed:
-      'Lajittelemme tavarat jo kohteessa: käyttökelpoiset huonekalut ja tavarat ohjataan uudelleenkäyttöön ja lahjoituksiin, metalli, elektroniikka ja muut kierrätettävät jakeet omiin keräyksiinsä. Loput toimitetaan {cityGen} seudun jätehuollon ({waste}) vastaanottoon. Kuljetukset ja jätemaksut sisältyvät aina tarjoukseen, joten teidän ei tarvitse itse ajaa jäteasemalle.',
+      'Jokainen tavara käydään läpi jo kotona. Ehjät huonekalut ja käyttötavarat menevät kierrätykseen ja lahjoituksiin, metalli ja elektroniikka omiin keräyksiinsä, ja vasta loput viedään {cityGen} seudun jätehuoltoon ({waste}). Jätemaksut ja kuljetukset kuuluvat hintaan – sinun ei tarvitse käydä jäteasemalla lainkaan.',
     recyclingBody:
-      'Lajittelemme tavarat jo kohteessa: käyttökelpoiset huonekalut ja tavarat ohjataan uudelleenkäyttöön ja lahjoituksiin, metalli, elektroniikka ja muut kierrätettävät jakeet omiin keräyksiinsä. Loput toimitetaan {cityGen} seudun jätehuollon vastaanottoon. Kuljetukset ja jätemaksut sisältyvät aina tarjoukseen, joten teidän ei tarvitse itse ajaa jäteasemalle.',
+      'Jokainen tavara käydään läpi jo kotona. Ehjät huonekalut ja käyttötavarat menevät kierrätykseen ja lahjoituksiin, metalli ja elektroniikka omiin keräyksiinsä, ja vasta loput viedään {cityGen} seudun jätehuoltoon. Jätemaksut ja kuljetukset kuuluvat hintaan – sinun ei tarvitse käydä jäteasemalla lainkaan.',
     otherCitiesTitle: 'Tyhjennyspalvelu muilla paikkakunnilla',
     otherCitiesLink: 'Tyhjennyspalvelu {city}',
     areasBody:
-      'Emme rajoitu vain keskustaan - ajamme mielellämme myös {cityIn} lähialueille ja naapurikuntiin, kuten {nearby}.',
-    operationalContextTitle: 'Tyhjennyksen käytännön järjestelyt {cityIn}',
-    priceFactorsTitle: 'Mitkä asiat vaikuttavat hintaan {cityIn}?',
-    faqTitle: 'Usein kysyttyä - {city}',
+      'Keskustan lisäksi tyhjennämme koteja koko {cityGen} seudulla ja naapurikunnissa.',
+    operationalContextTitle: 'Millaisia kohteita {cityIn} tyhjennämme',
+    priceFactorsTitle: 'Mistä hinta {cityIn} koostuu?',
+    faqTitle: 'Kysymyksiä – {city}',
     faq: [
       {
-        q: 'Kuinka nopeasti saan tarjouksen {cityIn}?',
-        a: 'Annamme kirjallisen tarjouksen 24 tunnin sisällä yhteydenotosta, myös {cityIn} ja lähialueilla.',
+        q: 'Kuinka nopeasti saan hinnan {cityIn}?',
+        a: 'Vuorokauden sisällä yhteydenotosta. Kuvat kohteesta nopeuttavat arviota.',
       },
       {
-        q: 'Palveletteko myös {nearbyFirst}?',
-        a: 'Kyllä, palvelemme {cityIn} lisäksi myös lähikuntia, kuten {nearby}. Mahdolliset kuljetus- ja muut työhön liittyvät kulut sisällytetään aina etukäteen annettavaan tarjoukseen, joten tiedätte sovitun hinnan ennen työn aloittamista.',
+        q: 'Tuletteko myös {nearbyFirst}?',
+        a: 'Tulemme. {cityGen} lisäksi tyhjennämme koteja lähikunnissa ({nearby}). Mahdolliset matkat lasketaan mukaan jo kiinteään hintaan.',
       },
       {
-        q: 'Mitä tavaroille tapahtuu tyhjennyksen jälkeen?',
-        a: 'Kierrätämme ja ohjaamme uudelleenkäyttöön soveltuvia tavaroita mahdollisuuksien mukaan. Loput toimitetaan asianmukaiseen jätehuoltoon, ja voimme dokumentoida jätteenkäsittelyn pyydettäessä.',
+        q: 'Mihin tavarat päätyvät?',
+        a: 'Lajittelemme kaiken: ehjät tavarat kierrätykseen ja lahjoituksiin, loput asianmukaiseen jätehuoltoon. Saat halutessasi selvityksen jätteiden käsittelystä.',
       },
       {
-        q: 'Voiko tyhjennyksen tilata kuolinpesän puolesta?',
-        a: 'Kyllä, autamme sekä omaisia että pesänhoitajia ja asianajajia. Lasku voidaan osoittaa suoraan kuolinpesälle.',
+        q: 'Voiko tyhjennyksen tilata kuolinpesälle?',
+        a: 'Voi. Teemme töitä sekä omaisten että pesänhoitajien ja asianajajien kanssa, ja laskun voi osoittaa suoraan kuolinpesälle.',
       },
       {
         q: 'Paljonko tyhjennyspalvelu maksaa {cityIn}?',
-        a: 'Hinta riippuu kohteen koosta, tavaramäärästä, kerroksesta ja hissistä sekä siitä, tarvitaanko loppusiivousta. Annamme {cityIn} aina kiinteän kirjallisen tarjouksen ennen työn aloittamista, ja kuljetus, kierrätys ja jätemaksut sisältyvät siihen.',
+        a: 'Hinta riippuu tavaramäärästä, kodin koosta, kerroksesta ja hissistä sekä siitä, haluatko myös siivouksen. Saat {cityIn} aina kiinteän hinnan kirjallisena ennen aloitusta – kuljetus, kierrätys ja jätemaksut mukaan lukien.',
       },
       {
-        q: 'Kuinka nopeasti tyhjennys voidaan tehdä {cityIn}?',
-        a: 'Työn kesto riippuu kohteen koosta ja tavaramäärästä, ja kerromme arvioidun keston jo tarjouksessa. Aloitus onnistuu parhaimmillaan jo tarjouksen hyväksymistä seuraavana päivänä.',
+        q: 'Kuinka pian tyhjennys onnistuu {cityIn}?',
+        a: 'Kerromme arvioidun keston jo tarjouksessa. Parhaimmillaan aloitamme seuraavana päivänä tarjouksen hyväksymisestä.',
       },
       {
-        q: 'Voiko tyhjennyksen hoitaa {cityIn}, vaikka asun toisella paikkakunnalla?',
-        a: 'Kyllä. Avainten luovutus, kuvat ja yhteydenpito sovitaan etänä, eikä teidän tarvitse olla paikalla {cityIn} työn aikana. Saatte kuvat kohteesta ennen ja jälkeen työn.',
+        q: 'Asun muualla – onnistuuko tyhjennys {cityIn} silti?',
+        a: 'Onnistuu. Avaimet, ohjeet ja yhteydenpito hoituvat etänä, eikä sinun tarvitse matkustaa paikalle. Saat kuvat ennen ja jälkeen.',
       },
       {
-        q: 'Sisältyykö loppusiivous tyhjennykseen {cityIn}?',
-        a: 'Loppusiivous voidaan lisätä samaan tarjoukseen, jolloin asunto on tyhjennyksen jälkeen valmis myyntiin, vuokralle tai luovutukseen.',
+        q: 'Voiko {cityIn} tilata samalla loppusiivouksen?',
+        a: 'Voi. Lisäämme siivouksen samaan tarjoukseen, jolloin asunto on tyhjennyksen jälkeen valmis myyntiin, vuokralle tai luovutukseen.',
       },
     ],
-    testimonialsTitle: 'Asiakkaidemme kokemuksia {fromCity}',
-    formTitle: 'Pyydä tarjous - {city}',
+    testimonialsTitle: 'Asiakkaiden kokemuksia {fromCity}',
+    formTitle: 'Pyydä hinta – {city}',
   },
 
   // ------------------ CITY + SERVICE COMBINATION PAGE TEMPLATE ------------------
@@ -1538,38 +1421,38 @@ export const fi = {
   // faq (src/data/services.js), not a duplicate of the plain city page.
   cityServicePage: {
     metaTitle: '{service} {city} | Kotityhjäksi',
-    metaDescription: '{service} {cityIn}: kirjallinen tarjous 24 tunnin sisällä. Palvelemme myös {nearby}.',
+    metaDescription: '{service} {cityIn} ja lähikunnissa. Kiinteä hinta vuorokauden sisällä – kantaminen, kuljetus ja kierrätys mukana.',
     h1: '{service} {cityIn}',
-    introLead: 'Kotityhjäksi palvelee {cityIn} ja koko {regionIn}.',
-    includedTitle: 'Mitä palveluun kuuluu',
-    areasTitle: 'Palvelualue {cityIn}',
+    introLead: 'Kotityhjäksi tekee töitä {cityIn} ja koko {regionIn}.',
+    includedTitle: 'Mitä hintaan kuuluu',
+    areasTitle: 'Missä päin {cityIn}',
     areasBody:
-      '{service} onnistuu esimerkiksi alueilla {neighborhoods}. Palvelemme myös lähikuntia: {nearby}.',
-    pricingTitle: 'Mikä vaikuttaa hintaan',
-    faqTitle: 'Usein kysyttyä - {service} {cityIn}',
+      'Tulemme esimerkiksi näille alueille: {neighborhoods}. Lisäksi palvelemme lähikuntia ({nearby}).',
+    pricingTitle: 'Mistä hinta koostuu',
+    faqTitle: 'Kysymyksiä – {service} {cityIn}',
     faq: [
       {
-        q: 'Kuinka nopeasti saan tarjouksen {cityIn}?',
-        a: 'Annamme kirjallisen tarjouksen 24 tunnin sisällä yhteydenotosta, myös {cityIn} ja lähialueilla.',
+        q: 'Kuinka nopeasti saan hinnan {cityIn}?',
+        a: 'Vuorokauden sisällä yhteydenotosta. Kuvat kohteesta nopeuttavat arviota.',
       },
       {
-        q: 'Palveletteko myös {nearbyFirst}?',
-        a: 'Kyllä, palvelemme {cityIn} lisäksi myös lähikuntia, kuten {nearby}. Mahdolliset kuljetus- ja muut työhön liittyvät kulut sisällytetään aina etukäteen annettavaan tarjoukseen.',
+        q: 'Tuletteko myös {nearbyFirst}?',
+        a: 'Tulemme. Lähikuntiin ({nearby}) ajetaan säännöllisesti, ja matkat sisältyvät kiinteään hintaan.',
       },
     ],
-    testimonialsTitle: 'Asiakkaidemme kokemuksia {fromCity}',
-    formTitle: 'Pyydä tarjous - {service} {cityIn}',
-    cityLinkLabel: 'Katso kaikki palvelumme {cityIn}',
-    serviceLinkLabel: 'Katso {service} koko Suomessa',
+    testimonialsTitle: 'Asiakkaiden kokemuksia {fromCity}',
+    formTitle: 'Pyydä hinta – {service} {cityIn}',
+    cityLinkLabel: 'Kaikki palvelumme {cityIn}',
+    serviceLinkLabel: '{service} muualla Suomessa',
   },
 
   notFound: {
     metaTitle: 'Sivua ei löytynyt | Kotityhjäksi',
     eyebrow: '404',
-    h1: 'Tätä sivua ei löytynyt',
-    body: 'Linkki on saattanut vanhentua tai osoite on kirjoitettu väärin. Voit palata etusivulle tai jatkaa jonkin alla olevan linkin kautta.',
+    h1: 'Sivua ei löytynyt',
+    body: 'Linkki voi olla vanha tai osoitteessa on kirjoitusvirhe. Jatka etusivulle tai valitse jokin alla olevista.',
     linkHome: 'Etusivulle',
-    linkServices: 'Kaikki palvelut',
+    linkServices: 'Palvelut',
     linkBlog: 'Blogi',
     linkContact: 'Ota yhteyttä',
   },
