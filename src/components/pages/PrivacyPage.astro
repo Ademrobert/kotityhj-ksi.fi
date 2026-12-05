@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../Breadcrumb.astro';
+import { useTranslations, t, localePath } from '../../i18n/index.js';
+import { staticAlternates } from '../../lib/alternates.js';
+import { pageSlugs } from '../../data/pageSlugs.js';
+import { siteConfig } from '../../data/siteConfig.js';
+
+interface Props { lang: 'fi' | 'sv' | 'en' }
+const { lang } = Astro.props;
+const dict = useTranslations(lang);
+const alternates = staticAlternates(pageSlugs.privacy);
+const vars = { businessId: siteConfig.businessId, email: siteConfig.email, phone: siteConfig.phoneDisplay };
+const breadcrumbItems = [
+  { label: dict.nav.home, href: localePath(lang, '/') },
+  { label: dict.privacy.h1 },
+];
+---
+
+<BaseLayout
+  lang={lang}
+  title={dict.privacy.metaTitle}
+  description={dict.privacy.intro}
+  alternates={alternates}
+>
+  <div class="container">
+    <Breadcrumb items={breadcrumbItems} />
+  </div>
+
+  <section class="section">
+    <div class="container legal-content">
+      <h1>{dict.privacy.h1}</h1>
+      <p>{dict.privacy.intro}</p>
+      {dict.privacy.sections.map((section) => (
+        <>
+          <h2>{section.title}</h2>
+          <p>{t(section.body, vars)}</p>
+        </>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal-content { max-width: 48rem; }
+</style>

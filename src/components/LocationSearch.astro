@@ -1,0 +1,132 @@
+---
+// City / postcode search for /palvelualueet.
+// Accepts either a city name or a 5-digit Finnish postcode and returns the
+// matching city page link, or an honest fallback if no match is found.
+import { cities } from '../data/cities.js';
+import { useTranslations, localePath } from '../i18n/index.js';
+import { siteConfig } from '../data/siteConfig.js';
+
+interface Props { lang: 'fi' | 'sv' | 'en' }
+const { lang } = Astro.props;
+const dict = useTranslations(lang);
+const ap = dict.areasPage;
+
+const cityData = cities.map((c) => ({
+  key: c.key,
+  name: c.name[lang],
+  nameFi: c.name.fi,
+  region: c.region[lang],
+  slug: c.slug[lang],
+  min: c.postcodeRange[0],
+  max: c.postcodeRange[1],
+  href: localePath(lang, `/${c.slug[lang]}`),
+}));
+
+const contactHref = siteConfig.phoneHref;
+---
+
+<div class="location-search" data-location-search>
+  <h2 class="location-search-title">{ap.searchTitle}</h2>
+  <form class="location-search-form" data-location-form novalidate>
+    <div class="field location-search-field">
+      <label for="location-search-input">{ap.searchLabel}</label>
+      <input
+        type="text"
+        id="location-search-input"
+        name="location"
+        inputmode="text"
+        placeholder={ap.searchPlaceholder}
+        autocomplete="off"
+        data-location-input
+      />
+    </div>
+    <button type="submit" class="btn btn-primary location-search-btn">{ap.searchButton}</button>
+  </form>
+  <p class="location-search-result" data-location-result role="status" aria-live="polite" hidden></p>
+</div>
+
+<script define:vars={{ cityData, ap, contactHref, lang }}>
+  (function () {
+    const root = document.querySelector('[data-location-search]');
+    if (!root) return;
+    const form = root.querySelector('[data-location-form]');
+    const input = root.querySelector('[data-location-input]');
+    const result = root.querySelector('[data-location-result]');
+    if (!form || !input || !result) return;
+
+    function normalize(str) {
+      return str.toLowerCase().trim().replace(/[\u00e4\u00e5]/g, 'a').replace(/\u00f6/g, 'o').replace(/-/g, ' ');
+    }
+
+    function findCity(raw) {
+      const value = raw.trim();
+      if (!value) return null;
+
+      // 5-digit postcode
+      if (/^[0-9]{5}$/.test(value)) {
+        const code = parseInt(value, 10);
+        return cityData.find((c) => code >= c.min && code <= c.max) || null;
+      }
+
+      // City name: match current language or Finnish name
+      const norm = normalize(value);
+      return (
+        cityData.find((c) => normalize(c.name) === norm || normalize(c.nameFi) === norm) ||
+        cityData.find((c) => normalize(c.name).startsWith(norm) || normalize(c.nameFi).startsWith(norm)) ||
+        null
+      );
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      const raw = input.value || '';
+      const match = findCity(raw);
+
+      result.hidden = false;
+      if (match) {
+        result.className = 'location-search-result location-search-result--match';
+        const link = '<a href="' + match.href + '">' + ap.searchMatchPrefix + match.name + ap.searchMatchSuffix + '</a>';
+        result.innerHTML = link;
+      } else {
+        result.className = 'location-search-result location-search-result--nomatch';
+        result.innerHTML = ap.searchNoMatch + ' <a href="' + contactHref + '">' + ap.searchContactCta + '</a>';
+      }
+    });
+  })();
+</script>
+
+<style>
+  .location-search {
+    max-width: 36rem;
+  }
+  .location-search-title {
+    font-size: var(--font-size-h3);
+    margin-bottom: var(--space-2);
+  }
+  .location-search-form {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--space-2);
+  }
+  .location-search-field {
+    flex: 1;
+    margin: 0;
+  }
+  .location-search-btn {
+    flex-shrink: 0;
+  }
+  .location-search-result {
+    margin: var(--space-2) 0 0;
+    font-weight: 600;
+  }
+  .location-search-result--match {
+    color: var(--color-primary-dark);
+  }
+  .location-search-result--nomatch {
+    color: var(--color-text-muted);
+    font-weight: 400;
+  }
+  .location-search-result a {
+    font-weight: 700;
+  }
+</style>

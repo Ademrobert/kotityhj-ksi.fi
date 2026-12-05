@@ -1,0 +1,68 @@
+---
+// Header "📍 city" selector — the site's ONE and ONLY city-related UI,
+// doing double duty as both "browse all city pages" (what used to be a
+// separate "Palvelualueet" dropdown listing the same 11 cities — removed
+// from Header.astro's navItems; merged in here instead) and the
+// location-personalisation entry point (master-prompt sections 3–7): it
+// also shows/remembers which city the visitor cares about and quietly
+// personalises other components (hero CTA, quote-form city field) via a
+// first-party localStorage key — never IP-based, never forced, never
+// auto-redirects. There also used to be a homepage banner ("you previously
+// picked X" + its own "Vaihda paikkakunta" link) reacting to the same
+// remembered choice — removed per direct feedback that a second place to
+// change city, on top of this menu, was a duplicated experience, not a
+// second feature. Changing city now happens in exactly one place: here.
+// Pure markup only — rendered twice per page (desktop row + mobile menu),
+// so the shared resolve/persist logic lives once in Header.astro's own
+// <script> instead of being duplicated per instance (an is:inline script
+// tag here would run twice per page load).
+import { cities } from '../data/cities.js';
+import { useTranslations, localePath } from '../i18n/index.js';
+import { pageSlugs } from '../data/pageSlugs.js';
+
+interface Props {
+  lang: 'fi' | 'sv' | 'en';
+  /** Set when the current page IS a city page — lets the selector show that
+   *  city as "current" without waiting on client JS. */
+  currentCityKey?: string;
+}
+const { lang, currentCityKey } = Astro.props;
+const dict = useTranslations(lang);
+---
+
+<details class="nav-dropdown city-selector" data-city-selector>
+  <summary class="nav-dropdown-summary" aria-label={dict.header.chooseCityAriaLabel}>
+    <span data-city-selector-label>
+      {dict.header.chooseCityLabel}
+    </span>
+    <span class="nav-dropdown-caret" aria-hidden="true">▾</span>
+  </summary>
+  <ul class="nav-dropdown-menu">
+    <li>
+      <a href={localePath(lang, `/${pageSlugs.areas[lang]}`)} class="nav-dropdown-viewall">
+        {dict.nav.viewAllAreas}
+      </a>
+    </li>
+    {cities.map((city) => (
+      <li>
+        <a
+          href={localePath(lang, `/${city.slug[lang]}`)}
+          data-city-option={city.key}
+          aria-current={currentCityKey === city.key ? 'page' : undefined}
+        >
+          {city.name[lang]}
+        </a>
+      </li>
+    ))}
+  </ul>
+</details>
+
+<style>
+  /* Reuses the header's existing .nav-dropdown / .nav-dropdown-summary /
+     .nav-dropdown-menu styling (defined in Header.astro) so it looks like a
+     natural sibling of "Palvelut" instead of a bolted-on widget. */
+  [data-city-option][aria-current='page'] {
+    font-weight: 700;
+    color: var(--color-primary-dark);
+  }
+</style>

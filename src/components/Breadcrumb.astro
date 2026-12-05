@@ -1,0 +1,75 @@
+---
+interface Crumb {
+  label: string;
+  href?: string;
+}
+interface Props {
+  items: Crumb[];
+}
+import { siteConfig } from '../data/siteConfig.js';
+const { items } = Astro.props;
+
+// BreadcrumbList structured data — lets Google show the page's place in the
+// site hierarchy in search results instead of the raw URL. The last crumb
+// (current page) carries no `item` URL, per Google's guidance.
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((item, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: item.label,
+    ...(item.href && i < items.length - 1
+      ? { item: new URL(item.href, siteConfig.url).toString() }
+      : {}),
+  })),
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} is:inline />
+
+<nav aria-label="Breadcrumb" class="breadcrumb">
+  <ol>
+    {items.map((item, i) => (
+      <li>
+        {item.href && i < items.length - 1 ? (
+          <a href={item.href}>{item.label}</a>
+        ) : (
+          <span aria-current="page">{item.label}</span>
+        )}
+        {i < items.length - 1 && <span class="breadcrumb-sep" aria-hidden="true">/</span>}
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<style>
+  .breadcrumb {
+    padding-block: var(--space-2);
+  }
+  .breadcrumb ol {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    font-size: var(--font-size-small);
+  }
+  .breadcrumb li {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .breadcrumb a {
+    color: var(--color-text-muted);
+    text-decoration: none;
+  }
+  .breadcrumb span[aria-current] {
+    color: var(--color-text);
+    font-weight: 700;
+  }
+  .breadcrumb-sep {
+    color: var(--color-text-muted);
+  }
+</style>

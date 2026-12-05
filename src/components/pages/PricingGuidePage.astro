@@ -1,0 +1,280 @@
+---
+import WhatsAppButton from '../WhatsAppButton.astro';
+// /kuolinpesan-tyhjennys-hinta — the canonical page for "kuolinpesän
+// tyhjennys hinta" search intent (see docs/DOMAIN_MIGRATION.md /
+// TASKS_LOG.md for the brief this fulfils). Explains what shapes the
+// agreed quote WITHOUT publishing fixed or estimated euro figures — no
+// arbitrary price ranges, no fake calculator, per explicit instruction.
+// The existing blog post kuolinpesan-tyhjennyksen-hinta.md keeps its own
+// URL and stays indexed (different long-tail angle, real existing SEO
+// value) but now points here as the authoritative page for the exact
+// "hinta" query, instead of the two competing for the same intent.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../Breadcrumb.astro';
+import Icon from '../Icon.astro';
+import ProProcessOverview from '../professionals/ProProcessOverview.astro';
+import ProFAQAccordion from '../professionals/ProFAQAccordion.astro';
+import { useTranslations, localePath } from '../../i18n/index.js';
+import { staticAlternates } from '../../lib/alternates.js';
+import { pageSlugs } from '../../data/pageSlugs.js';
+import { services } from '../../data/services.js';
+
+interface Props { lang: 'fi' | 'sv' | 'en' }
+const { lang } = Astro.props;
+const dict = useTranslations(lang);
+const g = dict.pricingGuide;
+const alternates = staticAlternates(pageSlugs.pricingGuide);
+const estateService = services.find((s) => s.key === 'estate-clearing');
+const estateClearingHref = localePath(lang, `/${estateService.slug}`);
+const professionalsHref = localePath(lang, `/${pageSlugs.professionals[lang]}`);
+const blogPostSlug = 'kuolinpesan-tyhjennyksen-hinta';
+const blogPostHref = localePath(lang, `/${pageSlugs.blog[lang]}/${blogPostSlug}`);
+const breadcrumbItems = [
+  { label: dict.nav.home, href: localePath(lang, '/') },
+  { label: g.h1 },
+];
+---
+
+<BaseLayout
+  lang={lang}
+  title={g.metaTitle}
+  description={g.metaDescription}
+  alternates={alternates}
+  faq={g.faq}
+  formTitle={g.ctaQuote}
+  preselectedService="estate-clearing"
+>
+  <div class="container pg-breadcrumb">
+    <Breadcrumb items={breadcrumbItems} />
+  </div>
+
+  <section class="pg-hero">
+    <div class="container pg-hero-inner">
+      <p class="hero-eyebrow">{g.eyebrow}</p>
+      <h1 class="pg-h1">{g.h1}</h1>
+      <p class="pg-hero-lead">{g.intro}</p>
+      <div class="pg-hero-ctas">
+        <a href="#tarjous" class="btn btn-primary">{g.ctaQuote}</a>
+        <WhatsAppButton lang={lang} />
+        <a href="#tarjous" class="btn btn-outline">{g.ctaPhoto}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pg-why" aria-labelledby="pg-why-heading">
+    <div class="container pg-why-inner">
+      <h2 id="pg-why-heading">{g.whyTitle}</h2>
+      <p>{g.whyBody1}</p>
+      <p>{g.whyBody2}</p>
+    </div>
+  </section>
+
+  <section class="section section--soft pg-breakdown" aria-labelledby="pg-breakdown-heading">
+    <div class="container">
+      <h2 id="pg-breakdown-heading">{g.breakdownTitle}</h2>
+      <p class="pg-breakdown-intro">{g.breakdownIntro}</p>
+      <ul class="pg-breakdown-list">
+        {g.breakdownItems.map((item, i) => (
+          <>
+            <li class="pg-breakdown-item">{item}</li>
+            {i < g.breakdownItems.length - 1 && <li class="pg-breakdown-plus" aria-hidden="true">+</li>}
+          </>
+        ))}
+      </ul>
+      <div class="pg-breakdown-result">
+        <span aria-hidden="true">=</span>
+        <strong>{g.breakdownResult}</strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="pg-factors-heading">
+    <div class="container">
+      <h2 id="pg-factors-heading">{g.factorsTitle}</h2>
+      <ul class="pg-factors-grid">
+        {g.factors.map((item) => (
+          <li class="pg-factor-item">
+            <Icon name="check" class="pg-factor-icon" />
+            <div>
+              <strong>{item.title}</strong>
+              <p>{item.desc}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--soft pg-recycling" aria-labelledby="pg-recycling-heading">
+    <div class="container pg-recycling-inner">
+      <h2 id="pg-recycling-heading">{g.recyclingTitle}</h2>
+      <p>{g.recyclingBody1}</p>
+      <p>{g.recyclingBody2}</p>
+    </div>
+  </section>
+
+  <ProProcessOverview steps={g.processSteps} />
+
+  <section class="section pg-photo" aria-labelledby="pg-photo-heading">
+    <div class="container pg-photo-inner">
+      <h2 id="pg-photo-heading">{g.photoTitle}</h2>
+      <p>{g.photoBody}</p>
+      <a href="#tarjous" class="btn btn-primary">{g.ctaPhoto}</a>
+    </div>
+  </section>
+
+  <section class="section section--dark pg-competitive" aria-labelledby="pg-competitive-heading">
+    <div class="container pg-competitive-inner">
+      <h2 id="pg-competitive-heading">{g.competitiveTitle}</h2>
+      <p>{g.competitiveBody}</p>
+      <p class="pg-payment-note">
+        {g.paymentTermNote}
+        {' '}
+        <a href={professionalsHref}>{g.paymentTermLink} →</a>
+      </p>
+    </div>
+  </section>
+
+  <ProFAQAccordion title={dict.common.readFaq} items={g.faq} />
+
+  <section class="section pg-links-section">
+    <div class="container">
+      <p class="pg-internal-links">
+        <a href={estateClearingHref}>{estateService[lang].title}</a>
+        {' · '}
+        <a href={professionalsHref}>{dict.nav.professionals}</a>
+        {' · '}
+        <a href={blogPostHref}>{dict.blog.readMore}: {g.h1}</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .pg-breadcrumb {
+    padding-top: var(--space-3);
+  }
+
+  .pg-hero {
+    padding-block: var(--space-4) var(--space-5);
+  }
+  .pg-hero-inner {
+    max-width: 48rem;
+  }
+  .pg-h1 {
+    font-size: clamp(2.2rem, 1.5rem + 2.6vw, 3.6rem);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  @media (min-width: 640px) {
+    .pg-h1 { font-size: clamp(2.2rem, 1.5rem + 2.6vw, 3.6rem); }
+  }
+  .pg-hero-lead {
+    font-size: 1.2rem;
+    font-weight: 600;
+    max-width: 40rem;
+  }
+  .pg-hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+  }
+
+  .pg-why-inner,
+  .pg-recycling-inner,
+  .pg-photo-inner,
+  .pg-competitive-inner {
+    max-width: 42rem;
+  }
+
+  /* Visual cost breakdown — plain-language "what's in the quote" list with
+     +/= separators, deliberately NOT a priced table (no fake euro figures
+     — see the brief). */
+  .pg-breakdown-list {
+    list-style: none;
+    margin: var(--space-3) 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-2);
+  }
+  .pg-breakdown-item {
+    padding: 0.7rem 1.1rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    font-weight: 700;
+  }
+  .pg-breakdown-plus {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+  .pg-breakdown-result {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 2px solid var(--color-border);
+    font-size: 1.3rem;
+  }
+  .pg-breakdown-result span {
+    color: var(--color-primary);
+    font-weight: 700;
+  }
+
+  .pg-factors-grid {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-3) 0 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+  @media (min-width: 640px) {
+    .pg-factors-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .pg-factor-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding-top: var(--space-2);
+    border-top: 2px solid var(--color-border);
+  }
+  .pg-factor-icon {
+    width: 1.2rem;
+    height: 1.2rem;
+    stroke-width: 2.5;
+    color: var(--color-primary);
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+  }
+  .pg-factor-item strong {
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+  .pg-factor-item p {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+
+  .pg-payment-note {
+    margin-top: var(--space-3);
+    color: rgba(255, 255, 255, 0.75);
+  }
+  .pg-payment-note a {
+    color: #fff;
+    font-weight: 700;
+  }
+
+  .pg-links-section {
+    padding-block: var(--space-3);
+  }
+  .pg-internal-links {
+    font-weight: 600;
+    color: var(--color-text-muted);
+  }
+</style>

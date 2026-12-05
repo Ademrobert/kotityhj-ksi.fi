@@ -1,0 +1,93 @@
+---
+// "Old way vs. us" as an editorial two-column section.
+// No table, no cards: a left heading block and a right list of claims
+// separated by thin rules. Each claim contrasts the old approach with ours.
+import { useTranslations } from '../i18n/index.js';
+
+interface Props { lang: 'fi' | 'sv' | 'en' }
+const { lang } = Astro.props;
+const dict = useTranslations(lang);
+const t = dict.comparisonTable;
+---
+
+<section class="section" aria-labelledby="comparison-heading">
+  <div class="container comparison-grid">
+    <div class="comparison-header">
+      <h2 id="comparison-heading">{t.title}</h2>
+      <p>{t.subtitle}</p>
+    </div>
+
+    <ol class="comparison-list">
+      {t.rows.map((row) => (
+        <li class="comparison-item">
+          <p class="comparison-old">
+            <span aria-hidden="true">✗</span>
+            <span>{row.oldWay}</span>
+          </p>
+          <p class="comparison-us">
+            <span aria-hidden="true">✓</span>
+            <span>{row.us}</span>
+          </p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .comparison-grid {
+    display: grid;
+    gap: var(--space-3);
+  }
+  @media (min-width: 860px) {
+    .comparison-grid {
+      grid-template-columns: 5fr 7fr;
+      gap: var(--space-5);
+      align-items: start;
+    }
+  }
+  .comparison-header h2 {
+    max-width: 20ch;
+  }
+  .comparison-header p {
+    color: var(--color-text-muted);
+  }
+
+  .comparison-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .comparison-item {
+    padding: var(--space-2) 0;
+    border-top: 1px solid var(--color-border);
+  }
+  .comparison-item:last-child {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .comparison-old,
+  .comparison-us {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    margin: 0;
+  }
+  .comparison-old {
+    color: var(--color-text-muted);
+    margin-bottom: 0.35rem;
+  }
+  .comparison-old span[aria-hidden] {
+    color: var(--color-error-text);
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .comparison-us {
+    font-weight: 600;
+  }
+  .comparison-us span[aria-hidden] {
+    color: var(--color-primary-dark);
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+</style>

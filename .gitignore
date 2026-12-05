@@ -1,0 +1,27 @@
+# build output
+dist/
+.vercel/
+.astro/
+page-inventory.tmp.json
+
+# dependencies
+node_modules/
+
+# env
+.env
+.env.local
+.env.*.local
+
+# logs
+npm-debug.log*
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+.vercel
+.env*
+
+# local editor / agent config
+.claude/

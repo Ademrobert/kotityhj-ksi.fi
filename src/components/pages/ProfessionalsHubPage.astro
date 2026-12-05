@@ -1,0 +1,250 @@
+---
+// Professional-services hub — an index page that introduces the B2B
+// cooperation offering and links prominently to the two dedicated audience
+// pages (/pesanhoitajille and /kiinteistonvalittajille). Reuses the same
+// premium editorial component family as the other professional pages.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../Breadcrumb.astro';
+import Icon from '../Icon.astro';
+import ProTrustStrip from '../professionals/ProTrustStrip.astro';
+import ProBenefitsGrid from '../professionals/ProBenefitsGrid.astro';
+import ProProcessOverview from '../professionals/ProProcessOverview.astro';
+import ProInquiryTeaser from '../professionals/ProInquiryTeaser.astro';
+import WideFeaturePanel from '../ui/WideFeaturePanel.astro';
+import { siteConfig } from '../../data/siteConfig.js';
+import { useTranslations, localePath } from '../../i18n/index.js';
+import { staticAlternates } from '../../lib/alternates.js';
+import { pageSlugs } from '../../data/pageSlugs.js';
+import { images } from '../../assets/images/index.js';
+
+interface Props { lang: 'fi' | 'sv' | 'en' }
+const { lang } = Astro.props;
+const dict = useTranslations(lang);
+const h = dict.professionalsHub;
+const alternates = staticAlternates(pageSlugs.professionalsHub);
+const breadcrumbItems = [
+  { label: dict.nav.home, href: localePath(lang, '/') },
+  { label: h.h1 },
+];
+const professionalsHref = localePath(lang, `/${pageSlugs.professionals[lang]}`);
+const realEstateAgentsHref = localePath(lang, `/${pageSlugs.realEstateAgents[lang]}`);
+---
+
+<BaseLayout
+  lang={lang}
+  title={h.metaTitle}
+  description={h.metaDescription}
+  alternates={alternates}
+  faq={h.faq}
+  formTitle={h.ctaQuote}
+>
+  <div class="container hub-breadcrumb">
+    <Breadcrumb items={breadcrumbItems} />
+  </div>
+
+  <section class="hub-hero">
+    <div class="container hub-hero-grid">
+      <div class="hub-hero-copy">
+        <p class="hero-eyebrow">{h.eyebrow}</p>
+        <h1 class="hub-h1">{h.h1}</h1>
+        <p class="hub-hero-lead">{h.intro}</p>
+        <p class="hub-hero-sub">{h.audience}</p>
+
+        <div class="hub-hero-ctas">
+          <a href="#tarjous" class="btn btn-primary">{h.ctaQuote}</a>
+          <a href="#tarjous" class="btn btn-outline">{h.ctaPartnership}</a>
+        </div>
+
+        <a href={siteConfig.phoneHref} class="hub-hero-phone">
+          <Icon name="phone" class="hub-hero-phone-icon" />
+          {siteConfig.phoneDisplay}
+        </a>
+      </div>
+
+      <aside class="hub-hero-panel" aria-label={h.hubCards[0].title}>
+        <p class="hub-panel-eyebrow">{h.eyebrow}</p>
+        <ul class="hub-panel-links">
+          <li>
+            <a href={professionalsHref} class="hub-panel-link">
+              <strong>{h.hubCards[0].title}</strong>
+              <span>{h.hubCards[0].desc}</span>
+            </a>
+          </li>
+          <li>
+            <a href={realEstateAgentsHref} class="hub-panel-link">
+              <strong>{h.hubCards[1].title}</strong>
+              <span>{h.hubCards[1].desc}</span>
+            </a>
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <ProTrustStrip p={h} />
+  <ProBenefitsGrid title={h.whyTitle} points={h.whyPoints} />
+  <ProProcessOverview steps={h.processSteps} />
+
+  <section class="section hub-audience" aria-labelledby="hub-audience-heading">
+    <div class="container">
+      <h2 id="hub-audience-heading">{h.eyebrow}</h2>
+      <div class="hub-audience-panels">
+        <WideFeaturePanel
+          lang={lang}
+          href={professionalsHref}
+          image={images.officeCleaning}
+          label={h.eyebrow}
+          title={h.hubCards[0].title}
+          body={h.hubCards[0].desc}
+          cta={h.hubCards[0].cta}
+        />
+        <WideFeaturePanel
+          lang={lang}
+          href={realEstateAgentsHref}
+          image={images.cleanEmptyRoom}
+          label={h.eyebrow}
+          title={h.hubCards[1].title}
+          body={h.hubCards[1].desc}
+          cta={h.hubCards[1].cta}
+          reverse
+        />
+      </div>
+    </div>
+  </section>
+
+  <ProInquiryTeaser
+    title={h.finalCtaTitle}
+    body={h.finalCtaBody}
+    ctaQuote={h.ctaQuote}
+    ctaPartnership={h.ctaPartnership}
+  />
+</BaseLayout>
+
+<style>
+  .hub-breadcrumb {
+    padding-top: var(--space-3);
+  }
+
+  .hub-hero {
+    padding-block: var(--space-4) var(--space-5);
+  }
+  @media (min-width: 900px) {
+    .hub-hero {
+      padding-block: var(--space-5) 5.5rem;
+    }
+  }
+
+  .hub-hero-grid {
+    display: grid;
+    gap: var(--space-4);
+    align-items: start;
+  }
+  @media (min-width: 960px) {
+    .hub-hero-grid {
+      grid-template-columns: 1.55fr 1fr;
+      gap: var(--space-5);
+      align-items: center;
+    }
+  }
+
+  .hub-h1 {
+    font-size: clamp(2.2rem, 1.5rem + 2.6vw, 3.6rem);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    max-width: 22ch;
+  }
+  @media (min-width: 640px) {
+    .hub-h1 { font-size: clamp(2.2rem, 1.5rem + 2.6vw, 3.6rem); }
+  }
+  @media (min-width: 960px) {
+    .hub-h1 { font-size: clamp(2.2rem, 1.5rem + 2.6vw, 3.6rem); }
+  }
+
+  .hub-hero-lead {
+    font-size: 1.2rem;
+    font-weight: 600;
+    max-width: 38rem;
+  }
+  .hub-hero-sub {
+    max-width: 38rem;
+    color: var(--color-text-muted);
+  }
+
+  .hub-hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+  }
+
+  .hub-hero-phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: var(--space-2);
+    font-weight: 700;
+    color: var(--color-text);
+  }
+  .hub-hero-phone:hover { color: var(--color-primary-dark); }
+  .hub-hero-phone-icon {
+    width: 1.1rem;
+    height: 1.1rem;
+    color: var(--color-primary);
+    flex-shrink: 0;
+  }
+
+  .hub-hero-panel {
+    background: var(--color-bg-soft);
+    border: 1px solid var(--color-border);
+    border-top: 3px solid var(--color-primary);
+    border-radius: var(--radius-sm);
+    padding: var(--space-3);
+  }
+  .hub-panel-eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+    margin: 0 0 0.8rem;
+  }
+  .hub-panel-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .hub-panel-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: var(--space-2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    text-decoration: none;
+    color: var(--color-text);
+  }
+  .hub-panel-link:hover {
+    border-color: var(--color-primary);
+  }
+  .hub-panel-link strong {
+    color: var(--color-primary-dark);
+  }
+  .hub-panel-link span {
+    font-size: var(--font-size-small);
+    color: var(--color-text-muted);
+  }
+
+  .hub-audience {
+    background: var(--color-bg-soft);
+  }
+  .hub-audience-panels {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin-top: var(--space-3);
+  }
+</style>

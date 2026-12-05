@@ -1,0 +1,242 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogCard from '../BlogCard.astro';
+import { useTranslations, localePath, t } from '../../i18n/index.js';
+import { blogCategories, pageSlugs } from '../../data/pageSlugs.js';
+import { blogIndexAlternates } from '../../lib/alternates.js';
+import { blogCategoryImages } from '../../assets/images/index.js';
+import { estimateReadingMinutes } from '../../lib/readingTime.js';
+
+interface Props {
+  lang: 'fi' | 'sv' | 'en';
+  posts: any[];
+}
+
+const { lang, posts } = Astro.props;
+const dict = useTranslations(lang);
+const alternates = blogIndexAlternates();
+
+const sorted = [...posts].sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf());
+// The newest post gets a larger "featured" treatment above the grid
+// instead of sitting identically-sized among the other 19 — a plain
+// same-size grid for 20 posts was flagged as unappealing.
+const [featured, ...rest] = sorted;
+const categoryKeys = Object.keys(blogCategories).filter((key) => sorted.some((p) => p.data.category === key));
+
+const featuredHref = featured ? localePath(lang, `/${pageSlugs.blog[lang]}/${featured.data.slug}`) : '';
+const featuredImage = featured ? blogCategoryImages[featured.data.category] : null;
+const featuredCategoryLabel = featured ? blogCategories[featured.data.category]?.label[lang] ?? featured.data.category : '';
+const featuredReadingMinutes = featured ? estimateReadingMinutes(featured.body) : 0;
+const dateLocale = { fi: 'fi-FI', sv: 'sv-FI', en: 'en-GB' }[lang];
+const featuredDate = featured
+  ? new Intl.DateTimeFormat(dateLocale, { year: 'numeric', month: 'long', day: 'numeric' }).format(featured.data.publishDate)
+  : '';
+---
+
+<BaseLayout lang={lang} title={dict.blog.metaTitle} description={dict.blog.metaDescription} alternates={alternates}>
+  <section class="section blog-hero rule-bottom">
+    <div class="container">
+      <h1>{dict.blog.h1}</h1>
+      <p class="blog-hero-intro">{dict.blog.intro}</p>
+    </div>
+  </section>
+
+  {featured && (
+    <section class="section" aria-labelledby="featured-heading">
+      <div class="container">
+        <h2 id="featured-heading" class="visually-hidden">{dict.blog.featuredLabel}</h2>
+        <a class="featured-post" href={featuredHref}>
+          {featuredImage && (
+            <div class="featured-post-media">
+              <Image src={featuredImage} alt="" width={640} height={420} class="featured-post-photo" />
+              <span class="featured-post-badge">{dict.blog.featuredLabel}</span>
+            </div>
+          )}
+          <div class="featured-post-body">
+            <p class="blog-card-meta">
+              <span>{featuredCategoryLabel}</span>
+              <span aria-hidden="true">·</span>
+              <span>{featuredDate}</span>
+              <span aria-hidden="true">·</span>
+              <span>{t(dict.blog.readingTime, { min: featuredReadingMinutes })}</span>
+            </p>
+            <h3>{featured.data.title}</h3>
+            <p>{featured.data.description}</p>
+            <span class="arrow-link">
+              <span class="arrow-link-icon" aria-hidden="true">→</span>
+              <span>{dict.blog.readMore}</span>
+            </span>
+          </div>
+        </a>
+      </div>
+    </section>
+  )}
+
+  <section class="section section--soft" aria-labelledby="blog-index-heading">
+    <div class="container">
+      <h2 id="blog-index-heading" class="visually-hidden">{dict.blog.allCategories}</h2>
+
+      {categoryKeys.length > 1 && (
+        <div class="blog-category-nav" role="group" aria-label={dict.blog.allCategories} data-category-filter>
+          <button type="button" class="blog-category-pill" data-filter="all" aria-pressed="true">
+            {dict.blog.allCategoriesFilter}
+          </button>
+          {categoryKeys.map((key) => (
+            <button type="button" class="blog-category-pill" data-filter={key} aria-pressed="false">
+              {blogCategories[key].label[lang]}
+            </button>
+          ))}
+        </div>
+      )}
+
+      <div class="grid grid-3 blog-index-grid">
+        {rest.map((post) => (
+          <BlogCard lang={lang} post={post} />
+        ))}
+      </div>
+      <p class="blog-empty-note" data-blog-empty hidden>{dict.blog.noResults}</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const nav = document.querySelector('[data-category-filter]');
+  const items = document.querySelectorAll('[data-blog-item]');
+  const emptyNote = document.querySelector<HTMLElement>('[data-blog-empty]');
+  if (nav) {
+    nav.addEventListener('click', (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const btn = target.closest('[data-filter]');
+      if (!btn) return;
+      nav.querySelectorAll('[data-filter]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+      btn.setAttribute('aria-pressed', 'true');
+      const filter = btn.getAttribute('data-filter');
+      let visibleCount = 0;
+      items.forEach((item) => {
+        const show = filter === 'all' || item.getAttribute('data-category') === filter;
+        item.toggleAttribute('hidden', !show);
+        if (show) visibleCount += 1;
+      });
+      if (emptyNote) emptyNote.hidden = visibleCount > 0;
+    });
+  }
+</script>
+
+<style>
+  .blog-hero-intro {
+    max-width: 42rem;
+    font-size: 1.35rem;
+    color: var(--color-text-muted);
+  }
+
+  .featured-post {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+    text-decoration: none;
+    color: var(--color-text);
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    transition: var(--transition-lift);
+  }
+  .featured-post:hover,
+  .featured-post:focus-visible {
+    box-shadow: var(--shadow-lift);
+    transform: translateY(-3px);
+  }
+  @media (min-width: 800px) {
+    .featured-post {
+      grid-template-columns: 1.1fr 1fr;
+      gap: 0;
+    }
+  }
+  .featured-post-media {
+    position: relative;
+  }
+  .featured-post-photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+  }
+  @media (min-width: 800px) {
+    .featured-post-photo {
+      height: 100%;
+      aspect-ratio: auto;
+    }
+  }
+  .featured-post-badge {
+    position: absolute;
+    top: var(--space-2);
+    left: var(--space-2);
+    background: var(--color-primary);
+    color: #fff;
+    padding: 0.3rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .featured-post-body {
+    padding: var(--space-3);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .featured-post-body h3 {
+    font-size: var(--font-size-h2);
+    color: var(--color-text);
+  }
+  .featured-post-body .blog-card-meta {
+    font-size: var(--font-size-small);
+    color: var(--color-text-muted);
+    margin-bottom: 0.4rem;
+  }
+
+  .blog-category-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: var(--space-3);
+  }
+  .blog-category-pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    color: var(--color-text);
+    text-decoration: none;
+    font-size: var(--font-size-small);
+    font-weight: 600;
+    background: #fff;
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .blog-category-pill:hover,
+  .blog-category-pill:focus-visible {
+    border-color: var(--color-primary);
+    color: var(--color-primary-dark);
+    box-shadow: var(--shadow-sm);
+  }
+  .blog-category-pill[aria-pressed="true"] {
+    background: var(--color-primary-dark);
+    border-color: var(--color-primary-dark);
+    color: #fff;
+  }
+  .blog-index-grid {
+    align-items: stretch;
+  }
+  .blog-empty-note {
+    color: var(--color-text-muted);
+    margin-top: var(--space-2);
+  }
+</style>

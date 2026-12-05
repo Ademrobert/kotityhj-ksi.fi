@@ -1,0 +1,154 @@
+---
+// B2B landing page for estate administrators, law firms and probate
+// professionals — a distinct register and structure from the rest of the
+// site (formal "te" throughout, no photos of grieving families, restrained
+// visual style) since this audience is evaluating a professional service
+// partner, not deciding whether to grieve-shop a consumer clearance.
+//
+// Visually rebuilt (round 2) around editorial hierarchy rather than the
+// site's default card-grid look: thin rules and numbered lists instead of
+// shadowed cards, a two-column hero with a fact panel instead of a stock
+// photo, a large-numeral treatment for the 90-day payment term, and a
+// dedicated dark section for the law-firm/repeat-business relationship.
+// The `pro-*` section components live in ../professionals/ and are used
+// only on this page — none of the site's shared components (FaqList,
+// card grid, etc.) were changed, so nothing else on the site is affected.
+// All copy is unchanged from the previous round; only presentation and a
+// handful of small structural labels (heroPanel, form.intentQuestion) were
+// added — see i18n/{fi,sv,en}.js `professionals`.
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../Breadcrumb.astro';
+import AreasList from '../AreasList.astro';
+import RelatedArticles from '../RelatedArticles.astro';
+import ProHero from '../professionals/ProHero.astro';
+import ProTrustStrip from '../professionals/ProTrustStrip.astro';
+import ProBenefitsGrid from '../professionals/ProBenefitsGrid.astro';
+import ProProcessOverview from '../professionals/ProProcessOverview.astro';
+import ProPaymentFeature from '../professionals/ProPaymentFeature.astro';
+import ProServiceScope from '../professionals/ProServiceScope.astro';
+import ProSaleProcess from '../professionals/ProSaleProcess.astro';
+import ProRemoteSection from '../professionals/ProRemoteSection.astro';
+import ProPartnershipSection from '../professionals/ProPartnershipSection.astro';
+import ProFAQAccordion from '../professionals/ProFAQAccordion.astro';
+import ProInquiryTeaser from '../professionals/ProInquiryTeaser.astro';
+import { useTranslations, localePath } from '../../i18n/index.js';
+import { staticAlternates } from '../../lib/alternates.js';
+import { pageSlugs } from '../../data/pageSlugs.js';
+import { services } from '../../data/services.js';
+import { getCityByKey } from '../../data/cities.js';
+
+interface Props { lang: 'fi' | 'sv' | 'en' }
+const { lang } = Astro.props;
+const dict = useTranslations(lang);
+const p = dict.professionals;
+const alternates = staticAlternates(pageSlugs.professionals);
+const relatedArticles = await getCollection(
+  'blog',
+  (entry) => entry.data.language === lang && entry.data.relatedService === 'pesanhoitajille'
+);
+const breadcrumbItems = [
+  { label: dict.nav.home, href: localePath(lang, '/') },
+  { label: p.h1 },
+];
+const estateService = services.find((s) => s.key === 'estate-clearing');
+const estateClearingHref = localePath(lang, `/${estateService.slug}`);
+const areasHref = localePath(lang, `/${pageSlugs.areas[lang]}`);
+const linkedCities = ['tampere', 'turku'].map((key) => getCityByKey(key));
+---
+
+<BaseLayout
+  lang={lang}
+  title={p.metaTitle}
+  description={p.metaDescription}
+  alternates={alternates}
+  faq={p.faq}
+  formTitle={p.ctaTitle}
+  preselectedService="estate-clearing"
+  professionalContext
+>
+  <div class="container pro-breadcrumb">
+    <Breadcrumb items={breadcrumbItems} />
+  </div>
+
+  <ProHero p={p} />
+  <ProTrustStrip p={p} />
+  <ProBenefitsGrid title={p.whyTitle} points={p.whyPoints} />
+  <ProProcessOverview steps={p.processDiagram} />
+  <ProPaymentFeature term={p.paymentTerm} daysLabel={p.heroPanel.paymentLabel} daysUnit={p.heroPanel.daysUnit} />
+  <ProServiceScope title={p.scopeTitle} intro={p.scopeIntro} items={p.scopeItems} />
+  <ProSaleProcess title={p.saleProcessTitle} steps={p.saleProcessSteps} />
+  <ProRemoteSection title={p.remoteTitle} body={p.remoteBody} body2={p.remoteBody2} cta={p.remoteCta} />
+  <ProPartnershipSection
+    eyebrow={p.dualCta.firm.title}
+    title={p.cooperationTitle}
+    body={p.cooperationBody}
+    body2={p.cooperationBody2}
+    benefits={p.cooperationBenefits}
+    cta={p.cooperationCta}
+  />
+
+  <ProFAQAccordion title={dict.common.readFaq} items={p.faq} />
+
+  <section class="section pro-links-section">
+    <div class="container">
+      <p class="pro-internal-links">
+        <a href={estateClearingHref}>{estateService[lang].title}</a>
+        {linkedCities.map((city) => (
+          <>
+            {' · '}
+            <a href={localePath(lang, `/${city.slug[lang]}/${estateService.slug}`)}>
+              {estateService[lang].title} {lang === 'fi' ? city.fi_inessive : city.name[lang]}
+            </a>
+          </>
+        ))}
+        {' · '}
+        <a href={areasHref}>{dict.areasPage.h1}</a>
+        {' · '}
+        <a href={localePath(lang, `/${pageSlugs.realEstateAgents[lang]}`)}>{dict.nav.realEstateAgents}</a>
+        {' · '}
+        <a href={localePath(lang, `/${pageSlugs.pricingGuide[lang]}`)}>{dict.pricingGuide.h1}</a>
+      </p>
+    </div>
+  </section>
+
+  <AreasList lang={lang} />
+
+  <ProInquiryTeaser
+    title={p.finalCtaTitle}
+    body={p.finalCtaBody}
+    ctaQuote={p.ctaQuote}
+    ctaPartnership={p.ctaPartnership}
+  />
+
+  <RelatedArticles lang={lang} posts={relatedArticles} />
+</BaseLayout>
+
+<script>
+  // Hands off from the "partnership"-flavoured CTAs (hero secondary,
+  // partnership section, inquiry teaser) to the quote form: pre-selects
+  // Toimeksiantaja = Lakitoimisto before scrolling, instead of leaving the
+  // visitor to fill it in again after already telling us via the button
+  // they clicked. Doesn't touch client_type if the form already has a
+  // page-level value or the visitor changes it themselves afterwards.
+  document.querySelectorAll('[data-preselect-client-type]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const value = link.getAttribute('data-preselect-client-type');
+      const select = document.getElementById('client_type') as HTMLSelectElement | null;
+      if (select && !select.value && value) select.value = value;
+    });
+  });
+</script>
+
+<style>
+  .pro-breadcrumb {
+    padding-top: var(--space-3);
+  }
+  .pro-links-section {
+    padding-block: var(--space-3);
+  }
+  .pro-internal-links {
+    font-weight: 600;
+    color: var(--color-text-muted);
+  }
+</style>

@@ -1,0 +1,146 @@
+---
+// Service presentation using the new card-reduction system:
+// - 2 primary services as TYPE A FeatureServiceCards
+// - remaining services as TYPE B CompactServiceLinks
+// - professionals cross-link as a compact link
+//
+// This replaces the previous uniform grid of photo-topped cards and removes
+// the generic lift-shadow hover in favour of image scale + arrow nudge.
+import { useTranslations, localePath } from '../i18n/index.js';
+import { services, priorityServiceKeys } from '../data/services.js';
+import { serviceImages } from '../assets/images/index.js';
+import { pageSlugs } from '../data/pageSlugs.js';
+import FeatureServiceCard from './ui/FeatureServiceCard.astro';
+import CompactServiceLink from './ui/CompactServiceLink.astro';
+
+interface Props {
+  lang: 'fi' | 'sv' | 'en';
+  title?: string;
+  /** When set, render this one service's card only (used on city pages). */
+  only?: string;
+  /** Kept for API compatibility with existing callers; the situation grouping
+   *  is no longer rendered visually because it duplicated content across
+   *  multiple boxed sections. */
+  groupBySituation?: boolean;
+  /** When set, cards for priority services link to the city's own
+   *  /{city}/{service} combination page instead of the generic /{service}. */
+  city?: any;
+  /** Show the professionals cross-link in the compact list. Default true. */
+  showProfessionalsLink?: boolean;
+}
+const { lang, title, only, city, showProfessionalsLink = true } = Astro.props;
+const dict = useTranslations(lang);
+const professionalsHref = localePath(lang, `/${pageSlugs.professionals[lang]}`);
+
+const ctaByKey: Record<string, Record<string, string>> = {
+  fi: {
+    'estate-clearing': 'Tutustu kuolinpesän tyhjennys',
+    'apartment-clearing': 'Tutustu asunnon tyhjennys',
+    'storage-clearing': 'Tutustu varaston tyhjennys',
+    'furniture-removal': 'Tutustu huonekalujen poisvientiin',
+    'removal-recycling': 'Tutustu poisvientiin ja kierrätykseen',
+    'move-out-cleaning': 'Tutustu muuttosiivoukseen',
+    'final-cleaning': 'Tutustu loppusiivoukseen',
+    'business-services': 'Tutustu yrityspalveluihin',
+  },
+  sv: {
+    'estate-clearing': 'Läs mer om dödsbotömning',
+    'apartment-clearing': 'Läs mer om bostadstömning',
+    'storage-clearing': 'Läs mer om förrådstömning',
+    'furniture-removal': 'Läs mer om bortforsling av möbler',
+    'removal-recycling': 'Läs mer om bortforsling och återvinning',
+    'move-out-cleaning': 'Läs mer om flyttstädning',
+    'final-cleaning': 'Läs mer om slutstädning',
+    'business-services': 'Läs mer om företagstjänster',
+  },
+  en: {
+    'estate-clearing': 'Learn about estate clearing',
+    'apartment-clearing': 'Learn about apartment clearing',
+    'storage-clearing': 'Learn about storage clearing',
+    'furniture-removal': 'Learn about furniture removal',
+    'removal-recycling': 'Learn about removal and recycling',
+    'move-out-cleaning': 'Learn about move-out cleaning',
+    'final-cleaning': 'Learn about final cleaning',
+    'business-services': 'Learn about business services',
+  },
+};
+
+const list = only ? services.filter((s) => s.key === only) : services;
+const priority = list.filter((s) => priorityServiceKeys.includes(s.key));
+const secondary = list.filter((s) => !priorityServiceKeys.includes(s.key));
+
+function serviceHref(service: any) {
+  if (city && priorityServiceKeys.includes(service.key)) {
+    return localePath(lang, `/${city.slug[lang]}/${service.slug}`);
+  }
+  return localePath(lang, `/${service.slug}`);
+}
+
+const professionalsCta = {
+  fi: 'Palvelut pesänhoitajille ja kiinteistönvälittäjille',
+  sv: 'Tjänster för boutredningsmän och fastighetsmäklare',
+  en: 'Services for estate administrators and agents',
+}[lang];
+---
+
+<section class="section section--soft" aria-labelledby="services-heading" id="palvelut">
+  <div class="container">
+    <h2 id="services-heading">{title ?? dict.services.title}</h2>
+    {!only && <p class="services-intro">{dict.services.allServicesNote}</p>}
+
+    {priority.length > 0 && (
+      <div class="priority-services">
+        {priority.map((service) => (
+          <FeatureServiceCard
+            lang={lang}
+            href={serviceHref(service)}
+            image={serviceImages[service.key]}
+            title={service[lang].title}
+            description={service[lang].blurb}
+            linkLabel={ctaByKey[lang][service.key]}
+          />
+        ))}
+      </div>
+    )}
+
+    {(secondary.length > 0 || showProfessionalsLink) && (
+      <div class="secondary-services">
+        {secondary.map((service) => (
+          <CompactServiceLink
+            lang={lang}
+            href={serviceHref(service)}
+            title={service[lang].title}
+            description={service[lang].blurb}
+          />
+        ))}
+        {showProfessionalsLink && (
+          <CompactServiceLink
+            lang={lang}
+            href={professionalsHref}
+            title={professionalsCta}
+            description={dict.professionals.intro.split('.')[0] + '.'}
+          />
+        )}
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .services-intro {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-3);
+  }
+  .priority-services {
+    display: grid;
+    gap: var(--space-3);
+  }
+  @media (min-width: 720px) {
+    .priority-services {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .secondary-services {
+    margin-top: var(--space-4);
+  }
+</style>

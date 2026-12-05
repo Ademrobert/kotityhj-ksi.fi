@@ -1,0 +1,63 @@
+---
+// The page's closing "let's start the assignment" moment, sitting directly
+// above the footer where the site's one shared quote form actually lives
+// (id="tarjous") — gives the form a strong lead-in instead of the form
+// just appearing detached at the bottom, without duplicating the form
+// itself. Replaces the page's previous separate dark "final CTA" section,
+// which repeated substantially the same message as the partnership section
+// above it.
+import Icon from '../Icon.astro';
+import { siteConfig } from '../../data/siteConfig.js';
+
+interface Props { title: string; body: string; ctaQuote: string; ctaPartnership: string; clientTypeValue?: string }
+const { title, body, ctaQuote, ctaPartnership, clientTypeValue = 'law-firm' } = Astro.props;
+---
+
+<section class="section section--soft pro-inquiry" aria-labelledby="inquiry-heading">
+  <div class="container pro-inquiry-inner">
+    <h2 id="inquiry-heading">{title}</h2>
+    <p>{body}</p>
+    <div class="pro-inquiry-ctas">
+      <a href="#tarjous" class="btn btn-primary">{ctaQuote}</a>
+      <a href="#tarjous" class="btn btn-outline" data-preselect-client-type={clientTypeValue}>{ctaPartnership}</a>
+    </div>
+    <p class="pro-inquiry-contact">
+      <a href={siteConfig.phoneHref}><Icon name="phone" class="pro-inquiry-icon" />{siteConfig.phoneDisplay}</a>
+      <a href={`mailto:${siteConfig.email}`}><Icon name="mail" class="pro-inquiry-icon" />{siteConfig.email}</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .pro-inquiry-inner {
+    max-width: 40rem;
+  }
+  .pro-inquiry-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+  }
+  .pro-inquiry-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+    margin-bottom: 0;
+  }
+  .pro-inquiry-contact a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 700;
+    color: var(--color-text);
+  }
+  .pro-inquiry-contact a:hover {
+    color: var(--color-primary-dark);
+  }
+  .pro-inquiry-icon {
+    width: 1rem;
+    height: 1rem;
+    color: var(--color-primary);
+  }
+</style>

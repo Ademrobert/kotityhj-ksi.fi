@@ -1,0 +1,53 @@
+---
+// Honest, non-fabricated trust signals — see docs/UX_LITTA_TEARDOWN.md
+// (Step 3) for why this deliberately does NOT show invented customer/review
+// counts the way the reference site does.
+import { useTranslations } from '../i18n/index.js';
+
+interface Props {
+  lang: 'fi' | 'sv' | 'en';
+  variant?: 'default' | 'dark';
+}
+const { lang, variant = 'default' } = Astro.props;
+const dict = useTranslations(lang);
+---
+
+<ul class:list={['trust-stats', { 'trust-stats--dark': variant === 'dark' }]}>
+  {dict.trustStats.items.map((item) => (
+    <li>
+      <span class="trust-stats-value">{item.value}</span>
+      <span class="trust-stats-label">{item.label}</span>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .trust-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    list-style: none;
+    padding: 0;
+    margin: var(--space-2) 0 0;
+  }
+  .trust-stats li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+  }
+  .trust-stats-value {
+    font-weight: 800;
+    font-size: 1.4rem;
+    color: var(--color-primary-dark);
+  }
+  .trust-stats-label {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+  }
+  .trust-stats--dark .trust-stats-value {
+    color: #fff;
+  }
+  .trust-stats--dark .trust-stats-label {
+    color: rgba(255, 255, 255, 0.8);
+  }
+</style>

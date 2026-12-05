@@ -1,0 +1,72 @@
+---
+// Compact "how the assignment proceeds" overview — six numbered steps in a
+// horizontal row on desktop, a vertical numbered list on mobile. Kept
+// deliberately plain (no photos, no colour blocks) since it's an overview;
+// the more detailed 8-step scenario further down the page (ProSaleProcess)
+// carries the fuller explanation for the "fast to sale" case specifically.
+interface Props { steps: string[] }
+const { steps } = Astro.props;
+---
+
+<section class="section section--soft" aria-label={steps.join(' → ')}>
+  <div class="container">
+    <ol class="pro-process">
+      {steps.map((step, i) => (
+        <li class="pro-process-step">
+          <span class="pro-process-num">{String(i + 1).padStart(2, '0')}</span>
+          <span class="pro-process-label">{step}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .pro-process {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  @media (min-width: 860px) {
+    .pro-process {
+      flex-direction: row;
+      align-items: stretch;
+      gap: 0;
+    }
+  }
+
+  .pro-process-step {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex: 1;
+    padding-block: var(--space-1);
+  }
+  @media (min-width: 860px) {
+    .pro-process-step {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+      padding-inline: var(--space-2);
+      border-left: 1px solid var(--color-border);
+    }
+    .pro-process-step:first-child {
+      padding-left: 0;
+      border-left: none;
+    }
+  }
+
+  .pro-process-num {
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    color: var(--color-primary);
+    flex-shrink: 0;
+  }
+  .pro-process-label {
+    font-weight: 600;
+  }
+</style>

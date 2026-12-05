@@ -1,0 +1,50 @@
+---
+// "Don't live locally?" highlight box.
+// A TYPE D commercial message shown on the estate-clearing service page.
+import HighlightBox from './ui/HighlightBox.astro';
+
+interface Props { lang: 'fi' | 'sv' | 'en' }
+const { lang } = Astro.props;
+
+const copy = {
+  fi: {
+    title: 'Etkö itse asu paikkakunnalla?',
+    body: 'Moni omainen asuu kaukana tai ei kykene syystä tai toisesta osallistumaan paikan päällä. Sovimme yksityiskohdat ja avainten luovutuksen puhelimitse tai sähköpostitse, ja lähetämme tarvittaessa kuvia ennen ja jälkeen työn.',
+    cta: 'Pyydä tarjous etänä',
+  },
+  sv: {
+    title: 'Bor du inte själv på orten?',
+    body: 'Många anhöriga bor långt bort eller kan av olika skäl inte delta på plats. Vi avtalar detaljerna och nyckelöverlämningen per telefon eller e-post, och skickar vid behov bilder före och efter arbetet.',
+    cta: 'Begär offert på distans',
+  },
+  en: {
+    title: 'Don’t live in the area yourself?',
+    body: 'Many family members live far away or aren’t able to attend in person for various reasons. We agree on the details and key handover by phone or email, and send photos before and after the work if needed.',
+    cta: 'Request a quote remotely',
+  },
+}[lang];
+---
+
+<section class="section remote-note-section">
+  <div class="container">
+    <div class="remote-note-wrapper">
+      <HighlightBox
+        lang={lang}
+        title={copy.title}
+        body={copy.body}
+        cta={copy.cta}
+        href="#tarjous"
+        variant="soft"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .remote-note-section {
+    padding-block: 0 var(--space-4);
+  }
+  .remote-note-wrapper {
+    max-width: 44rem;
+  }
+</style>

@@ -1,0 +1,254 @@
+---
+import WhatsAppButton from '../WhatsAppButton.astro';
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProcessSteps from '../ProcessSteps.astro';
+import Breadcrumb from '../Breadcrumb.astro';
+import FaqList from '../FaqList.astro';
+import { useTranslations, localePath } from '../../i18n/index.js';
+import { staticAlternates } from '../../lib/alternates.js';
+import { pageSlugs } from '../../data/pageSlugs.js';
+import { services } from '../../data/services.js';
+import { images, serviceImages } from '../../assets/images/index.js';
+
+interface Props { lang: 'fi' | 'sv' | 'en' }
+const { lang } = Astro.props;
+const dict = useTranslations(lang);
+const alternates = staticAlternates(pageSlugs.cleaning);
+
+const breadcrumbItems = [
+  { label: dict.nav.home, href: localePath(lang, '/') },
+  { label: dict.cleaningPage.h1 },
+];
+
+const quoteHref = localePath(lang, `/${pageSlugs.quote[lang]}`);
+const areasHref = localePath(lang, `/${pageSlugs.areas[lang]}`);
+
+// Cleaning services from the services array
+const cleaningKeys = ['move-out-cleaning', 'final-cleaning'];
+const cleaningServices = services.filter((s) => cleaningKeys.includes(s.key));
+---
+
+<BaseLayout
+  lang={lang}
+  title={dict.cleaningPage.metaTitle}
+  description={dict.cleaningPage.metaDescription}
+  alternates={alternates}
+>
+  <div class="container">
+    <Breadcrumb items={breadcrumbItems} />
+  </div>
+
+  <section class="hero hero-photo-section rule-bottom">
+    <Image
+      src={images.cleanEmptyRoom}
+      alt=""
+      width={1600}
+      height={900}
+      loading="eager"
+      fetchpriority="high"
+      class="hero-bg-photo"
+    />
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="hero-panel">
+      <div class="hero-panel-inner">
+        <div class="hero-panel-content">
+          <p class="hero-eyebrow">{dict.cleaningPage.eyebrow}</p>
+          <h1>{dict.cleaningPage.h1}</h1>
+          <p class="hero-subtitle">{dict.cleaningPage.intro}</p>
+          <div class="hero-ctas">
+            <a href={quoteHref} class="btn btn-invert">{dict.header.ctaQuote}</a>
+            <WhatsAppButton lang={lang} />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- When cleaning is needed -->
+  <section class="section" aria-labelledby="when-heading">
+    <div class="container">
+      <h2 id="when-heading">{dict.cleaningPage.whenTitle}</h2>
+      <div class="when-grid">
+        {dict.cleaningPage.whenItems.map((item) => (
+          <div class="when-item">
+            <h3 class="when-item-title">{item.title}</h3>
+            <p class="when-item-desc">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Cleaning services -->
+  <section class="section section--soft" aria-labelledby="cleaning-services-heading">
+    <div class="container">
+      <h2 id="cleaning-services-heading">{dict.cleaningPage.servicesTitle}</h2>
+      <p class="section-intro">{dict.cleaningPage.servicesIntro}</p>
+      <div class="services-list">
+        {cleaningServices.map((service) => (
+          <div class="service-item">
+            <a href={localePath(lang, `/${service.slug}`)} class="service-link">
+              <h3>{service[lang].title}</h3>
+              <p>{service[lang].blurb}</p>
+              <span class="service-link-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Combined offer -->
+  <section class="section" aria-labelledby="combined-heading">
+    <div class="container">
+      <div class="combined-section">
+        <h2 id="combined-heading">{dict.cleaningPage.combinedTitle}</h2>
+        <p>{dict.cleaningPage.combinedBody}</p>
+      </div>
+    </div>
+  </section>
+
+  <ProcessSteps lang={lang} />
+
+  <!-- Areas -->
+  <section class="section section--soft" aria-labelledby="areas-heading">
+    <div class="container">
+      <h2 id="areas-heading">{dict.cleaningPage.areasTitle}</h2>
+      <p>{dict.cleaningPage.areasBody}</p>
+      <div class="areas-cta">
+        <a href={areasHref} class="btn btn-secondary">{dict.cleaningPage.areasCta}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <FaqList title={dict.cleaningPage.faqTitle} items={dict.cleaningPage.faq} />
+
+  <!-- Final CTA -->
+  <section class="section section--soft final-cta-section" aria-labelledby="final-cta-heading">
+    <div class="container">
+      <div class="final-cta">
+        <div class="final-cta-text">
+          <h2 id="final-cta-heading">{dict.cleaningPage.finalCtaTitle}</h2>
+          <p>{dict.cleaningPage.finalCtaBody}</p>
+          <div class="final-cta-actions">
+            <a href={quoteHref} class="btn btn-primary">{dict.cleaningPage.finalCtaPrimary}</a>
+            <a href={areasHref} class="btn btn-secondary">{dict.cleaningPage.finalCtaSecondary}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .when-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--space-4);
+    margin-top: var(--space-3);
+  }
+
+  .when-item {
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .when-item:last-child {
+    border-bottom: none;
+  }
+
+  .when-item-title {
+    margin: 0 0 var(--space-2);
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  .when-item-desc {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+
+  .section-intro {
+    color: var(--color-text-muted);
+    margin: var(--space-2) 0 var(--space-4);
+  }
+
+  .services-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--space-4);
+    margin-top: var(--space-3);
+  }
+
+  .service-item {
+    padding: var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: 0.5rem;
+    transition: all 0.2s ease;
+  }
+
+  .service-item:hover {
+    border-color: var(--color-primary);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+
+  .service-link {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .service-link h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  .service-link p {
+    margin: 0;
+    color: var(--color-text-muted);
+    flex-grow: 1;
+  }
+
+  .service-link-arrow {
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+
+  .combined-section {
+    padding: var(--space-4);
+    background: var(--color-bg-soft);
+    border-radius: 0.5rem;
+  }
+
+  .combined-section h2 {
+    margin-top: 0;
+  }
+
+  .areas-cta {
+    margin-top: var(--space-3);
+  }
+
+  .final-cta {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 768px) {
+    .when-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .final-cta-actions {
+    display: flex;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+    margin-top: var(--space-2);
+  }
+</style>

@@ -1,0 +1,120 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Testimonials from '../Testimonials.astro';
+import Breadcrumb from '../Breadcrumb.astro';
+import Icon from '../Icon.astro';
+import { useTranslations, localePath } from '../../i18n/index.js';
+import { staticAlternates } from '../../lib/alternates.js';
+import { pageSlugs } from '../../data/pageSlugs.js';
+import { siteConfig } from '../../data/siteConfig.js';
+
+interface Props { lang: 'fi' | 'sv' | 'en' }
+const { lang } = Astro.props;
+const dict = useTranslations(lang);
+const alternates = staticAlternates(pageSlugs.contact);
+const breadcrumbItems = [
+  { label: dict.nav.home, href: localePath(lang, '/') },
+  { label: dict.contact.h1 },
+];
+---
+
+<BaseLayout
+  lang={lang}
+  title={dict.contact.metaTitle}
+  description={dict.contact.metaDescription}
+  alternates={alternates}
+>
+  <div class="container">
+    <Breadcrumb items={breadcrumbItems} />
+  </div>
+
+  <section class="hero">
+    <div class="container">
+      <h1>{dict.contact.h1}</h1>
+      <p class="hero-subtitle">{dict.contact.intro}</p>
+    </div>
+  </section>
+
+  <section class="section" aria-label={dict.contact.h1}>
+    <div class="container grid grid-3">
+      <a class="card contact-card" href={siteConfig.phoneHref}>
+        <span class="contact-icon-chip">
+          <Icon name="phone" class="contact-icon" />
+        </span>
+        <h2>{dict.contact.callTitle}</h2>
+        <p>{dict.contact.callDesc}</p>
+        <span class="contact-value">{siteConfig.phoneDisplay}</span>
+      </a>
+
+      <a class="card contact-card" href={`mailto:${siteConfig.email}`}>
+        <span class="contact-icon-chip">
+          <Icon name="mail" class="contact-icon" />
+        </span>
+        <h2>{dict.contact.emailTitle}</h2>
+        <p>{dict.contact.emailDesc}</p>
+        <span class="contact-value">{siteConfig.email}</span>
+      </a>
+
+      <div class="card contact-card contact-card--static">
+        <span class="contact-icon-chip">
+          <Icon name="document-check" class="contact-icon" />
+        </span>
+        <h2>{dict.contact.companyTitle}</h2>
+        <p>{dict.footer.company}</p>
+        <span class="contact-value">{dict.footer.businessId}: {siteConfig.businessId}</span>
+      </div>
+    </div>
+  </section>
+
+  <Testimonials lang={lang} full={true} count={20} />
+
+</BaseLayout>
+
+<style>
+  .contact-card {
+    display: block;
+    text-decoration: none;
+    color: var(--color-text);
+    height: 100%;
+    /* Grid items default to min-width: auto, which refuses to shrink
+       below the intrinsic width of their content — a long unbroken
+       string (the email address, or the real phone/business-ID values
+       that will replace today's PLACEHOLDER ones at launch) would then
+       push the whole card past the grid column and spill out past its
+       border on narrow screens instead of wrapping. */
+    min-width: 0;
+    transition: var(--transition-lift);
+  }
+  .contact-card:not(.contact-card--static):hover,
+  .contact-card:not(.contact-card--static):focus-visible {
+    box-shadow: var(--shadow-lift);
+    transform: translateY(-3px);
+  }
+  .contact-card h2 {
+    color: var(--color-text);
+    font-size: var(--font-size-h3);
+  }
+  .contact-icon-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: var(--color-bg-soft);
+    color: var(--color-primary-dark);
+    margin-bottom: var(--space-1);
+  }
+  .contact-value {
+    display: block;
+    margin-top: var(--space-1);
+    font-weight: 700;
+    color: var(--color-primary-dark);
+    /* The email address (and, once the launch PLACEHOLDER phone/business-ID
+       values are replaced, potentially those too) is one unbroken token with
+       no spaces for the browser to wrap at — without this it overflows the
+       card's padding box on narrow screens instead of wrapping to a second
+       line. */
+    overflow-wrap: anywhere;
+  }
+</style>

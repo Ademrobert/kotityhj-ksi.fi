@@ -1,0 +1,77 @@
+---
+// Dark editorial B2B section giving BOTH professional audiences real
+// homepage visibility (previously only one was reachable via a single card
+// buried in the "business" service group) — see i18n `homePro` and
+// docs/DOMAIN_MIGRATION.md for why these two pages exist as distinct
+// registers (estate administration vs. property-sale readiness).
+import { useTranslations, localePath } from '../i18n/index.js';
+import { pageSlugs } from '../data/pageSlugs.js';
+
+interface Props { lang: 'fi' | 'sv' | 'en' }
+const { lang } = Astro.props;
+const dict = useTranslations(lang);
+const p = dict.homePro;
+const professionalsHref = localePath(lang, `/${pageSlugs.professionals[lang]}`);
+const realEstateAgentsHref = localePath(lang, `/${pageSlugs.realEstateAgents[lang]}`);
+---
+
+<section class="section section--dark pt-section" aria-labelledby="pt-heading">
+  <div class="container">
+    <p class="pt-eyebrow">{p.eyebrow}</p>
+    <h2 id="pt-heading" class="pt-heading">{p.title}</h2>
+    <p class="pt-body">{p.body}</p>
+
+    <div class="pt-grid">
+      <div class="pt-card">
+        <h3>{p.card1Title}</h3>
+        <p>{p.card1Desc}</p>
+        <a href={professionalsHref} class="btn btn-invert">{p.card1Cta} →</a>
+      </div>
+      <div class="pt-card">
+        <h3>{p.card2Title}</h3>
+        <p>{p.card2Desc}</p>
+        <a href={realEstateAgentsHref} class="btn btn-invert">{p.card2Cta} →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pt-eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 700;
+    font-size: var(--font-size-small);
+    color: rgba(255, 255, 255, 0.7);
+    margin: 0 0 0.5rem;
+  }
+  .pt-heading {
+    max-width: 26ch;
+  }
+  .pt-body {
+    max-width: 40rem;
+    color: rgba(255, 255, 255, 0.85);
+  }
+  .pt-grid {
+    display: grid;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+  }
+  @media (min-width: 720px) {
+    .pt-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-4);
+    }
+  }
+  .pt-card {
+    padding-top: var(--space-2);
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+  }
+  .pt-card h3 {
+    color: #fff;
+  }
+  .pt-card p {
+    color: rgba(255, 255, 255, 0.82);
+    max-width: 26rem;
+  }
+</style>

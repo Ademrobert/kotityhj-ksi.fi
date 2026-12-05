@@ -1,0 +1,146 @@
+---
+// /referenssit — public case-study / reference index. The underlying data
+// file (src/data/cases.js) is intentionally empty until real, verified
+// cases exist. This page explains the reference model and shows a
+// placeholder instead of fabricating testimonials.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../Breadcrumb.astro';
+import Icon from '../Icon.astro';
+import { useTranslations, localePath } from '../../i18n/index.js';
+import { staticAlternates } from '../../lib/alternates.js';
+import { pageSlugs } from '../../data/pageSlugs.js';
+import { publicCases } from '../../data/cases.js';
+
+interface Props { lang: 'fi' | 'sv' | 'en' }
+const { lang } = Astro.props;
+const dict = useTranslations(lang);
+const r = dict.references;
+const alternates = staticAlternates(pageSlugs.references);
+const breadcrumbItems = [
+  { label: dict.nav.home, href: localePath(lang, '/') },
+  { label: r.h1 },
+];
+const contactHref = localePath(lang, `/${pageSlugs.contact[lang]}`);
+---
+
+<BaseLayout
+  lang={lang}
+  title={r.metaTitle}
+  description={r.metaDescription}
+  alternates={alternates}
+>
+  <div class="container ref-breadcrumb">
+    <Breadcrumb items={breadcrumbItems} />
+  </div>
+
+  <section class="section ref-hero" aria-labelledby="ref-heading">
+    <div class="container ref-hero-inner">
+      <h1 id="ref-heading">{r.h1}</h1>
+      <p>{r.intro}</p>
+    </div>
+  </section>
+
+  {publicCases.length > 0 ? (
+    <section class="section" aria-labelledby="ref-list-heading">
+      <div class="container">
+        <h2 id="ref-list-heading">{r.modelTitle}</h2>
+        <ul class="ref-list">
+          {publicCases.map((c) => (
+            <li class="ref-card">
+              <p class="ref-meta">{c.city} · {c.service} · {c.propertyType}</p>
+              <h3>{c.scope}</h3>
+              <p>{c.summary}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ) : (
+    <section class="section section--soft" aria-labelledby="ref-placeholder-heading">
+      <div class="container ref-placeholder">
+        <Icon name="document-check" class="ref-placeholder-icon" />
+        <h2 id="ref-placeholder-heading">{r.placeholderTitle}</h2>
+        <p>{r.placeholderBody}</p>
+      </div>
+    </section>
+  )}
+
+  <section class="section" aria-labelledby="ref-model-heading">
+    <div class="container ref-model">
+      <h2 id="ref-model-heading">{r.modelTitle}</h2>
+      <p>{r.modelBody}</p>
+    </div>
+  </section>
+
+  <section class="section section--dark ref-cta" aria-labelledby="ref-cta-heading">
+    <div class="container ref-cta-inner">
+      <h2 id="ref-cta-heading">{r.ctaTitle}</h2>
+      <p>{r.ctaBody}</p>
+      <a href={contactHref} class="btn btn-invert">{r.ctaButton}</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .ref-breadcrumb {
+    padding-top: var(--space-3);
+  }
+
+  .ref-hero-inner {
+    max-width: 42rem;
+  }
+
+  .ref-placeholder {
+    max-width: 42rem;
+    text-align: center;
+    margin-inline: auto;
+  }
+  .ref-placeholder-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    color: var(--color-primary);
+    margin-inline: auto;
+    margin-bottom: var(--space-2);
+  }
+
+  .ref-model {
+    max-width: 42rem;
+  }
+
+  .ref-list {
+    list-style: none;
+    margin: var(--space-3) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+  @media (min-width: 640px) {
+    .ref-list { grid-template-columns: repeat(2, 1fr); }
+  }
+  .ref-card {
+    padding: var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: #fff;
+  }
+  .ref-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: var(--space-1);
+  }
+  .ref-meta {
+    font-size: var(--font-size-small);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-1);
+  }
+
+  .ref-cta-inner {
+    max-width: 42rem;
+  }
+  .ref-cta-inner p {
+    color: rgba(255, 255, 255, 0.88);
+  }
+  .ref-cta .btn {
+    margin-top: var(--space-2);
+  }
+</style>

@@ -1,0 +1,205 @@
+---
+import WhatsAppButton from '../WhatsAppButton.astro';
+// /asunto-myyntikuntoon — commercial landing page for "asunto myyntikuntoon"
+// / "asunnon tyhjennys ennen myyntiä" intent. Explains when the service is
+// useful, what the process looks like, what can be included, how pricing is
+// shaped, and links to the real-estate-agent cooperation page. No fixed or
+// fake prices are published.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../Breadcrumb.astro';
+import Icon from '../Icon.astro';
+import ProProcessOverview from '../professionals/ProProcessOverview.astro';
+import ProServiceScope from '../professionals/ProServiceScope.astro';
+import ProFAQAccordion from '../professionals/ProFAQAccordion.astro';
+import ProInquiryTeaser from '../professionals/ProInquiryTeaser.astro';
+import { siteConfig } from '../../data/siteConfig.js';
+import { useTranslations, localePath } from '../../i18n/index.js';
+import { staticAlternates } from '../../lib/alternates.js';
+import { pageSlugs } from '../../data/pageSlugs.js';
+
+interface Props { lang: 'fi' | 'sv' | 'en' }
+const { lang } = Astro.props;
+const dict = useTranslations(lang);
+const s = dict.saleReady;
+const alternates = staticAlternates(pageSlugs.saleReady);
+const breadcrumbItems = [
+  { label: dict.nav.home, href: localePath(lang, '/') },
+  { label: s.h1 },
+];
+const realEstateAgentsHref = localePath(lang, `/${pageSlugs.realEstateAgents[lang]}`);
+---
+
+<BaseLayout
+  lang={lang}
+  title={s.metaTitle}
+  description={s.metaDescription}
+  alternates={alternates}
+  faq={s.faq}
+  formTitle={s.ctaQuote}
+  preselectedService="apartment-clearing"
+>
+  <div class="container sr-breadcrumb">
+    <Breadcrumb items={breadcrumbItems} />
+  </div>
+
+  <section class="sr-hero">
+    <div class="container sr-hero-inner">
+      <p class="hero-eyebrow">{s.eyebrow}</p>
+      <h1 class="sr-h1">{s.h1}</h1>
+      <p class="sr-hero-lead">{s.intro}</p>
+      <div class="sr-hero-ctas">
+        <a href="#tarjous" class="btn btn-primary">{s.ctaQuote}</a>
+        <WhatsAppButton lang={lang} />
+        <a href={realEstateAgentsHref} class="btn btn-outline">{s.agentCrossCta}</a>
+      </div>
+
+      <a href={siteConfig.phoneHref} class="sr-hero-phone">
+        <Icon name="phone" class="sr-hero-phone-icon" />
+        {siteConfig.phoneDisplay}
+      </a>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="sr-when-heading">
+    <div class="container">
+      <h2 id="sr-when-heading">{s.whenUsefulTitle}</h2>
+      <ul class="sr-when-grid">
+        {s.whenUsefulItems.map((item) => (
+          <li class="sr-when-item">
+            <Icon name="check" class="sr-check-icon" />
+            <div>
+              <strong>{item.title}</strong>
+              <p>{item.desc}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <ProProcessOverview steps={s.processSteps} />
+
+  <ProServiceScope title={s.includedTitle} intro={s.includedIntro} items={s.includedItems} />
+
+  <section class="section section--soft" aria-labelledby="sr-pricing-heading">
+    <div class="container sr-pricing-inner">
+      <h2 id="sr-pricing-heading">{s.pricingTitle}</h2>
+      <p>{s.pricingBody}</p>
+      <a href="#tarjous" class="btn btn-primary">{s.ctaQuote}</a>
+    </div>
+  </section>
+
+  <section class="section section--dark sr-agent" aria-labelledby="sr-agent-heading">
+    <div class="container sr-agent-inner">
+      <h2 id="sr-agent-heading">{s.agentCrossTitle}</h2>
+      <p>{s.agentCrossBody}</p>
+      <a href={realEstateAgentsHref} class="btn btn-invert">{s.agentCrossCta}</a>
+    </div>
+  </section>
+
+  <ProFAQAccordion title={dict.common.readFaq} items={s.faq} />
+
+  <ProInquiryTeaser
+    title={s.finalCtaTitle}
+    body={s.finalCtaBody}
+    ctaQuote={s.ctaQuote}
+    ctaPartnership={s.agentCrossCta}
+  />
+</BaseLayout>
+
+<style>
+  .sr-breadcrumb {
+    padding-top: var(--space-3);
+  }
+
+  .sr-hero {
+    padding-block: var(--space-4) var(--space-5);
+  }
+  .sr-hero-inner {
+    max-width: 48rem;
+  }
+  .sr-h1 {
+    font-size: clamp(2.2rem, 1.5rem + 2.6vw, 3.6rem);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  @media (min-width: 640px) {
+    .sr-h1 { font-size: clamp(2.2rem, 1.5rem + 2.6vw, 3.6rem); }
+  }
+  .sr-hero-lead {
+    font-size: 1.2rem;
+    font-weight: 600;
+    max-width: 40rem;
+  }
+  .sr-hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+  }
+
+  .sr-hero-phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: var(--space-2);
+    font-weight: 700;
+    color: var(--color-text);
+  }
+  .sr-hero-phone:hover { color: var(--color-primary-dark); }
+  .sr-hero-phone-icon {
+    width: 1.1rem;
+    height: 1.1rem;
+    color: var(--color-primary);
+    flex-shrink: 0;
+  }
+
+  .sr-when-grid {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-3) 0 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+  @media (min-width: 640px) {
+    .sr-when-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .sr-when-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding-top: var(--space-2);
+    border-top: 2px solid var(--color-border);
+  }
+  .sr-check-icon {
+    width: 1.2rem;
+    height: 1.2rem;
+    stroke-width: 2.5;
+    color: var(--color-primary);
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+  }
+  .sr-when-item strong {
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+  .sr-when-item p {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+
+  .sr-pricing-inner {
+    max-width: 42rem;
+  }
+
+  .sr-agent-inner {
+    max-width: 42rem;
+  }
+  .sr-agent-inner p {
+    color: rgba(255, 255, 255, 0.88);
+  }
+  .sr-agent .btn {
+    margin-top: var(--space-2);
+  }
+</style>

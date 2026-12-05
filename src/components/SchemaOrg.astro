@@ -1,0 +1,153 @@
+---
+import { siteConfig } from '../data/siteConfig.js';
+import { services } from '../data/services.js';
+
+interface FaqItem {
+  q: string;
+  a: string;
+}
+
+interface ArticleData {
+  headline: string;
+  description: string;
+  publishDate: Date;
+  author: string;
+  url: string;
+}
+
+interface Props {
+  lang: 'fi' | 'sv' | 'en';
+  url: string;
+  cityName?: string;
+  localArea?: { city: string; region: string; nearby: string[]; serviceName: string };
+  faq?: FaqItem[];
+  /** When set, adds an Article entry and skips the Service list (not
+   *  relevant on a blog post) — used by blog post pages only. */
+  article?: ArticleData;
+}
+
+const { lang, url, cityName, localArea, faq, article } = Astro.props;
+
+// Kotityhjäksi is a service-area business with no public-facing office — see
+// src/data/siteConfig.js, where `address.street` is still an unfilled
+// launch placeholder. Google's own guidance for a service-area business is
+// to omit a physical address rather than publish one (a storefront address
+// on a business with no storefront is exactly the "fake office" problem the
+// brief explicitly forbids, and would also wrongly anchor the whole site to
+// one city — `address.city` is just 'Helsinki' — undermining the "not
+// Helsinki-centric" positioning everywhere else on the site). `areaServed`
+// below is what actually represents coverage, correctly, per page. If a
+// real, launch-approved address is ever added to siteConfig.js, add it back
+// here — but only once it's a real address, not before.
+const cityArea = localArea
+  ? {
+      '@type': 'City',
+      name: localArea.city,
+      containedInPlace: { '@type': 'AdministrativeArea', name: localArea.region },
+    }
+  : null;
+
+const localBusiness = {
+  '@type': 'LocalBusiness',
+  '@id': `${siteConfig.url}/#organization`,
+  name: siteConfig.brand,
+  // Previous brand/domain names — helps Google connect the rebrand to the
+  // existing listings and searches for the old name.
+  alternateName: ['Kotityhjaksi', 'Tyhjennyspalvelu', 'Tyhjennysapu'],
+  legalName: siteConfig.legalName,
+  url: siteConfig.url,
+  telephone: siteConfig.phoneHref.replace('tel:', ''),
+  email: siteConfig.email,
+  image: `${siteConfig.url}/og-image.jpg`,
+  logo: `${siteConfig.url}/logo.png`,
+  vatID: `FI${siteConfig.businessId.replace('-', '')}`,
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'customer service',
+    telephone: siteConfig.phoneHref.replace('tel:', ''),
+    email: siteConfig.email,
+    areaServed: 'FI',
+    availableLanguage: ['fi', 'sv', 'en'],
+  },
+  areaServed: cityArea ?? (cityName ? { '@type': 'City', name: cityName } : { '@type': 'Country', name: 'Finland' }),
+  priceRange: '$$',
+};
+
+// Sourced from the real 9-service catalog (src/data/services.js) so this
+// stays in sync with the actual dedicated service pages, instead of a
+// hardcoded subset.
+const serviceEntries = services.map((s) => ({
+  '@type': 'Service',
+  serviceType: s[lang].title,
+  provider: { '@id': `${siteConfig.url}/#organization` },
+  areaServed: cityName ? { '@type': 'City', name: cityName } : { '@type': 'Country', name: 'Finland' },
+}));
+
+const faqPage = faq && faq.length > 0
+  ? {
+      '@type': 'FAQPage',
+      mainEntity: faq.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    }
+  : null;
+
+const articleEntry = article
+  ? {
+      '@type': 'Article',
+      headline: article.headline,
+      description: article.description,
+      datePublished: article.publishDate.toISOString(),
+      author: { '@type': 'Organization', name: article.author },
+      publisher: { '@id': `${siteConfig.url}/#organization` },
+      mainEntityOfPage: article.url,
+      inLanguage: lang,
+    }
+  : null;
+
+// City pages: one explicit local Service node ("Tyhjennyspalvelu Vaasa")
+// whose areaServed lists the city (inside its region) plus each nearby
+// municipality — the strongest structured signal that this page is the
+// business's page for that place.
+const localService = localArea
+  ? {
+      '@type': 'Service',
+      '@id': `${url}#service`,
+      name: localArea.serviceName,
+      serviceType: lang === 'fi' ? 'Tyhjennyspalvelu' : lang === 'sv' ? 'Tömningstjänst' : 'Clearing service',
+      url,
+      provider: { '@id': `${siteConfig.url}/#organization` },
+      areaServed: [
+        cityArea,
+        ...localArea.nearby.map((name) => ({ '@type': 'City', name })),
+      ],
+    }
+  : null;
+
+const webSite = {
+  '@type': 'WebSite',
+  '@id': `${siteConfig.url}/#website`,
+  url: siteConfig.url,
+  name: siteConfig.brand,
+  publisher: { '@id': `${siteConfig.url}/#organization` },
+  inLanguage: ['fi', 'sv', 'en'],
+};
+
+const graph = [
+  localBusiness,
+  webSite,
+  ...(localService ? [localService] : []),
+  ...(article ? [] : serviceEntries),
+  ...(articleEntry ? [articleEntry] : []),
+  ...(faqPage ? [faqPage] : []),
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': graph,
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />

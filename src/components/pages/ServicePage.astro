@@ -1,0 +1,256 @@
+---
+import WhatsAppButton from '../WhatsAppButton.astro';
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProcessSteps from '../ProcessSteps.astro';
+import WhyUs from '../WhyUs.astro';
+import ComparisonTable from '../ComparisonTable.astro';
+import BeforeAfterGallery from '../BeforeAfterGallery.astro';
+import Testimonials from '../Testimonials.astro';
+import FaqList from '../FaqList.astro';
+import ObjectionNote from '../ObjectionNote.astro';
+import RemoteServiceNote from '../RemoteServiceNote.astro';
+import AreasList from '../AreasList.astro';
+import RelatedArticles from '../RelatedArticles.astro';
+import Breadcrumb from '../Breadcrumb.astro';
+import QuickNav from '../QuickNav.astro';
+import Icon from '../Icon.astro';
+import { useTranslations, t, localePath } from '../../i18n/index.js';
+import { serviceAlternates } from '../../lib/alternates.js';
+import { siteConfig } from '../../data/siteConfig.js';
+import { serviceImages } from '../../assets/images/index.js';
+import { pageSlugs } from '../../data/pageSlugs.js';
+import { cities } from '../../data/cities.js';
+import { priorityServiceKeys } from '../../data/services.js';
+
+interface Props {
+  lang: 'fi' | 'sv' | 'en';
+  service: any;
+}
+
+const { lang, service } = Astro.props;
+const dict = useTranslations(lang);
+const content = service[lang];
+const alternates = serviceAlternates(service);
+const relatedArticles = await getCollection(
+  'blog',
+  (entry) => entry.data.language === lang && entry.data.relatedService === service.slug
+);
+
+const breadcrumbItems = [
+  { label: dict.nav.home, href: localePath(lang, '/') },
+  { label: dict.nav.services, href: localePath(lang, `/${pageSlugs.services[lang]}`) },
+  { label: content.title },
+];
+
+const includedTitle = {
+  fi: 'Mitä palveluun kuuluu',
+  sv: 'Vad ingår i tjänsten',
+  en: 'What’s included',
+};
+const pricingTitle = {
+  fi: 'Mikä vaikuttaa hintaan',
+  sv: 'Vad påverkar priset',
+  en: 'What affects the price',
+};
+const nationwideTitle = {
+  fi: 'Palvelemme koko Suomessa',
+  sv: 'Vi betjänar hela Finland',
+  en: 'We serve all of Finland',
+};
+const byCityTitle = {
+  fi: 'Katso palvelu paikkakunnittain',
+  sv: 'Se tjänsten per ort',
+  en: 'See this service by city',
+};
+// Only the 4 highest-intent services have a real dedicated /{city}/{service}
+// page per city (see src/data/services.js's priorityServiceKeys) — this
+// cross-link section only renders for those, so it never points at a page
+// that doesn't exist.
+const isPriorityService = priorityServiceKeys.includes(service.key);
+const pricingGuideReadMore = {
+  fi: 'Lue tarkemmin, mistä kuolinpesän tyhjennyksen hinta muodostuu',
+  sv: 'Läs mer om vad som avgör priset på en dödsbotömning',
+  en: 'Read more about what shapes the cost of estate clearing',
+};
+const pricingGuideHref = localePath(lang, `/${pageSlugs.pricingGuide[lang]}`);
+
+const quickNavItems = [
+  { href: '#included-heading', label: includedTitle[lang] },
+  { href: '#process-heading', label: dict.process.title },
+  { href: '#pricing-heading', label: pricingTitle[lang] },
+  { href: '#faq-heading', label: dict.common.readFaq },
+  { href: '#quote-form-heading', label: dict.form.title },
+];
+---
+
+<BaseLayout
+  lang={lang}
+  title={content.metaTitle}
+  description={content.metaDescription}
+  alternates={alternates}
+  faq={content.faq}
+  formTitle={content.h1}
+  preselectedService={service.key}
+>
+  <div class="container">
+    <Breadcrumb items={breadcrumbItems} />
+  </div>
+
+  <section class="hero hero-photo-section rule-top rule-bottom">
+    <Image
+      src={serviceImages[service.key]}
+      alt=""
+      width={1600}
+      height={900}
+      loading="eager"
+      fetchpriority="high"
+      class="hero-bg-photo"
+    />
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="hero-panel">
+      <div class="hero-panel-inner">
+        <div class="hero-panel-content">
+          <p class="hero-eyebrow">{dict.hero.promise}</p>
+          <h1>{content.h1}</h1>
+          <p class="hero-subtitle">{content.intro}</p>
+          <div class="hero-ctas">
+            <a href="#tarjous" class="btn btn-invert">{dict.hero.ctaQuote}</a>
+            <WhatsAppButton lang={lang} />
+            <a href={siteConfig.phoneHref} class="btn btn-call">
+              {t(dict.hero.ctaCall, { phone: siteConfig.phoneDisplay })}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <QuickNav items={quickNavItems} />
+
+  <section class="section" aria-labelledby="included-heading">
+    <div class="container">
+      <h2 id="included-heading">{includedTitle[lang]}</h2>
+      <ul class="grid grid-2 included-list">
+        {content.included.map((item) => (
+          <li class="included-item">
+            <Icon name="check" class="included-icon" />
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {service.key === 'estate-clearing' && <RemoteServiceNote lang={lang} />}
+
+  <ProcessSteps lang={lang} />
+  <WhyUs lang={lang} />
+  <ComparisonTable lang={lang} />
+
+  <section class="section section--soft" aria-labelledby="pricing-heading">
+    <div class="container">
+      <h2 id="pricing-heading">{pricingTitle[lang]}</h2>
+      <p class="pricing-note">{content.pricingNote}</p>
+      {service.key === 'estate-clearing' && (
+        <a href={pricingGuideHref} class="arrow-link">
+          <span class="arrow-link-icon" aria-hidden="true">→</span>
+          <span>{pricingGuideReadMore[lang]}</span>
+        </a>
+      )}
+    </div>
+  </section>
+
+  {service.key !== 'estate-clearing' && <BeforeAfterGallery lang={lang} />}
+  <Testimonials lang={lang} />
+  <FaqList title={dict.common.readFaq} items={content.faq} />
+  <RelatedArticles lang={lang} posts={relatedArticles} />
+
+  <section class="section" aria-labelledby="nationwide-heading">
+    <div class="container">
+      <h2 id="nationwide-heading">{nationwideTitle[lang]}</h2>
+      {isPriorityService && (
+        <>
+          <p class="by-city-label">{byCityTitle[lang]}</p>
+          <ul class="by-city-list">
+            {cities.map((city) => (
+              <li>
+                <a class="pill-link" href={localePath(lang, `/${city.slug[lang]}/${service.slug}`)}>
+                  {city.name[lang]}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </div>
+  </section>
+  {/* Only for non-priority services: the "by city" list above already IS
+      a city list, and pointing to the SAME service specifically — stacking
+      the generic AreasList (same 11 cities, but linking to each city's
+      general hub instead) right underneath it would repeat the same list
+      twice in a row, the same redundant-listing problem fixed earlier this
+      session for the header's two city menus. */}
+  {!isPriorityService && <AreasList lang={lang} />}
+
+  <section class="section">
+    <div class="container">
+      <ObjectionNote lang={lang} />
+    </div>
+  </section>
+
+</BaseLayout>
+
+<style>
+  .included-list {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-2) 0 0;
+  }
+  .included-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding-top: var(--space-2);
+    border-top: 2px solid var(--color-border);
+  }
+  .included-icon {
+    width: 1.2rem;
+    height: 1.2rem;
+    stroke-width: 2.5;
+    color: var(--color-primary);
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+  }
+  .pricing-note {
+    max-width: 42rem;
+  }
+  .by-city-label {
+    font-weight: 700;
+    margin-top: var(--space-2);
+    margin-bottom: 0.5rem;
+  }
+  .by-city-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    padding: 0;
+    margin: 0;
+  }
+  /* .pill-link (global.css) is styled for a dark panel (white text on a
+     translucent white fill) — this section has the page's normal light
+     background, so it needs its own light-mode colors here. */
+  .by-city-list .pill-link {
+    background: var(--color-bg-soft);
+    border-color: var(--color-border);
+    color: var(--color-text);
+  }
+  .by-city-list .pill-link:hover,
+  .by-city-list .pill-link:focus-visible {
+    background: #fff;
+    border-color: var(--color-primary);
+    color: var(--color-primary-dark);
+  }
+</style>

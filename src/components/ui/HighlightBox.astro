@@ -1,0 +1,69 @@
+---
+// TYPE D: Highlight box.
+// Strong contrast box reserved for exceptional commercial messages.
+// Use sparingly: 1–3 per page maximum.
+interface Props {
+  lang: 'fi' | 'sv' | 'en';
+  title: string;
+  body: string;
+  cta?: string;
+  href?: string;
+  variant?: 'soft' | 'dark' | 'primary';
+}
+const { title, body, cta, href, variant = 'soft' } = Astro.props;
+---
+
+<div class:list={['highlight-box', `highlight-box--${variant}`]}>
+  <div class="highlight-box-content">
+    <h3 class="highlight-box-title">{title}</h3>
+    <p class="highlight-box-body">{body}</p>
+    {cta && href && (
+      <a href={href} class="arrow-link highlight-box-cta">
+        <span class="arrow-link-icon" aria-hidden="true">→</span>
+        <span>{cta}</span>
+      </a>
+    )}
+  </div>
+</div>
+
+<style>
+  .highlight-box {
+    border-radius: var(--radius-sm);
+    padding: var(--space-3);
+  }
+  .highlight-box--soft {
+    background: var(--color-bg-soft);
+  }
+  .highlight-box--dark {
+    background: var(--color-primary-dark);
+    color: #fff;
+  }
+  .highlight-box--dark .highlight-box-title {
+    color: #fff;
+  }
+  .highlight-box--dark .highlight-box-body {
+    color: rgba(255, 255, 255, 0.85);
+  }
+  .highlight-box--primary {
+    background: var(--color-primary);
+    color: #fff;
+  }
+  .highlight-box--primary .highlight-box-title {
+    color: #fff;
+  }
+  .highlight-box--primary .highlight-box-body {
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .highlight-box-title {
+    font-size: var(--font-size-h3);
+    line-height: 1.25;
+    margin: 0 0 0.4rem;
+  }
+  .highlight-box-body {
+    margin: 0 0 var(--space-1);
+  }
+  .highlight-box-cta {
+    margin-top: var(--space-1);
+  }
+</style>

@@ -1,0 +1,138 @@
+---
+// Dedicated service-areas index page using the reduced-card system.
+// Structure follows the redesign brief:
+//   hero with eyebrow + location search
+//   top cities as visual modules
+//   regions grouped by real maakunta
+//   short service promise
+//   final CTA
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AreasList from '../AreasList.astro';
+import LocationSearch from '../LocationSearch.astro';
+import HighlightBox from '../ui/HighlightBox.astro';
+import Breadcrumb from '../Breadcrumb.astro';
+import { useTranslations, localePath } from '../../i18n/index.js';
+import { staticAlternates } from '../../lib/alternates.js';
+import { pageSlugs } from '../../data/pageSlugs.js';
+import { siteConfig } from '../../data/siteConfig.js';
+import { images } from '../../assets/images/index.js';
+
+interface Props { lang: 'fi' | 'sv' | 'en' }
+const { lang } = Astro.props;
+const dict = useTranslations(lang);
+const alternates = staticAlternates(pageSlugs.areas);
+const breadcrumbItems = [
+  { label: dict.nav.home, href: localePath(lang, '/') },
+  { label: dict.areasPage.h1 },
+];
+
+const quoteHref = localePath(lang, `/${pageSlugs.quote[lang]}`);
+---
+
+<BaseLayout
+  lang={lang}
+  title={dict.areasPage.metaTitle}
+  description={dict.areasPage.metaDescription}
+  alternates={alternates}
+>
+  <div class="container">
+    <Breadcrumb items={breadcrumbItems} />
+  </div>
+
+  <section class="hero hero-photo-section rule-bottom">
+    <Image
+      src={images.cleanEmptyRoom}
+      alt=""
+      width={1600}
+      height={900}
+      loading="eager"
+      fetchpriority="high"
+      class="hero-bg-photo"
+    />
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="hero-panel">
+      <div class="hero-panel-inner">
+        <div class="hero-panel-content">
+          <p class="hero-eyebrow">{dict.areasPage.eyebrow}</p>
+          <h1>{dict.areasPage.h1}</h1>
+          <p class="hero-subtitle">{dict.areasPage.intro}</p>
+          <LocationSearch lang={lang} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <AreasList lang={lang} groupByRegion visualModules />
+
+  <section class="section section--soft areas-promise-section" aria-labelledby="areas-promise-heading">
+    <div class="container">
+      <div class="areas-promise-layout">
+        <div class="areas-promise-text">
+          <h2 id="areas-promise-heading">{dict.areasPage.promiseTitle}</h2>
+          <ul class="areas-promise-list">
+            {dict.areasPage.promiseFeatures.map((feature) => (
+              <li>{feature}</li>
+            ))}
+          </ul>
+        </div>
+        <div class="areas-promise-cta">
+          <HighlightBox
+            lang={lang}
+            variant="primary"
+            title={dict.areasPage.finalCtaTitle}
+            body={dict.areasPage.finalCtaBody}
+            cta={dict.areasPage.finalCtaPrimary}
+            href={quoteHref}
+          />
+          <a href={siteConfig.phoneHref} class="btn btn-secondary areas-promise-phone">
+            {dict.areasPage.finalCtaSecondary}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .areas-promise-layout {
+    display: grid;
+    gap: var(--space-4);
+    align-items: start;
+  }
+  @media (min-width: 900px) {
+    .areas-promise-layout {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .areas-promise-list {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-2) 0 0;
+    display: grid;
+    gap: var(--space-1);
+  }
+  .areas-promise-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 600;
+  }
+  .areas-promise-list li::before {
+    content: '✓';
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 999px;
+    background: var(--color-accent);
+    color: #fff;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+  .areas-promise-phone {
+    width: 100%;
+    margin-top: var(--space-2);
+  }
+</style>

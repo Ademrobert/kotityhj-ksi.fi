@@ -1,0 +1,532 @@
+---
+// /tarjous — dedicated photo-based quote request page. Progressive
+// disclosure: location → what → photos → contact. Photos are not uploaded
+// to a storage backend; their names and sizes are appended to the message
+// field so the business knows they were attached.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../Breadcrumb.astro';
+import Icon from '../Icon.astro';
+import { useTranslations, t, localePath } from '../../i18n/index.js';
+import { staticAlternates } from '../../lib/alternates.js';
+import { pageSlugs } from '../../data/pageSlugs.js';
+import { cities } from '../../data/cities.js';
+import { services } from '../../data/services.js';
+import { siteConfig } from '../../data/siteConfig.js';
+
+interface Props { lang: 'fi' | 'sv' | 'en' }
+const { lang } = Astro.props;
+const web3formsAccessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY;
+const dict = useTranslations(lang);
+const q = dict.quotePage;
+const alternates = staticAlternates(pageSlugs.quote);
+const breadcrumbItems = [
+  { label: dict.nav.home, href: localePath(lang, '/') },
+  { label: q.h1 },
+];
+const privacyHref = localePath(lang, `/${pageSlugs.privacy[lang]}`);
+const [privacyPrefix, privacySuffix] = q.privacyNote.split('{privacyLink}');
+---
+
+<BaseLayout
+  lang={lang}
+  title={q.metaTitle}
+  description={q.metaDescription}
+  alternates={alternates}
+  suppressFooterForm={true}
+>
+  <div class="container qp-breadcrumb">
+    <Breadcrumb items={breadcrumbItems} />
+  </div>
+
+  <section class="section qp-hero" aria-labelledby="qp-heading">
+    <div class="container qp-hero-inner">
+      <p class="hero-eyebrow">{dict.meta.siteName}</p>
+      <h1 id="qp-heading">{q.h1}</h1>
+      <p>{q.intro}</p>
+    </div>
+  </section>
+
+  <section class="section section--soft" aria-labelledby="qp-form-heading">
+    <div class="container qp-form-wrap">
+      <h2 id="qp-form-heading" class="visually-hidden">{q.h1}</h2>
+      <div id="pq-status" role="status" aria-live="polite"></div>
+
+      <form id="pq-form" class="pq-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <!-- Web3Forms required fields: access key, subject, from name -->
+        <input type="hidden" name="access_key" value={web3formsAccessKey} />
+        <input type="hidden" name="subject" value="Uusi tarjouspyyntö – Kotityhjaksi.fi" />
+        <input type="hidden" name="from_name" value="Kotityhjaksi.fi" />
+        <!-- Honeypot: Web3Forms will ignore if filled (spam trap) -->
+        <div class="honeypot-field" aria-hidden="true">
+          <label for="pq-website">{dict.form.honeypotLabel}</label>
+          <input type="text" id="pq-website" name="website" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <fieldset class="pq-step" data-step="1">
+          <legend>{q.stepLabelLocation}</legend>
+          <div class="field">
+            <label for="pq-city">{dict.form.city} *</label>
+            <select id="pq-city" name="city" required>
+              <option value="" disabled selected>{dict.form.cityPlaceholder}</option>
+              {cities.map((city) => (
+                <option value={city.name[lang]} data-city-key={city.key}>{city.name[lang]}</option>
+              ))}
+            </select>
+            <span class="field-error" data-error-for="city" hidden></span>
+          </div>
+          <div class="pq-step-actions">
+            <button type="button" class="btn btn-primary pq-next" data-step="1">{q.stepNext}</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="pq-step" data-step="2" hidden>
+          <legend>{q.stepLabelWhat}</legend>
+          <div class="field">
+            <label for="pq-service_type">{dict.form.service} *</label>
+            <select id="pq-service_type" name="service_type" required>
+              <option value="" disabled selected>{dict.form.servicePlaceholder}</option>
+              {services.map((service) => (
+                <option value={service.key}>{service[lang].title}</option>
+              ))}
+              <option value="other">{dict.form.serviceOther}</option>
+            </select>
+            <span class="field-error" data-error-for="service_type" hidden></span>
+          </div>
+          <div class="field">
+            <label for="pq-timeline">{dict.form.timeline}</label>
+            <select id="pq-timeline" name="timeline">
+              <option value="" selected>{dict.form.timelinePlaceholder}</option>
+              {Object.entries(dict.heroStarter.timelineOptions).map(([key, label]) => (
+                <option value={key}>{label}</option>
+              ))}
+            </select>
+          </div>
+          <div class="field">
+            <label for="pq-message">{dict.form.message}</label>
+            <textarea id="pq-message" name="message" placeholder={dict.form.messagePlaceholder} rows="4"></textarea>
+          </div>
+          <div class="pq-step-actions">
+            <button type="button" class="btn btn-outline pq-back" data-step="2">{q.stepBack}</button>
+            <button type="button" class="btn btn-primary pq-next" data-step="2">{q.stepNext}</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="pq-step" data-step="3" hidden>
+          <legend>{q.stepLabelPhotos}</legend>
+          <div class="field">
+            <label for="pq-photos">{q.photoLabel}</label>
+            <input type="file" id="pq-photos" name="photos" accept="image/*" multiple />
+            <p class="pq-field-help">{q.photoHelp}</p>
+            <div id="pq-photo-list" class="pq-photo-list" hidden>
+              <p class="pq-photo-list-title">{q.photoSelected}</p>
+              <ul></ul>
+            </div>
+          </div>
+          <div class="pq-step-actions">
+            <button type="button" class="btn btn-outline pq-back" data-step="3">{q.stepBack}</button>
+            <button type="button" class="btn btn-primary pq-next" data-step="3">{q.stepNext}</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="pq-step" data-step="4" hidden>
+          <legend>{q.stepLabelContact}</legend>
+          <div class="field-grid">
+            <div class="field">
+              <label for="pq-name">{dict.form.name} *</label>
+              <input type="text" id="pq-name" name="name" required autocomplete="name" />
+              <span class="field-error" data-error-for="name" hidden></span>
+            </div>
+            <div class="field">
+              <label for="pq-phone">{dict.form.phone} *</label>
+              <input type="tel" id="pq-phone" name="phone" required autocomplete="tel" />
+              <span class="field-error" data-error-for="phone" hidden></span>
+            </div>
+            <div class="field">
+              <label for="pq-email">{dict.form.email} *</label>
+              <input type="email" id="pq-email" name="email" required autocomplete="email" />
+              <span class="field-error" data-error-for="email" hidden></span>
+            </div>
+            <div class="field">
+              <label for="pq-referral_source">{q.referralLabel}</label>
+              <input type="text" id="pq-referral_source" name="referral_source" placeholder={q.referralPlaceholder} />
+            </div>
+          </div>
+          <input type="hidden" name="language" value={lang} />
+          <p class="pq-privacy-note text-small">
+            {privacyPrefix}<a href={privacyHref}>{q.privacyLinkText}</a>{privacySuffix}
+          </p>
+          <ul class="pq-reassurance">
+            {q.reassurance.map((item) => (
+              <li><Icon name="check" class="pq-check-icon" /> {item}</li>
+            ))}
+          </ul>
+          <div class="pq-step-actions">
+            <button type="button" class="btn btn-outline pq-back" data-step="4">{q.stepBack}</button>
+            <button type="submit" class="btn btn-primary" id="pq-submit">{q.submit}</button>
+          </div>
+        </fieldset>
+      </form>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline define:vars={{
+  web3formsAccessKey,
+  lang,
+  i18n: {
+    submit: q.submit,
+    submitting: q.submitting,
+    successTitle: q.successTitle,
+    successBody: q.successBody,
+    errorTitle: q.errorTitle,
+    errorBody: t(q.errorBody, { phone: siteConfig.phoneDisplay }),
+    errorRequired: q.errorRequired,
+    errorEmail: q.errorEmail,
+    errorPhone: q.errorPhone,
+    errorFileSize: q.errorFileSize,
+    photoNone: q.photoNone,
+    photoRemove: q.photoRemove,
+  },
+}}>
+  const form = document.getElementById('pq-form');
+  const statusEl = document.getElementById('pq-status');
+  const submitBtn = document.getElementById('pq-submit');
+  const fileInput = document.getElementById('pq-photos');
+  const photoListEl = document.getElementById('pq-photo-list');
+  const photoListUl = photoListEl?.querySelector('ul');
+
+  function trackAnalytics(eventName, parameters = {}) {
+    window.tyhjennysAnalytics?.track(eventName, {
+      form_id: 'pq-form',
+      language: lang,
+      page_path: window.location.pathname,
+      source_component: 'dedicated-quote-form',
+      ...parameters,
+    });
+  }
+
+  form.addEventListener('input', () => {
+    trackAnalytics('form_start');
+  }, { once: true });
+
+  let selectedFiles = [];
+  const MAX_FILE_SIZE = 10 * 1024 * 1024;
+
+  // Populate referral_source from a URL query parameter if present.
+  const urlParams = new URLSearchParams(window.location.search);
+  const referralInput = document.getElementById('pq-referral_source');
+  if (referralInput && !referralInput.value) {
+    const ref = urlParams.get('ref') || urlParams.get('source') || urlParams.get('lahde');
+    if (ref) referralInput.value = ref;
+  }
+
+  function showStep(stepNum) {
+    form.querySelectorAll('.pq-step').forEach((fieldset) => {
+      const num = Number(fieldset.dataset.step);
+      fieldset.hidden = num !== stepNum;
+    });
+  }
+
+  function clearStepErrors(stepNum) {
+    const step = form.querySelector(`.pq-step[data-step="${stepNum}"]`);
+    if (!step) return;
+    step.querySelectorAll('.field-error').forEach((el) => {
+      el.hidden = true;
+      el.textContent = '';
+    });
+    step.querySelectorAll('.field').forEach((el) => el.classList.remove('has-error'));
+  }
+
+  function showFieldError(name, message) {
+    const el = form.querySelector(`[data-error-for="${name}"]`);
+    if (el) {
+      el.hidden = false;
+      el.textContent = message;
+      el.closest('.field')?.classList.add('has-error');
+    }
+  }
+
+  function validateStep(stepNum) {
+    clearStepErrors(stepNum);
+    const errors = {};
+    if (stepNum === 1) {
+      const city = form.querySelector('#pq-city').value;
+      if (!city) errors.city = i18n.errorRequired;
+    }
+    if (stepNum === 2) {
+      const service = form.querySelector('#pq-service_type').value;
+      if (!service) errors.service_type = i18n.errorRequired;
+    }
+    if (stepNum === 4) {
+      const name = form.querySelector('#pq-name').value;
+      const phone = form.querySelector('#pq-phone').value;
+      const email = form.querySelector('#pq-email').value;
+      if (!name || name.trim().length < 2) errors.name = i18n.errorRequired;
+      if (!phone || phone.trim().length < 5) errors.phone = i18n.errorPhone;
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = i18n.errorEmail;
+    }
+    Object.entries(errors).forEach(([field, message]) => showFieldError(field, message));
+    if (Object.keys(errors).length > 0) {
+      trackAnalytics('form_error', {
+        error_type: 'validation',
+        error_count: Object.keys(errors).length,
+        form_step: stepNum,
+      });
+    }
+    return Object.keys(errors).length === 0;
+  }
+
+  form.querySelectorAll('.pq-next').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const stepNum = Number(btn.dataset.step);
+      if (validateStep(stepNum)) showStep(stepNum + 1);
+    });
+  });
+
+  form.querySelectorAll('.pq-back').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const stepNum = Number(btn.dataset.step);
+      showStep(stepNum - 1);
+    });
+  });
+
+  function renderPhotoList() {
+    if (!photoListUl) return;
+    photoListUl.innerHTML = '';
+    if (selectedFiles.length === 0) {
+      photoListEl.hidden = true;
+      return;
+    }
+    photoListEl.hidden = false;
+    selectedFiles.forEach((file, index) => {
+      const li = document.createElement('li');
+      const size = file.size < 1024 * 1024
+        ? (file.size / 1024).toFixed(0) + ' KB'
+        : (file.size / (1024 * 1024)).toFixed(1) + ' MB';
+      li.innerHTML = `<span>${file.name} (${size})</span> <button type="button" data-remove-index="${index}">${i18n.photoRemove}</button>`;
+      photoListUl.appendChild(li);
+    });
+    photoListUl.querySelectorAll('button[data-remove-index]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.removeIndex);
+        selectedFiles = selectedFiles.filter((_, i) => i !== idx);
+        renderPhotoList();
+      });
+    });
+  }
+
+  if (fileInput) {
+    fileInput.addEventListener('change', () => {
+      const files = Array.from(fileInput.files || []);
+      const validFiles = [];
+      files.forEach((file) => {
+        if (file.size > MAX_FILE_SIZE) {
+          alert(i18n.errorFileSize + ': ' + file.name);
+        } else {
+          validFiles.push(file);
+        }
+      });
+      selectedFiles = validFiles;
+      renderPhotoList();
+    });
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!validateStep(4)) return;
+
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData.entries());
+
+    // Exclude honeypot field
+    delete data.website;
+
+    // Build photo references; actual files are not uploaded, just their metadata.
+    const photos = selectedFiles.map((file) => ({
+      name: file.name,
+      size: file.size,
+      type: file.type,
+    }));
+
+    // Build extra context to append to message field
+    const extraLines = [];
+    if (photos.length > 0) {
+      extraLines.push('Liitetyt kuvat: ' + photos.map((p) => `${p.name} (${p.size} tavua)`).join(', '));
+    }
+    if (data.referral_source) {
+      extraLines.push('Lähde: ' + data.referral_source);
+    }
+    if (extraLines.length > 0) {
+      data.message = extraLines.join('\n') + (data.message ? '\n\n' + data.message : '');
+    }
+
+    // Show submitting state
+    submitBtn.disabled = true;
+    submitBtn.textContent = i18n.submitting;
+    statusEl.className = '';
+    statusEl.textContent = '';
+
+    // Prepare data for Web3Forms fetch submission
+    const web3formsData = {
+      access_key: web3formsAccessKey,
+      subject: `Uusi tarjouspyyntö – ${data.city}`,
+      from_name: 'Kotityhjaksi.fi',
+      replyto: data.email,
+      ...data,
+      photos: photos.length > 0 ? JSON.stringify(photos) : undefined,
+    };
+
+    // Submit to Web3Forms via fetch
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+      },
+      body: JSON.stringify(web3formsData),
+    })
+    .then(res => res.json())
+    .then(result => {
+      if (result.success) {
+        trackAnalytics('generate_lead', {
+          service_type: data.service_type || 'general',
+        });
+        statusEl.className = 'form-status form-status--success';
+        statusEl.innerHTML = `<strong>${i18n.successTitle}</strong> ${i18n.successBody}`;
+        form.hidden = true;
+      } else {
+        throw new Error(result.message || 'Submission failed');
+      }
+    })
+    .catch(() => {
+      // Error: show error message and keep form visible
+      trackAnalytics('form_error', { error_type: 'submission' });
+      statusEl.className = 'form-status form-status--error';
+      statusEl.innerHTML = `<strong>${i18n.errorTitle}</strong> ${i18n.errorBody}`;
+      submitBtn.disabled = false;
+      submitBtn.textContent = i18n.submit;
+    });
+  });
+</script>
+
+<style>
+  .qp-breadcrumb {
+    padding-top: var(--space-3);
+  }
+  .qp-hero-inner {
+    max-width: 42rem;
+  }
+
+  .qp-form-wrap {
+    max-width: 42rem;
+  }
+
+  .pq-form {
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: var(--space-3);
+  }
+  @media (min-width: 640px) {
+    .pq-form {
+      padding: var(--space-4);
+    }
+  }
+
+  .pq-step {
+    border: none;
+    margin: 0;
+    padding: 0;
+  }
+  .pq-step legend {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-h2);
+    font-weight: 700;
+    margin-bottom: var(--space-2);
+    width: 100%;
+  }
+
+  .pq-step-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+  }
+
+  .field-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-1) var(--space-3);
+  }
+  @media (min-width: 560px) {
+    .field-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .pq-field-help {
+    margin: 0.4rem 0 0;
+    font-size: var(--font-size-small);
+    color: var(--color-text-muted);
+  }
+
+  .pq-photo-list {
+    margin-top: var(--space-2);
+    padding: var(--space-2);
+    background: var(--color-bg-soft);
+    border-radius: var(--radius-sm);
+  }
+  .pq-photo-list-title {
+    margin: 0 0 0.5rem;
+    font-weight: 600;
+  }
+  .pq-photo-list ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .pq-photo-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    font-size: var(--font-size-small);
+  }
+  .pq-photo-list button {
+    background: transparent;
+    border: none;
+    color: var(--color-primary-dark);
+    cursor: pointer;
+    font-weight: 600;
+    text-decoration: underline;
+  }
+
+  .pq-privacy-note {
+    margin: var(--space-2) 0 var(--space-3);
+    color: var(--color-text-muted);
+  }
+
+  .pq-reassurance {
+    list-style: none;
+    margin: 0 0 var(--space-3);
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-3);
+    font-size: var(--font-size-small);
+    font-weight: 600;
+  }
+  .pq-check-icon {
+    width: 1rem;
+    height: 1rem;
+    color: var(--color-primary);
+    flex-shrink: 0;
+  }
+
+  #pq-status:empty {
+    display: none;
+  }
+</style>

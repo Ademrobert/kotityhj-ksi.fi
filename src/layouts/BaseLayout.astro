@@ -1,0 +1,76 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import StickyCallButton from '../components/StickyCallButton.astro';
+import CookieBanner from '../components/CookieBanner.astro';
+import { useTranslations } from '../i18n/index.js';
+import '../styles/global.css';
+
+interface ArticleData {
+  headline: string;
+  description: string;
+  publishDate: Date;
+  author: string;
+  url: string;
+}
+
+interface Props {
+  lang: 'fi' | 'sv' | 'en';
+  title: string;
+  description: string;
+  alternates: { fi: string; sv: string; en: string };
+  cityName?: string;
+  /** City pages: richer local structured data (see SchemaOrg.astro). */
+  localArea?: { city: string; region: string; nearby: string[]; serviceName: string };
+  faq?: { q: string; a: string }[];
+  article?: ArticleData;
+  noindex?: boolean;
+  /** Passed straight through to the footer's quote-request form — lets a
+   *  service/city/professionals page customize the form heading and
+   *  pre-select its own city/service, the same way each page used to
+   *  configure its own standalone <QuoteForm> before that was merged into
+   *  the footer to remove the site's duplicate "Pyydä tarjous" forms. */
+  formTitle?: string;
+  preselectedCity?: string;
+  preselectedService?: string;
+  /** Shows the professional-only quote-form fields (toimeksiantaja,
+   *  organisaatio, extended payment-term interest) — see
+   *  FooterContactForm.astro. Only true on /pesanhoitajille today. */
+  professionalContext?: boolean;
+  /** Suppress the footer contact form (used on /tarjous where the main form
+   *  is dedicated and a duplicate would hurt conversion). */
+  suppressFooterForm?: boolean;
+}
+
+const { lang, title, description, alternates, cityName, localArea, faq, article, noindex, formTitle, preselectedCity, preselectedService, professionalContext, suppressFooterForm } = Astro.props;
+const dict = useTranslations(lang);
+---
+
+<!doctype html>
+<html lang={dict.htmlLang}>
+  <head>
+    <BaseHead lang={lang} title={title} description={description} alternates={alternates} cityName={cityName} localArea={localArea} faq={faq} article={article} noindex={noindex} />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">{dict.common.skipLink}</a>
+    <Header lang={lang} alternates={alternates} currentCityKey={preselectedCity} />
+    <main id="main-content">
+      <slot />
+    </main>
+    <Footer
+      lang={lang}
+      formTitle={formTitle}
+      preselectedCity={preselectedCity}
+      preselectedService={preselectedService}
+      professionalContext={professionalContext}
+      suppressForm={suppressFooterForm}
+    />
+    <StickyCallButton lang={lang} />
+    <CookieBanner lang={lang} />
+    <script>
+      import { initGA4Listeners } from '../lib/ga4Listeners.js';
+      initGA4Listeners();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,94 @@
+---
+import { useTranslations, localePath } from '../i18n/index.js';
+import { pageSlugs } from '../data/pageSlugs.js';
+
+interface Props {
+  lang: 'fi' | 'sv' | 'en';
+}
+const { lang } = Astro.props;
+const dict = useTranslations(lang);
+const cookiesHref = localePath(lang, `/${pageSlugs.cookies[lang]}`);
+const [bannerTextPrefix, bannerTextSuffix] = dict.cookies.banner.text.split('{cookiesLink}');
+---
+
+<div id="cookie-banner" class="cookie-banner" role="region" aria-label={dict.cookies.h1} hidden>
+  <div class="container cookie-banner-inner">
+    <p>
+      {bannerTextPrefix}<a href={cookiesHref}>{dict.cookies.banner.linkText}</a>{bannerTextSuffix}
+    </p>
+    <div class="cookie-actions">
+      <button type="button" class="btn btn-secondary" data-cookie-choice="necessary">
+        {dict.cookies.banner.necessaryOnly}
+      </button>
+      <button type="button" class="btn btn-primary" data-cookie-choice="all">
+        {dict.cookies.banner.accept}
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .cookie-banner {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 950;
+    background: #fff;
+    border-top: 2px solid var(--color-border);
+    padding: var(--space-2);
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08);
+  }
+  .cookie-banner[hidden] { display: none; }
+  .cookie-banner-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+  .cookie-actions {
+    display: flex;
+    gap: var(--space-1);
+    flex-wrap: wrap;
+  }
+</style>
+
+<script>
+  const KEY = 'cookie_consent';
+  const CONSENT_EVENT = 'tyhjennys:consent-change';
+  const OPEN_EVENT = 'tyhjennys:open-cookie-settings';
+  const banner = document.getElementById('cookie-banner');
+  if (banner) {
+    let stored = null;
+    try {
+      stored = localStorage.getItem(KEY);
+    } catch {}
+    if (!stored) {
+      banner.hidden = false;
+    }
+    banner.querySelectorAll('[data-cookie-choice]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const choice = btn.getAttribute('data-cookie-choice');
+        try {
+          localStorage.setItem(KEY, choice);
+        } catch {}
+        banner.hidden = true;
+        window.dispatchEvent(new CustomEvent(CONSENT_EVENT, {
+          detail: { choice },
+        }));
+      });
+    });
+
+    window.addEventListener(OPEN_EVENT, () => {
+      try {
+        localStorage.removeItem(KEY);
+      } catch {}
+      window.dispatchEvent(new CustomEvent(CONSENT_EVENT, {
+        detail: { choice: null },
+      }));
+      banner.hidden = false;
+      banner.querySelector('button')?.focus();
+    });
+  }
+</script>

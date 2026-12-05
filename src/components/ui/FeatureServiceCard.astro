@@ -1,0 +1,96 @@
+---
+// TYPE A: Feature service card.
+// Image-forward, whole card clickable, minimal chrome.
+// Use only for strategically important services (e.g. kuolinpesä, asunnon
+// tyhjennys, asunto myyntikuntoon).
+import { Image } from 'astro:assets';
+
+interface Props {
+  lang: 'fi' | 'sv' | 'en';
+  href: string;
+  image: ImageMetadata;
+  title: string;
+  description: string;
+  linkLabel: string;
+}
+const { href, image, title, description, linkLabel } = Astro.props;
+---
+
+<a class="feature-service-card" href={href}>
+  <span class="feature-service-card-media">
+    <Image src={image} alt="" width={600} height={360} class="feature-service-card-photo" />
+  </span>
+  <span class="feature-service-card-body">
+    <span class="feature-service-card-title">{title}</span>
+    <span class="feature-service-card-desc">{description}</span>
+    <span class="arrow-link feature-service-card-cta">
+      <span class="arrow-link-icon" aria-hidden="true">→</span>
+      <span>{linkLabel}</span>
+    </span>
+  </span>
+</a>
+
+<style>
+  .feature-service-card {
+    display: block;
+    text-decoration: none;
+    color: var(--color-text);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    transition: border-color 0.18s ease;
+  }
+  .feature-service-card:hover,
+  .feature-service-card:focus-visible {
+    border-color: var(--color-primary);
+    outline: none;
+  }
+  .feature-service-card:focus-visible {
+    box-shadow: 0 0 0 3px rgba(13, 115, 119, 0.2);
+  }
+
+  .feature-service-card-media {
+    display: block;
+    overflow: hidden;
+  }
+  .feature-service-card-photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 5 / 3;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+  }
+  .feature-service-card:hover .feature-service-card-photo,
+  .feature-service-card:focus-visible .feature-service-card-photo {
+    transform: scale(1.03);
+  }
+
+  .feature-service-card-body {
+    display: block;
+    padding: var(--space-3);
+  }
+  .feature-service-card-title {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: var(--font-size-h3);
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 0.4rem;
+    transition: color 0.15s ease;
+  }
+  .feature-service-card:hover .feature-service-card-title,
+  .feature-service-card:focus-visible .feature-service-card-title {
+    color: var(--color-primary-dark);
+  }
+  .feature-service-card-desc {
+    display: block;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-2);
+  }
+  .feature-service-card-cta {
+    min-height: auto;
+    margin-top: var(--space-1);
+  }
+</style>

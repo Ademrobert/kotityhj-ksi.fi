@@ -1,0 +1,19 @@
+---
+import CityServicePage from '../../../components/pages/CityServicePage.astro';
+import { cities } from '../../../data/cities.js';
+import { priorityServices } from '../../../data/services.js';
+
+export function getStaticPaths() {
+  return cities
+    .filter((city) => city.hasServicePages !== false)
+    .flatMap((city) =>
+      priorityServices.map((service) => ({
+        params: { city: city.slug.sv, service: service.slug },
+        props: { city, service },
+      }))
+    );
+}
+
+const { city, service } = Astro.props;
+---
+<CityServicePage lang="sv" city={city} service={service} />

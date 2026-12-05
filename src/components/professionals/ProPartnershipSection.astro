@@ -1,0 +1,86 @@
+---
+// The one dark/brand-toned section on the page — a distinct register for
+// the higher-value, repeat-business law-firm relationship, per the brief's
+// explicit instruction that this CTA must feel different from a one-off
+// "request a quote".
+interface Props {
+  eyebrow: string;
+  title: string;
+  body: string;
+  body2: string;
+  benefits: string[];
+  cta: string;
+  clientTypeValue?: string;
+}
+const { eyebrow, title, body, body2, benefits, cta, clientTypeValue = 'law-firm' } = Astro.props;
+---
+
+<section class="section section--dark pro-partnership" aria-labelledby="cooperation-heading">
+  <div class="container pro-partnership-grid">
+    <div class="pro-partnership-copy">
+      <p class="pro-partnership-eyebrow">{eyebrow}</p>
+      <h2 id="cooperation-heading">{title}</h2>
+      <p>{body}</p>
+      <p>{body2}</p>
+      <a href="#tarjous" class="btn btn-invert" data-preselect-client-type={clientTypeValue}>{cta}</a>
+    </div>
+    <ol class="pro-partnership-list">
+      {benefits.map((benefit, i) => (
+        <li>
+          <span class="pro-partnership-num">{String(i + 1).padStart(2, '0')}</span>
+          <span>{benefit}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .pro-partnership-grid {
+    display: grid;
+    gap: var(--space-4);
+  }
+  @media (min-width: 860px) {
+    .pro-partnership-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-5);
+      align-items: start;
+    }
+  }
+
+  .pro-partnership-eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 700;
+    font-size: var(--font-size-small);
+    color: rgba(255, 255, 255, 0.7);
+    margin: 0 0 0.5rem;
+  }
+  .pro-partnership-copy p {
+    color: rgba(255, 255, 255, 0.88);
+    max-width: 32rem;
+  }
+
+  .pro-partnership-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .pro-partnership-list li {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    padding-block: 0.85rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    font-weight: 600;
+  }
+  .pro-partnership-list li:last-child {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  }
+  .pro-partnership-num {
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+</style>

@@ -1,0 +1,55 @@
+---
+// "Can be handled remotely" — asymmetric image + content, reusing an
+// existing site photo (the finished, cleaned result — see
+// src/assets/images/index.js, already used sitewide for the
+// final-cleaning service) rather than commissioning new imagery. Shows the
+// outcome, not the process, per the brief's photography direction.
+import { Image } from 'astro:assets';
+import { images } from '../../assets/images/index.js';
+
+interface Props { title: string; body: string; body2: string; cta: string }
+const { title, body, body2, cta } = Astro.props;
+---
+
+<section class="section pro-remote" aria-labelledby="remote-heading">
+  <div class="container pro-remote-grid">
+    <div class="pro-remote-image-wrap">
+      <Image src={images.cleanEmptyRoom} alt="" width={720} height={560} class="pro-remote-image" />
+    </div>
+    <div class="pro-remote-copy">
+      <h2 id="remote-heading">{title}</h2>
+      <p>{body}</p>
+      <p>{body2}</p>
+      <a href="#tarjous" class="btn btn-primary">{cta}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pro-remote-grid {
+    display: grid;
+    gap: var(--space-4);
+    align-items: center;
+  }
+  @media (min-width: 860px) {
+    .pro-remote-grid {
+      grid-template-columns: 0.9fr 1fr;
+      gap: var(--space-5);
+    }
+  }
+
+  .pro-remote-image-wrap {
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+  .pro-remote-image {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .pro-remote-copy p {
+    max-width: 34rem;
+  }
+</style>

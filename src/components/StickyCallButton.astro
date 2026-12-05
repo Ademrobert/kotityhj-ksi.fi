@@ -1,0 +1,39 @@
+---
+import WhatsAppButton from './WhatsAppButton.astro';
+import Icon from './Icon.astro';
+import { siteConfig } from '../data/siteConfig.js';
+import { useTranslations } from '../i18n/index.js';
+
+interface Props {
+  lang: 'fi' | 'sv' | 'en';
+}
+const { lang } = Astro.props;
+const dict = useTranslations(lang);
+---
+
+<!-- Mobile sticky bar: call and WhatsApp as two equal halves. Visible
+     labels are short ("Soita" / "WhatsApp"); each aria-label starts with
+     or contains that visible text, so it still passes WCAG 2.5.3
+     (Label in Name) while adding the number / full action. -->
+<div class="sticky-call">
+  <div class="sticky-call-row">
+    <a href={siteConfig.phoneHref} class="btn btn-call" aria-label={`${dict.header.callLabel} ${siteConfig.phoneDisplay}`}>
+      <Icon name="phone" />
+      {dict.header.callLabel}
+    </a>
+    <WhatsAppButton lang={lang} short />
+  </div>
+</div>
+
+<style>
+  .sticky-call-row {
+    display: flex;
+    gap: 0.5rem;
+  }
+  /* Two equal halves: call | WhatsApp. */
+  .sticky-call-row > :global(a) {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+  }
+</style>

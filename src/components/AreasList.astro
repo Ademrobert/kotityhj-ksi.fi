@@ -1,0 +1,277 @@
+---
+// Service-areas presentation.
+// Default: dark full-bleed panel with city pill links and thin-rule features
+// (used on homepage and service pages as a deliberate visual break).
+//
+// visualModules=true (used on /palvelualueet): top cities shown as large
+// image-led modules, secondary cities grouped by region as compact text links.
+import { Image } from 'astro:assets';
+import { useTranslations } from '../i18n/index.js';
+import { cities } from '../data/cities.js';
+import { localePath } from '../i18n/index.js';
+import { cityImages, images } from '../assets/images/index.js';
+import FeatureServiceCard from './ui/FeatureServiceCard.astro';
+
+interface Props {
+  lang: 'fi' | 'sv' | 'en';
+  /** Groups the city list under real region (maakunta) headings. */
+  groupByRegion?: boolean;
+  /** Use image-led city modules + regional text groups instead of the dark
+   *  panel. */
+  visualModules?: boolean;
+}
+const { lang, groupByRegion = false, visualModules = false } = Astro.props;
+const dict = useTranslations(lang);
+
+const regionGroups = groupByRegion || visualModules
+  ? cities.reduce((groups, city) => {
+      const regionName = city.region[lang];
+      let group = groups.find((g) => g.name === regionName);
+      if (!group) {
+        group = { name: regionName, cities: [] };
+        groups.push(group);
+      }
+      group.cities.push(city);
+      return groups;
+    }, [])
+  : null;
+
+const topCityKeys = ['helsinki', 'tampere', 'turku', 'oulu'];
+const topCities = cities.filter((c) => topCityKeys.includes(c.key));
+---
+
+{visualModules ? (
+  <>
+    <section class="section" aria-labelledby="top-cities-heading">
+      <div class="container">
+        <h2 id="top-cities-heading">{dict.areasPage.topCitiesTitle}</h2>
+        <p class="areas-subtitle">{dict.areas.subtitle}</p>
+        <div class="top-cities-grid">
+          {topCities.map((city) => (
+            <FeatureServiceCard
+              lang={lang}
+              href={localePath(lang, `/${city.slug[lang]}`)}
+              image={cityImages[city.key]}
+              title={city.name[lang]}
+              description={city.region[lang]}
+              linkLabel={dict.areas.viewCity.replace('{city}', city.name[lang])}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft" aria-labelledby="regions-heading">
+      <div class="container">
+        <h2 id="regions-heading">{dict.areasPage.regionsTitle}</h2>
+        <div class="region-groups">
+          {regionGroups.map((group) => (
+            <div class="region-group">
+              <h3 class="region-name">{group.name}</h3>
+              <ul class="region-city-list">
+                {group.cities.map((city) => (
+                  <li>
+                    <a href={localePath(lang, `/${city.slug[lang]}`)}>
+                      {city.name[lang]}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+  </>
+) : (
+  <section class="section section--dark areas-panel" aria-labelledby="areas-heading" id="palvelualueet">
+    <Image src={images.cleanEmptyRoom} alt="" width={1600} height={900} class="areas-panel-photo" />
+    <div class="container areas-panel-content">
+      <h2 id="areas-heading">{dict.areas.title}</h2>
+      <p class="areas-panel-subtitle">{dict.areas.subtitle}</p>
+      {regionGroups ? (
+        <div class="areas-region-groups">
+          {regionGroups.map((group) => (
+            <div class="areas-region-group">
+              <h3 class="areas-region-name">{group.name}</h3>
+              <ul class="areas-pill-list">
+                {group.cities.map((city) => (
+                  <li>
+                    <a class="pill-link" href={localePath(lang, `/${city.slug[lang]}`)}>{city.name[lang]}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <ul class="areas-pill-list">
+          {cities.map((city) => (
+            <li>
+              <a class="pill-link" href={localePath(lang, `/${city.slug[lang]}`)}>{city.name[lang]}</a>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <div class="areas-service-block">
+        <span class="areas-service-eyebrow">{dict.areas.serviceEyebrow}</span>
+        <p class="areas-service-headline">{dict.areas.serviceHeadline}</p>
+      </div>
+
+      <div class="areas-features">
+        {dict.areas.features.map((feature) => (
+          <div class="areas-feature-item">
+            <h3>{feature.title}</h3>
+            <p>{feature.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  /* Default dark panel styles */
+  .areas-panel {
+    position: relative;
+    overflow: hidden;
+  }
+  .areas-panel-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.22;
+  }
+  .areas-panel-content {
+    position: relative;
+  }
+  .areas-panel-subtitle {
+    color: rgba(255, 255, 255, 0.85);
+    max-width: 40rem;
+  }
+  .areas-pill-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    padding: 0;
+    margin: var(--space-2) 0 var(--space-4);
+  }
+  .areas-region-groups {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin: var(--space-2) 0 var(--space-4);
+  }
+  .areas-region-group .areas-pill-list {
+    margin: 0.5rem 0 0;
+  }
+  .areas-region-name {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: var(--font-size-small);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 0;
+  }
+  .areas-service-block {
+    max-width: 44rem;
+    margin-bottom: var(--space-3);
+  }
+  .areas-service-eyebrow {
+    display: inline-block;
+    font-weight: 700;
+    font-size: var(--font-size-small);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 0.5rem;
+  }
+  .areas-service-headline {
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #fff;
+    margin: 0;
+  }
+  .areas-features {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+  @media (min-width: 720px) {
+    .areas-features {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-4);
+    }
+  }
+  .areas-feature-item {
+    padding-top: var(--space-2);
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+  }
+  .areas-feature-item h3 {
+    color: #fff;
+    font-size: 1.15rem;
+  }
+  .areas-feature-item p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  /* Visual modules styles */
+  .areas-subtitle {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-3);
+  }
+  .top-cities-grid {
+    display: grid;
+    gap: var(--space-3);
+  }
+  @media (min-width: 720px) {
+    .top-cities-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .region-groups {
+    display: grid;
+    gap: var(--space-3);
+  }
+  @media (min-width: 720px) {
+    .region-groups {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .region-name {
+    font-size: var(--font-size-small);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    margin: 0 0 var(--space-1);
+  }
+  .region-city-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.2rem;
+  }
+  .region-city-list a {
+    text-decoration: none;
+    color: var(--color-text);
+    font-weight: 600;
+  }
+  .region-city-list a:hover,
+  .region-city-list a:focus-visible {
+    color: var(--color-primary-dark);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+</style>

@@ -1,0 +1,284 @@
+---
+import WhatsAppButton from '../WhatsAppButton.astro';
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProcessSteps from '../ProcessSteps.astro';
+import ServiceCards from '../ServiceCards.astro';
+import KuolinpesaFeature from '../KuolinpesaFeature.astro';
+import Testimonials from '../Testimonials.astro';
+import FaqList from '../FaqList.astro';
+import RelatedArticles from '../RelatedArticles.astro';
+import Breadcrumb from '../Breadcrumb.astro';
+import QuickNav from '../QuickNav.astro';
+import { composeCityContent } from '../../lib/cityContent.js';
+import { cityAlternates } from '../../lib/alternates.js';
+import { siteConfig } from '../../data/siteConfig.js';
+import { useTranslations, t, localePath } from '../../i18n/index.js';
+import { cityImages } from '../../assets/images/index.js';
+import { pageSlugs } from '../../data/pageSlugs.js';
+import { cityPhotoCredits } from '../../data/cityPhotoCredits.js';
+
+interface Props {
+  lang: 'fi' | 'sv' | 'en';
+  city: any;
+}
+
+const { lang, city } = Astro.props;
+const dict = useTranslations(lang);
+const photoCredit = cityPhotoCredits[city.key];
+const content = composeCityContent(lang, city);
+const alternates = cityAlternates(city);
+const relatedArticles = await getCollection(
+  'blog',
+  (entry) => entry.data.language === lang && entry.data.category === 'kuolinpesa'
+);
+
+const breadcrumbItems = [
+  { label: dict.nav.home, href: localePath(lang, '/') },
+  { label: dict.nav.cities, href: localePath(lang, `/${pageSlugs.areas[lang]}`) },
+  { label: content.cityName },
+];
+
+const quickNavItems = [
+  { href: '#services-heading', label: content.servicesTitle },
+  { href: '#process-heading', label: dict.process.title },
+  { href: '#faq-heading', label: dict.common.readFaq },
+  { href: '#quote-form-heading', label: dict.form.title },
+];
+---
+
+<BaseLayout
+  lang={lang}
+  title={content.metaTitle}
+  description={content.metaDescription}
+  alternates={alternates}
+  cityName={content.cityName}
+  localArea={{ city: content.cityName, region: content.regionName, nearby: content.nearbyNames, serviceName: content.h1 }}
+  faq={content.faq}
+  formTitle={content.formTitle}
+  preselectedCity={city.key}
+>
+  <div class="container">
+    <Breadcrumb items={breadcrumbItems} />
+  </div>
+
+  <section class="hero hero-photo-section rule-top rule-bottom">
+    <Image
+      src={cityImages[city.key]}
+      alt={`${photoCredit.landmarkName[lang]}, ${content.cityName}`}
+      width={1600}
+      height={900}
+      loading="eager"
+      fetchpriority="high"
+      class="hero-bg-photo"
+    />
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="hero-panel">
+      <div class="hero-panel-inner">
+        <div class="hero-panel-content">
+          <p class="hero-eyebrow">{dict.hero.promise}</p>
+          <h1>{content.h1}</h1>
+          <p class="city-fact">{content.introLead}</p>
+          <p class="hero-subtitle">{content.introBody}</p>
+          <div class="hero-ctas">
+            <a href="#tarjous" class="btn btn-invert">{dict.hero.ctaQuote}</a>
+            <WhatsAppButton lang={lang} />
+            <a href={siteConfig.phoneHref} class="btn btn-call">
+              {t(dict.hero.ctaCall, { phone: siteConfig.phoneDisplay })}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    {photoCredit.license.name !== 'CC0' && (
+      <p class="hero-photo-credit">
+        {photoCredit.landmarkName[lang]}: <a href={photoCredit.sourceUrl}>{photoCredit.author}</a>,
+        <a href={photoCredit.license.url}> {photoCredit.license.name}</a>
+      </p>
+    )}
+  </section>
+
+  <QuickNav items={quickNavItems} />
+
+  <ServiceCards lang={lang} title={content.servicesTitle} city={city} />
+  <KuolinpesaFeature lang={lang} city={city} />
+  <ProcessSteps lang={lang} />
+
+  {content.operationalContext && (
+    <section class="section" aria-labelledby="operational-heading">
+      <div class="container">
+        <h2 id="operational-heading">{content.operationalContextTitle}</h2>
+        <p>{content.operationalContext}</p>
+        {content.storageDetails && <p>{content.storageDetails}</p>}
+      </div>
+    </section>
+  )}
+
+  {content.remoteServiceIntro && (
+    <section class="section" aria-labelledby="remote-heading">
+      <div class="container">
+        <h2 id="remote-heading">{content.remoteServiceIntro}</h2>
+        <p>{content.remoteServiceBody}</p>
+      </div>
+    </section>
+  )}
+
+  {content.priceFactors && (
+    <section class="section" aria-labelledby="price-heading">
+      <div class="container">
+        <h2 id="price-heading">{content.priceFactorsTitle}</h2>
+        <p>{content.priceFactors}</p>
+      </div>
+    </section>
+  )}
+
+  <section class="section section--soft" aria-labelledby="areas-body-heading">
+    <div class="container">
+      <h2 id="areas-body-heading">{content.areasTitle}</h2>
+      <p class="city-areas-lead">{content.areasBody}</p>
+      {content.nearbyAreasContext && <p>{content.nearbyAreasContext}</p>}
+      <div class="city-areas-grid">
+        <div>
+          <h3 class="city-areas-label">{content.neighborhoodsLabel}</h3>
+          <ul class="city-chips">
+            {content.neighborhoodList.map((n: string) => <li>{n}</li>)}
+          </ul>
+        </div>
+        {content.nearbyList.length > 0 && (
+          <div>
+            <h3 class="city-areas-label">{content.nearbyLabel}</h3>
+            <ul class="city-chips">
+              {content.nearbyList.map((n: { name: string; slug: string | null }) => (
+                <li>{n.slug ? <a href={localePath(lang, `/${n.slug}`)}>{n.name}</a> : n.name}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+      {content.postcodeLine && <p class="city-postcodes">{content.postcodeLine}</p>}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="recycling-heading">
+    <div class="container city-narrow">
+      <h2 id="recycling-heading">{content.recyclingTitle}</h2>
+      <p>{content.recyclingBody}</p>
+    </div>
+  </section>
+
+  <Testimonials
+    lang={lang}
+    cityContextTitle={content.testimonialsTitle}
+    cityName={content.cityName}
+  />
+  <FaqList title={content.faqTitle} items={content.faq} />
+
+  <section class="section section--soft" aria-labelledby="other-cities-heading">
+    <div class="container">
+      <h2 id="other-cities-heading">{content.otherCitiesTitle}</h2>
+      <ul class="other-cities">
+        {content.otherCities.map((c: { slug: string; label: string }) => (
+          <li><a href={localePath(lang, `/${c.slug}`)}>{c.label}</a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <RelatedArticles lang={lang} posts={relatedArticles} />
+</BaseLayout>
+
+<style>
+  .city-areas-lead {
+    max-width: 48rem;
+  }
+  .city-areas-grid {
+    display: grid;
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+  }
+  @media (min-width: 900px) {
+    .city-areas-grid { grid-template-columns: 2fr 1fr; }
+  }
+  .city-areas-label {
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    margin-bottom: 0.75rem;
+  }
+  .city-chips {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .city-chips li {
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid var(--color-border);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-heading);
+  }
+  .city-chips a {
+    color: var(--color-primary-dark);
+    text-decoration: underline;
+  }
+  .city-postcodes {
+    margin: var(--space-3) 0 0;
+    color: var(--color-text-muted);
+  }
+  .city-narrow {
+    max-width: 52rem;
+  }
+  .other-cities {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem 1.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  }
+  .other-cities a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+    font-weight: 600;
+    color: var(--color-primary-dark);
+  }
+  .other-cities a:hover { text-decoration: underline; }
+  .city-fact {
+    font-weight: 600;
+    color: var(--color-heading);
+  }
+
+  /* Required attribution for the CC BY / CC BY-SA landmark photo used as
+     this page's hero background (see src/data/cityPhotoCredits.js) — kept
+     small and in the corner so it doesn't compete with the headline, but
+     it's real, readable text (not hidden), since these licenses require
+     visible credit wherever the image is used. Not rendered at all for a
+     CC0 photo (Vaasa), which needs none. */
+  .hero-photo-credit {
+    position: relative;
+    z-index: 2;
+    margin: 0;
+    padding: 0 var(--container-inset, 1rem) var(--space-2);
+    font-size: 0.7rem;
+    line-height: 1.4;
+    color: var(--color-text-muted);
+    text-align: right;
+  }
+  .hero-photo-credit a {
+    color: var(--color-text-muted);
+    text-decoration: underline;
+  }
+  .hero-photo-credit a:hover,
+  .hero-photo-credit a:focus-visible {
+    color: var(--color-primary-dark);
+  }
+</style>

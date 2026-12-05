@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FaqList from '../FaqList.astro';
+import Breadcrumb from '../Breadcrumb.astro';
+import { useTranslations, localePath } from '../../i18n/index.js';
+import { staticAlternates } from '../../lib/alternates.js';
+import { pageSlugs } from '../../data/pageSlugs.js';
+
+interface Props { lang: 'fi' | 'sv' | 'en' }
+const { lang } = Astro.props;
+const dict = useTranslations(lang);
+const alternates = staticAlternates(pageSlugs.faq);
+const breadcrumbItems = [
+  { label: dict.nav.home, href: localePath(lang, '/') },
+  { label: dict.faqPage.h1 },
+];
+---
+
+<BaseLayout
+  lang={lang}
+  title={dict.faqPage.metaTitle}
+  description={dict.faqPage.metaDescription}
+  alternates={alternates}
+  faq={dict.faqPage.items}
+>
+  <div class="container">
+    <Breadcrumb items={breadcrumbItems} />
+  </div>
+
+  <section class="hero">
+    <div class="container">
+      <div class="section-eyebrow-rule" style="margin-inline: 0;" aria-hidden="true"></div>
+      <h1>{dict.faqPage.h1}</h1>
+      <p class="hero-subtitle">{dict.faqPage.intro}</p>
+    </div>
+  </section>
+
+  <FaqList title={dict.common.readFaq} items={dict.faqPage.items} />
+
+</BaseLayout>

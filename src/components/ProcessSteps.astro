@@ -1,0 +1,95 @@
+---
+// Process presentation without cards.
+// Large step numbers + thin horizontal rules on desktop, vertical stack on
+// mobile. No photos, no shadows, no background boxes — the step text itself
+// carries the hierarchy.
+import { useTranslations } from '../i18n/index.js';
+
+interface Props { lang: 'fi' | 'sv' | 'en' }
+const { lang } = Astro.props;
+const dict = useTranslations(lang);
+const eyebrow = { fi: 'Näin tilaat', sv: 'Så beställer du', en: 'How to order' };
+---
+
+<section class="section process-section" aria-labelledby="process-heading">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <p class="eyebrow">{eyebrow[lang]}</p>
+      <h2 id="process-heading">{dict.process.title}</h2>
+    </div>
+    <ol class="process-list">
+      {dict.process.steps.map((step, i) => (
+        <li class="process-step">
+          <span class="process-step-number" aria-hidden="true">{i + 1}</span>
+          <h3 class="process-step-title">{step.title}</h3>
+          <p class="process-step-desc">{step.desc}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .process-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-3);
+    counter-reset: step;
+  }
+  @media (min-width: 720px) {
+    .process-list { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 1000px) {
+    .process-list { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  .process-step {
+    position: relative;
+    padding: var(--space-3);
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    transition: var(--transition-lift), border-color 0.18s ease;
+  }
+  .process-step:hover {
+    border-color: var(--color-accent);
+    box-shadow: var(--shadow-md);
+  }
+  /* Thin connector line between cards on wide screens. */
+  @media (min-width: 1000px) {
+    .process-step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 3.1rem;
+      right: calc(-1 * var(--space-3));
+      width: var(--space-3);
+      height: 2px;
+      background: var(--color-border);
+    }
+  }
+  .process-step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    margin-bottom: var(--space-2);
+    border-radius: 12px;
+    background: var(--color-primary);
+    color: #fff;
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 800;
+  }
+  .process-step-title {
+    font-size: 1.3rem;
+    margin: 0 0 0.4rem;
+  }
+  .process-step-desc {
+    color: var(--color-text-muted);
+    font-size: 1.1rem;
+    margin: 0;
+  }
+</style>

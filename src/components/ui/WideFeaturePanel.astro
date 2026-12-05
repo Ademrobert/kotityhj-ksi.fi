@@ -1,0 +1,111 @@
+---
+// TYPE C: Wide feature panel.
+// Large horizontal 50/50 composition for B2B or high-value content.
+// No card shadow; relies on section background and whitespace.
+import { Image } from 'astro:assets';
+
+interface Props {
+  lang: 'fi' | 'sv' | 'en';
+  href: string;
+  image: ImageMetadata;
+  label?: string;
+  title: string;
+  body: string;
+  cta: string;
+  reverse?: boolean;
+}
+const { href, image, label, title, body, cta, reverse = false } = Astro.props;
+---
+
+<div class:list={['wide-feature-panel', { 'wide-feature-panel--reverse': reverse }]}>
+  <a class="wide-feature-panel-media" href={href} aria-hidden="true" tabindex="-1">
+    <Image src={image} alt="" width={800} height={540} class="wide-feature-panel-photo" />
+  </a>
+  <div class="wide-feature-panel-content">
+    {label && <span class="wide-feature-panel-label">{label}</span>}
+    <h3 class="wide-feature-panel-title">
+      <a href={href}>{title}</a>
+    </h3>
+    <p class="wide-feature-panel-body">{body}</p>
+    <a href={href} class="arrow-link wide-feature-panel-cta">
+      <span class="arrow-link-icon" aria-hidden="true">→</span>
+      <span>{cta}</span>
+    </a>
+  </div>
+</div>
+
+<style>
+  .wide-feature-panel {
+    display: grid;
+    gap: var(--space-3);
+    align-items: center;
+  }
+  @media (min-width: 720px) {
+    .wide-feature-panel {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-4);
+    }
+    .wide-feature-panel--reverse .wide-feature-panel-media {
+      order: 2;
+    }
+    .wide-feature-panel--reverse .wide-feature-panel-content {
+      order: 1;
+    }
+  }
+
+  .wide-feature-panel-media {
+    display: block;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+  }
+  .wide-feature-panel-photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+  }
+  .wide-feature-panel:hover .wide-feature-panel-photo,
+  .wide-feature-panel:focus-within .wide-feature-panel-photo {
+    transform: scale(1.03);
+  }
+
+  .wide-feature-panel-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+  .wide-feature-panel-label {
+    display: inline-block;
+    font-size: var(--font-size-small);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    margin-bottom: 0.25rem;
+  }
+  .wide-feature-panel-title {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    line-height: 1.2;
+    margin: 0;
+  }
+  .wide-feature-panel-title a {
+    text-decoration: none;
+    color: var(--color-text);
+    transition: color 0.15s ease;
+  }
+  .wide-feature-panel-title a:hover,
+  .wide-feature-panel-title a:focus-visible {
+    color: var(--color-primary-dark);
+    outline: none;
+  }
+  .wide-feature-panel-body {
+    color: var(--color-text-muted);
+    margin: 0;
+  }
+  .wide-feature-panel-cta {
+    margin-top: var(--space-1);
+  }
+</style>

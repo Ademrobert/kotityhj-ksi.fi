@@ -1,0 +1,160 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../Hero.astro';
+import EmpathySection from '../EmpathySection.astro';
+import ProcessSteps from '../ProcessSteps.astro';
+import ServiceCards from '../ServiceCards.astro';
+import KuolinpesaFeature from '../KuolinpesaFeature.astro';
+import CompleteServiceFeature from '../CompleteServiceFeature.astro';
+import ProfessionalsTeaser from '../ProfessionalsTeaser.astro';
+import ComparisonTable from '../ComparisonTable.astro';
+import AreasList from '../AreasList.astro';
+import PostcodeChecker from '../PostcodeChecker.astro';
+import Testimonials from '../Testimonials.astro';
+import FaqList from '../FaqList.astro';
+import Icon from '../Icon.astro';
+import { useTranslations } from '../../i18n/index.js';
+import { homeAlternates } from '../../lib/alternates.js';
+
+interface Props { lang: 'fi' | 'sv' | 'en' }
+const { lang } = Astro.props;
+const dict = useTranslations(lang);
+const alternates = homeAlternates();
+const faqItems = dict.faqPage.items;
+const trustItems = {
+  fi: [
+    { icon: 'document-check', title: 'Kirjallinen tarjous 24 h', desc: 'Kiinteä hinta ennen työn aloitusta' },
+    { icon: 'shield-check', title: 'Vakuutettu toiminta', desc: 'Huolellinen ja vastuullinen työ' },
+    { icon: 'recycle', title: 'Vastuullinen kierrätys', desc: 'Lajittelu, lahjoitus ja jätehuolto' },
+    { icon: 'map-pin', title: 'Palvelemme koko Suomessa', desc: 'Myös etänä hoidettavat kohteet' },
+  ],
+  sv: [
+    { icon: 'document-check', title: 'Skriftlig offert inom 24 h', desc: 'Fast pris innan arbetet börjar' },
+    { icon: 'shield-check', title: 'Försäkrad verksamhet', desc: 'Noggrant och ansvarsfullt arbete' },
+    { icon: 'recycle', title: 'Ansvarsfull återvinning', desc: 'Sortering, donation och avfallshantering' },
+    { icon: 'map-pin', title: 'Vi betjänar hela Finland', desc: 'Även objekt som sköts på distans' },
+  ],
+  en: [
+    { icon: 'document-check', title: 'Written quote in 24 h', desc: 'Fixed price before work begins' },
+    { icon: 'shield-check', title: 'Fully insured', desc: 'Careful, responsible work' },
+    { icon: 'recycle', title: 'Responsible recycling', desc: 'Sorting, donation and waste handling' },
+    { icon: 'map-pin', title: 'Serving all of Finland', desc: 'Remote-managed jobs welcome too' },
+  ],
+};
+const trustLabel = { fi: 'Miksi valita meidät', sv: 'Varför välja oss', en: 'Why choose us' };
+const faqEyebrow = { fi: 'UKK', sv: 'Vanliga frågor', en: 'FAQ' };
+---
+
+<!--
+  Editorial flow (brief §8/§62): hero → can-you-solve-my-problem →
+  do-you-understand-my-situation → can-you-handle-THIS-sensitive-case →
+  do-you-serve-my-city → what-will-happen → will-I-understand-the-cost →
+  can-professionals-work-with-you → why-trust-you → social-proof → one
+  last nudge before the footer's contact form. 11 sections, each with a
+  distinct role (brief §59) — WhyUs (a 4th "why trust you" angle) moved to
+  service pages only, where "why choose us over doing it yourself" carries
+  more weight than it does here right after ComparisonTable already makes
+  that case.
+-->
+<BaseLayout
+  lang={lang}
+  title={dict.meta.defaultTitle}
+  description={dict.meta.defaultDescription}
+  alternates={alternates}
+  faq={faqItems}
+>
+  <Hero lang={lang} />
+  <section class="trust-band" aria-label={trustLabel[lang]}>
+    <div class="container trust-band-inner">
+      <ul class="trust-band-list">
+        {trustItems[lang].map((item) => (
+          <li>
+            <span class="trust-band-icon"><Icon name={item.icon as any} /></span>
+            <span>
+              <strong>{item.title}</strong>
+              <span class="trust-band-desc">{item.desc}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+      <div class="trust-band-postcode">
+        <PostcodeChecker lang={lang} />
+      </div>
+    </div>
+  </section>
+  <ServiceCards lang={lang} showProfessionalsLink={false} />
+  <EmpathySection lang={lang} />
+  <KuolinpesaFeature lang={lang} />
+  <AreasList lang={lang} />
+  <ProcessSteps lang={lang} />
+  <CompleteServiceFeature lang={lang} />
+  <ProfessionalsTeaser lang={lang} />
+  <ComparisonTable lang={lang} />
+  <Testimonials lang={lang} />
+  <FaqList eyebrow={faqEyebrow[lang]} title={dict.faqPage.h1} intro={dict.faqPage.intro} items={faqItems} />
+</BaseLayout>
+
+<style>
+  .trust-band {
+    background: var(--color-bg-soft);
+    border-bottom: 1px solid var(--color-border);
+    padding-block: var(--space-4);
+  }
+  .trust-band-inner {
+    display: grid;
+    gap: var(--space-3);
+    align-items: center;
+  }
+  @media (min-width: 1100px) {
+    .trust-band-inner {
+      grid-template-columns: minmax(0, 1fr) 22rem;
+      gap: var(--space-4);
+    }
+  }
+  .trust-band-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-3);
+  }
+  @media (min-width: 640px) {
+    .trust-band-list { grid-template-columns: repeat(2, 1fr); }
+  }
+  .trust-band-list li {
+    display: flex;
+    gap: 0.9rem;
+    align-items: flex-start;
+    line-height: 1.35;
+  }
+  .trust-band-list strong {
+    display: block;
+    color: var(--color-heading);
+    font-size: 1.1rem;
+  }
+  .trust-band-desc {
+    color: var(--color-text-muted);
+    font-size: 1rem;
+  }
+  .trust-band-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 12px;
+    background: #fff;
+    border: 1px solid var(--color-border);
+    color: var(--color-primary);
+  }
+  .trust-band-icon :global(svg) {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+  .trust-band-postcode :global(.card),
+  .trust-band-postcode > :global(*) {
+    margin: 0;
+    max-width: none;
+  }
+</style>

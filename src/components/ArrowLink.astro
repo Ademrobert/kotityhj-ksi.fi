@@ -1,0 +1,15 @@
+---
+// Editorial "read more" link — see docs/UX_LITTA_TEARDOWN.md and the
+// s-ryhma.fi / helsinki.fi study for why this replaces full button chrome
+// in list/card contexts.
+interface Props {
+  href: string;
+  direction?: 'right' | 'external';
+}
+const { href, direction = 'right' } = Astro.props;
+---
+
+<a href={href} class="arrow-link">
+  <span class="arrow-link-icon" aria-hidden="true">{direction === 'external' ? '↗' : '→'}</span>
+  <span><slot /></span>
+</a>

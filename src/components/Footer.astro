@@ -1,0 +1,453 @@
+---
+import WhatsAppButton from './WhatsAppButton.astro';
+// Dark contact-form footer — restyled per direct reference
+// (muuttojasiivousreipas.fi): full-bleed dark section, wider than the
+// site's normal 72rem content container so it reads as expansive rather
+// than the same narrow column as an article, a dimmed real photo behind
+// it for depth instead of a flat color fill, icon-led contact details,
+// and plain (non-underlined) links throughout — matching the reference's
+// polished look while keeping our own teal/slate palette. Holds the
+// site's ONE quote-request form (FooterContactForm.astro); there used to
+// also be a separate full QuoteForm rendered mid-page on every page,
+// which duplicated this — that's been removed entirely, not just
+// visually hidden.
+import { Image } from 'astro:assets';
+import { siteConfig } from '../data/siteConfig.js';
+import { useTranslations, localePath } from '../i18n/index.js';
+import { pageSlugs } from '../data/pageSlugs.js';
+import { services } from '../data/services.js';
+import { cities } from '../data/cities.js';
+import { images } from '../assets/images/index.js';
+import Icon from './Icon.astro';
+import FooterContactForm from './FooterContactForm.astro';
+
+interface Props {
+  lang: 'fi' | 'sv' | 'en';
+  formTitle?: string;
+  preselectedCity?: string;
+  preselectedService?: string;
+  professionalContext?: boolean;
+  suppressForm?: boolean;
+}
+const { lang, formTitle, preselectedCity, preselectedService, professionalContext, suppressForm } = Astro.props;
+const dict = useTranslations(lang);
+const year = new Date().getFullYear();
+
+const companyLabel = { fi: 'Yritys', sv: 'Företag', en: 'Company' };
+const quoteCopy = {
+  fi: {
+    eyebrow: 'Tarjouspyyntö',
+    lead: 'Kerro kohteesta – saat kirjallisen tarjouksen 24 tunnissa',
+    points: [
+      'Maksuton ja sitoumukseton tarjous',
+      'Kiinteä hinta: työ, kuljetus ja kierrätys mukana',
+      'Kuvat nopeuttavat tarjousta, mutta eivät ole pakollisia',
+    ],
+    call: 'Soita meille',
+    email: 'Lähetä sähköpostia',
+  },
+  sv: {
+    eyebrow: 'Offertförfrågan',
+    lead: 'Berätta om objektet – du får en skriftlig offert inom 24 timmar',
+    points: [
+      'Kostnadsfri och icke-bindande offert',
+      'Fast pris: arbete, transport och återvinning ingår',
+      'Bilder snabbar upp offerten men är inte obligatoriska',
+    ],
+    call: 'Ring oss',
+    email: 'Skicka e-post',
+  },
+  en: {
+    eyebrow: 'Request a quote',
+    lead: 'Tell us about the property – get a written quote within 24 hours',
+    points: [
+      'Free, no-obligation quote',
+      'Fixed price: labour, transport and recycling included',
+      'Photos speed things up but are not required',
+    ],
+    call: 'Call us',
+    email: 'Send an email',
+  },
+};
+---
+
+{!suppressForm && (
+  <section class="quote-section" id="tarjous" aria-labelledby="quote-form-heading">
+    <div class="container quote-grid">
+      <div class="quote-intro">
+        <p class="eyebrow quote-eyebrow">{quoteCopy[lang].eyebrow}</p>
+        <p class="quote-lead">{quoteCopy[lang].lead}</p>
+        <ul class="quote-points">
+          {quoteCopy[lang].points.map((point) => (
+            <li><Icon name="check" />{point}</li>
+          ))}
+        </ul>
+        <div class="quote-contacts">
+          <WhatsAppButton lang={lang} class="btn-lg quote-whatsapp" />
+          <a href={siteConfig.phoneHref} class="quote-contact">
+            <span class="quote-contact-icon"><Icon name="phone" /></span>
+            <span>
+              <span class="quote-contact-label">{quoteCopy[lang].call}</span>
+              <strong>{siteConfig.phoneDisplay}</strong>
+            </span>
+          </a>
+          <a href={`mailto:${siteConfig.email}`} class="quote-contact">
+            <span class="quote-contact-icon"><Icon name="mail" /></span>
+            <span>
+              <span class="quote-contact-label">{quoteCopy[lang].email}</span>
+              <strong>{siteConfig.email}</strong>
+            </span>
+          </a>
+        </div>
+      </div>
+      <div class="quote-card">
+        <FooterContactForm
+          lang={lang}
+          title={formTitle}
+          preselectedCity={preselectedCity}
+          preselectedService={preselectedService}
+          professionalContext={professionalContext}
+        />
+      </div>
+    </div>
+  </section>
+)}
+
+<footer class="site-footer">
+  <div class="container footer-columns">
+    <div class="footer-brand-col">
+      <p class="footer-brand">
+        <Image src={images.logoIcon} alt="" width={667} height={715} class="footer-logo" />
+        <span>{siteConfig.brand}</span>
+      </p>
+      <p class="footer-tagline">{dict.footer.tagline}</p>
+      <ul class="footer-info-list">
+        <li><Icon name="phone" class="footer-info-icon" /><a href={siteConfig.phoneHref}>{siteConfig.phoneDisplay}</a></li>
+        <li><Icon name="mail" class="footer-info-icon" /><a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></li>
+      </ul>
+      <p class="footer-legal-line">{dict.footer.company}<br />{dict.footer.businessId}: {siteConfig.businessId}</p>
+    </div>
+
+    <nav class="footer-nav-col" aria-labelledby="footer-services-heading">
+      <h2 class="footer-heading" id="footer-services-heading">{dict.nav.services}</h2>
+      <ul class="footer-links">
+        {services
+          .filter((service) => !['final-cleaning', 'move-out-cleaning'].includes(service.key))
+          .map((service) => (
+            <li><a href={localePath(lang, `/${service.slug}`)}>{service[lang].title}</a></li>
+          ))}
+        <li><a href={localePath(lang, `/${pageSlugs.pricingGuide[lang]}`)}>{dict.pricingGuide.footerLinkLabel}</a></li>
+        <li><a href={localePath(lang, `/${pageSlugs.saleReady[lang]}`)}>{dict.saleReady.h1}</a></li>
+        <li><a href={localePath(lang, `/${pageSlugs.remoteEstate[lang]}`)}>{dict.remoteEstate.h1}</a></li>
+      </ul>
+    </nav>
+
+    <nav class="footer-nav-col" aria-labelledby="footer-areas-heading">
+      <h2 class="footer-heading" id="footer-areas-heading">{dict.areas.title}</h2>
+      <ul class="footer-links footer-links--cols">
+        {cities.map((city) => (
+          <li><a href={localePath(lang, `/${city.slug[lang]}`)}>{city.name[lang]}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="footer-nav-col">
+      <nav aria-labelledby="footer-cleaning-heading">
+        <h2 class="footer-heading" id="footer-cleaning-heading">{dict.nav.cleaning}</h2>
+        <ul class="footer-links">
+          <li><a href={localePath(lang, `/${pageSlugs.cleaning[lang]}`)}>{dict.nav.viewAllCleaning}</a></li>
+          <li><a href={localePath(lang, '/loppusiivous')}>{services.find((s) => s.key === 'final-cleaning')[lang].title}</a></li>
+          <li><a href={localePath(lang, '/muuttosiivous')}>{services.find((s) => s.key === 'move-out-cleaning')[lang].title}</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-pro-heading">
+        <h2 class="footer-heading footer-heading--stacked" id="footer-pro-heading">{dict.nav.professionalsGroup}</h2>
+        <ul class="footer-links">
+          <li><a href={localePath(lang, `/${pageSlugs.professionalsHub[lang]}`)}>{dict.nav.professionalsGroup}</a></li>
+          <li><a href={localePath(lang, `/${pageSlugs.professionals[lang]}`)}>{dict.nav.professionalsShort}</a></li>
+          <li><a href={localePath(lang, `/${pageSlugs.realEstateAgents[lang]}`)}>{dict.nav.realEstateAgentsShort}</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-company-heading">
+        <h2 class="footer-heading footer-heading--stacked" id="footer-company-heading">{companyLabel[lang]}</h2>
+        <ul class="footer-links">
+          <li><a href={localePath(lang, `/${pageSlugs.about[lang]}`)}>{dict.about.h1}</a></li>
+          <li><a href={localePath(lang, `/${pageSlugs.contact[lang]}`)}>{dict.contact.h1}</a></li>
+          <li><a href={localePath(lang, `/${pageSlugs.faq[lang]}`)}>{dict.faqPage.h1}</a></li>
+          <li><a href={localePath(lang, `/${pageSlugs.references[lang]}`)}>{dict.references.h1}</a></li>
+          <li><a href={localePath(lang, `/${pageSlugs.blog[lang]}`)}>{dict.nav.blog}</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <div class="container footer-bottom-bar">
+    <p class="footer-rights">&copy; {year} {siteConfig.legalName}. {dict.footer.rights}</p>
+    <p class="footer-legal-links">
+      <a href={localePath(lang, `/${pageSlugs.quote[lang]}`)}>{dict.quotePage.h1}</a>
+      <a href={localePath(lang, `/${pageSlugs.privacy[lang]}`)}>{dict.footer.privacy}</a>
+      <a href={localePath(lang, `/${pageSlugs.cookies[lang]}`)}>{dict.footer.cookies}</a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  /* ---- Quote request section (#tarjous) ---- */
+  .quote-section {
+    background:
+      radial-gradient(50rem 30rem at 0% 0%, rgba(20, 184, 166, 0.22), transparent 60%),
+      var(--color-primary-dark);
+    color: #fff;
+    padding-block: var(--space-5);
+  }
+  @media (min-width: 900px) {
+    .quote-section { padding-block: 6rem; }
+  }
+  .quote-grid {
+    display: grid;
+    gap: var(--space-4);
+    align-items: start;
+  }
+  @media (min-width: 1000px) {
+    .quote-grid {
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: 4.5rem;
+    }
+    .quote-intro {
+      position: sticky;
+      top: 8rem;
+    }
+  }
+  .quote-eyebrow {
+    color: #5eead4;
+  }
+  .quote-lead {
+    font-family: var(--font-heading);
+    font-size: clamp(1.9rem, 1.4rem + 1.8vw, 2.9rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    color: #fff;
+    margin-bottom: var(--space-3);
+    text-wrap: balance;
+  }
+  .quote-points {
+    list-style: none;
+    margin: 0 0 var(--space-4);
+    padding: 0;
+    display: grid;
+    gap: 0.7rem;
+  }
+  .quote-points li {
+    display: flex;
+    gap: 0.65rem;
+    align-items: flex-start;
+    color: rgba(255, 255, 255, 0.9);
+  }
+  .quote-points :global(svg) {
+    flex-shrink: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-top: 0.15rem;
+    padding: 0.25rem;
+    border-radius: 50%;
+    background: var(--color-accent);
+    color: #fff;
+    stroke-width: 3;
+  }
+  .quote-contacts {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .quote-contacts :global(.quote-whatsapp) {
+    width: 100%;
+    background: #fff;
+    color: var(--color-heading);
+  }
+  .quote-contacts :global(.quote-whatsapp:hover) {
+    background: #e6f4f3;
+    color: var(--color-heading);
+  }
+  .quote-contact {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #fff;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+  .quote-contact:hover,
+  .quote-contact:focus-visible {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.35);
+    color: #fff;
+  }
+  .quote-contact strong {
+    display: block;
+    font-size: 1.15rem;
+    overflow-wrap: anywhere;
+  }
+  .quote-contact-label {
+    display: block;
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.7);
+  }
+  .quote-contact-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 12px;
+    background: #fff;
+    color: var(--color-primary-dark);
+  }
+  .quote-contact-icon :global(svg) {
+    width: 1.3rem;
+    height: 1.3rem;
+  }
+  .quote-section :focus-visible {
+    outline-color: #fff;
+  }
+  .quote-card {
+    background: #fff;
+    color: var(--color-text);
+    border-radius: 20px;
+    padding: var(--space-3);
+    box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.45);
+  }
+  @media (min-width: 640px) {
+    .quote-card { padding: var(--space-4); }
+  }
+  .quote-card :focus-visible {
+    outline-color: var(--color-focus);
+  }
+
+  /* ---- Footer ---- */
+  .site-footer {
+    background: #062b2d;
+    color: #fff;
+    padding-block: var(--space-5) var(--space-3);
+  }
+  .footer-columns {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    align-items: start;
+  }
+  @media (min-width: 700px) {
+    .footer-columns { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 1100px) {
+    .footer-columns {
+      grid-template-columns: 1.1fr 1fr 1fr 1fr;
+      gap: var(--space-4);
+    }
+  }
+  .footer-heading {
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: var(--space-2);
+  }
+  .footer-heading--stacked {
+    margin-top: var(--space-3);
+  }
+  .site-footer a {
+    color: rgba(255, 255, 255, 0.78);
+    text-decoration: none;
+  }
+  .site-footer a:hover,
+  .site-footer a:focus-visible {
+    color: #fff;
+  }
+  .site-footer :focus-visible {
+    outline-color: #fff;
+  }
+  .footer-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.45rem;
+    font-size: 1.05rem;
+  }
+  .footer-links--cols {
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--space-2);
+  }
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0 0 var(--space-2);
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #fff;
+  }
+  .footer-logo {
+    height: 52px;
+    width: auto;
+    display: block;
+    background: #fff;
+    border-radius: 12px;
+    padding: 6px;
+  }
+  .footer-tagline {
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: var(--space-2);
+    max-width: 22rem;
+  }
+  .footer-legal-line {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin: var(--space-2) 0 0;
+  }
+  .footer-info-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .footer-info-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .footer-info-icon {
+    flex-shrink: 0;
+    width: 1.15rem;
+    height: 1.15rem;
+    color: #5eead4;
+  }
+  .footer-bottom-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin-top: var(--space-5);
+    padding-top: var(--space-3);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 1rem;
+  }
+  .footer-rights {
+    color: rgba(255, 255, 255, 0.6);
+    margin: 0;
+  }
+  .footer-legal-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
+    margin: 0;
+  }
+</style>

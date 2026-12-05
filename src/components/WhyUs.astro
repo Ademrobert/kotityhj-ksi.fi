@@ -1,0 +1,62 @@
+---
+// Editorial thin-rule/numeral treatment (matches the ProBenefitsGrid
+// register already used on /pesanhoitajille and the two B2B pages) —
+// replaces the previous icon-in-circle tile grid, which read as the
+// generic "icon tiles" pattern the visual-redesign brief explicitly asks
+// to avoid. Content (dict.whyUs.points) unchanged, only presentation.
+import { useTranslations, t } from '../i18n/index.js';
+import { siteConfig } from '../data/siteConfig.js';
+
+interface Props { lang: 'fi' | 'sv' | 'en' }
+const { lang } = Astro.props;
+const dict = useTranslations(lang);
+---
+
+<section class="section" aria-labelledby="whyus-heading">
+  <div class="container">
+    <h2 id="whyus-heading">{dict.whyUs.title}</h2>
+    <div class="whyus-grid">
+      {dict.whyUs.points.map((point, i) => (
+        <div class="whyus-item">
+          <p class="whyus-num">{String(i + 1).padStart(2, '0')}</p>
+          <h3>{t(point.title, { businessId: siteConfig.businessId })}</h3>
+          <p>{point.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .whyus-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4) var(--space-4);
+    margin-top: var(--space-3);
+  }
+  @media (min-width: 640px) {
+    .whyus-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 960px) {
+    .whyus-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+  .whyus-item {
+    padding-top: var(--space-2);
+    border-top: 2px solid var(--color-border);
+  }
+  .whyus-num {
+    margin: 0 0 0.6rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--color-primary);
+  }
+  .whyus-item h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.4rem;
+  }
+  .whyus-item p:last-child {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+</style>

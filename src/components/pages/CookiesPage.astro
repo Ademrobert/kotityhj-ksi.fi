@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../Breadcrumb.astro';
+import { useTranslations, localePath } from '../../i18n/index.js';
+import { staticAlternates } from '../../lib/alternates.js';
+import { pageSlugs } from '../../data/pageSlugs.js';
+
+interface Props { lang: 'fi' | 'sv' | 'en' }
+const { lang } = Astro.props;
+const dict = useTranslations(lang);
+const alternates = staticAlternates(pageSlugs.cookies);
+const breadcrumbItems = [
+  { label: dict.nav.home, href: localePath(lang, '/') },
+  { label: dict.cookies.h1 },
+];
+---
+
+<BaseLayout
+  lang={lang}
+  title={dict.cookies.metaTitle}
+  description={dict.cookies.intro}
+  alternates={alternates}
+>
+  <div class="container">
+    <Breadcrumb items={breadcrumbItems} />
+  </div>
+
+  <section class="section">
+    <div class="container legal-content">
+      <h1>{dict.cookies.h1}</h1>
+      <p>{dict.cookies.intro}</p>
+      {dict.cookies.sections.map((section) => (
+        <>
+          <h2>{section.title}</h2>
+          <p>{section.body}</p>
+        </>
+      ))}
+      <button type="button" class="btn btn-secondary" id="open-cookie-settings">
+        {dict.cookies.manageButton}
+      </button>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  document.getElementById('open-cookie-settings')?.addEventListener('click', () => {
+    window.dispatchEvent(new CustomEvent('tyhjennys:open-cookie-settings'));
+  });
+</script>
+
+<style>
+  .legal-content { max-width: 48rem; }
+  #open-cookie-settings { margin-top: var(--space-2); }
+</style>

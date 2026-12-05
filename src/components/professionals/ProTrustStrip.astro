@@ -1,0 +1,63 @@
+---
+// Horizontal 4-item trust strip directly under the hero — thin vertical
+// separators instead of four floating shadowed cards, per the brief's
+// explicit "not four giant floating cards" direction.
+interface Props { p: any }
+const { p } = Astro.props;
+---
+
+<section class="pro-strip" aria-label={p.trustCards.map((c: any) => c.title).join(', ')}>
+  <div class="container pro-strip-grid">
+    {p.trustCards.map((card: any) => (
+      <div class="pro-strip-item">
+        <p class="pro-strip-title">{card.title}</p>
+        <p class="pro-strip-desc">{card.desc}</p>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .pro-strip {
+    background: var(--color-bg-soft);
+    border-block: 1px solid var(--color-border);
+  }
+  .pro-strip-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    padding-block: var(--space-3);
+  }
+  @media (min-width: 720px) {
+    .pro-strip-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .pro-strip-item {
+    padding: var(--space-2) var(--space-3);
+    border-left: 1px solid var(--color-border);
+  }
+  .pro-strip-item:nth-child(2n) {
+    border-left: 1px solid var(--color-border);
+  }
+  .pro-strip-item:nth-child(2n+1) {
+    border-left: none;
+  }
+  @media (min-width: 720px) {
+    .pro-strip-item:nth-child(n) {
+      border-left: 1px solid var(--color-border);
+    }
+    .pro-strip-item:first-child {
+      border-left: none;
+    }
+  }
+  .pro-strip-title {
+    margin: 0 0 0.2rem;
+    font-weight: 700;
+    font-size: 1.02rem;
+  }
+  .pro-strip-desc {
+    margin: 0;
+    font-size: var(--font-size-small);
+    color: var(--color-text-muted);
+  }
+</style>

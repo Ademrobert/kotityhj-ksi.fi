@@ -1,0 +1,56 @@
+---
+// "Why professionals choose Kotityhjäksi" as an editorial numbered grid —
+// thin top rules instead of six identical rounded shadowed cards.
+interface Props { title: string; points: { title: string; desc: string }[] }
+const { title, points } = Astro.props;
+---
+
+<section class="section" aria-labelledby="why-heading">
+  <div class="container">
+    <h2 id="why-heading">{title}</h2>
+    <div class="pro-benefits-grid">
+      {points.map((point, i) => (
+        <div class="pro-benefit">
+          <p class="pro-benefit-num">{String(i + 1).padStart(2, '0')}</p>
+          <h3>{point.title}</h3>
+          <p>{point.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .pro-benefits-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4) var(--space-4);
+    margin-top: var(--space-4);
+  }
+  @media (min-width: 640px) {
+    .pro-benefits-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 960px) {
+    .pro-benefits-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .pro-benefit {
+    padding-top: var(--space-2);
+    border-top: 2px solid var(--color-border);
+  }
+  .pro-benefit-num {
+    margin: 0 0 0.6rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--color-primary);
+  }
+  .pro-benefit h3 {
+    font-size: 1.15rem;
+    margin-bottom: 0.4rem;
+  }
+  .pro-benefit p {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+</style>

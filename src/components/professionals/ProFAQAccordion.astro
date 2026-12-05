@@ -1,0 +1,94 @@
+---
+// A restrained row-style accordion (one question per row, thin 1px
+// separators, plus/minus indicator) rather than the site's default
+// FaqList.astro two-column card grid — the brief specifically asks for a
+// quieter, narrower accordion for this page. Not a shared component change
+// since FaqList is used across the rest of the site and this register is
+// specific to the professional audience.
+interface Props { title: string; items: { q: string; a: string }[] }
+const { title, items } = Astro.props;
+---
+
+<section class="section" aria-labelledby="pro-faq-heading">
+  <div class="container">
+    <h2 id="pro-faq-heading" class="pro-faq-title">{title}</h2>
+    <div class="pro-faq-list">
+      {items.map((item) => (
+        <details class="pro-faq-row" name="pro-faq">
+          <summary>
+            <span>{item.q}</span>
+            <span class="pro-faq-toggle" aria-hidden="true"></span>
+          </summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .pro-faq-title {
+    max-width: 40rem;
+  }
+  .pro-faq-list {
+    max-width: 52rem;
+    margin-top: var(--space-3);
+    border-top: 1px solid var(--color-border);
+  }
+  .pro-faq-row {
+    border-bottom: 1px solid var(--color-border);
+  }
+  .pro-faq-row summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding-block: var(--space-2);
+    min-height: var(--tap-min);
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+  .pro-faq-row summary::-webkit-details-marker {
+    display: none;
+  }
+  .pro-faq-row summary:hover,
+  .pro-faq-row summary:focus-visible {
+    color: var(--color-primary-dark);
+  }
+
+  .pro-faq-toggle {
+    position: relative;
+    width: 1.1rem;
+    height: 1.1rem;
+    flex-shrink: 0;
+  }
+  .pro-faq-toggle::before,
+  .pro-faq-toggle::after {
+    content: '';
+    position: absolute;
+    background: currentColor;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .pro-faq-toggle::before {
+    width: 100%;
+    height: 2px;
+  }
+  .pro-faq-toggle::after {
+    width: 2px;
+    height: 100%;
+    transition: transform 0.15s ease;
+  }
+  .pro-faq-row[open] .pro-faq-toggle::after {
+    transform: translate(-50%, -50%) scaleY(0);
+  }
+
+  .pro-faq-row p {
+    margin: 0 0 var(--space-2);
+    max-width: 44rem;
+    color: var(--color-text-muted);
+  }
+</style>

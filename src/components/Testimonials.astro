@@ -1,0 +1,199 @@
+---
+// Editorial testimonials.
+// - Default (featured) mode surfaces one strong pull-quote with a link to the
+//   full set on the contact page.
+// - `full` mode renders a clean, scannable list of reviews on the contact page
+//   itself so the #testimonials anchor actually shows content.
+import { useTranslations, localePath } from '../i18n/index.js';
+import { pageSlugs } from '../data/pageSlugs.js';
+
+interface Props {
+  lang: 'fi' | 'sv' | 'en';
+  /** City name to filter to genuinely local testimonials. Falls back to the
+   *  nationwide pool when not enough local matches exist. */
+  cityName?: string;
+  /** Heading override. Used only if we're not displaying city-specific fallback. */
+  title?: string;
+  /** City-specific heading, used only when at least one genuine local testimonial
+   *  exists. Falls back to nationalFallbackTitle when no local reviews are present. */
+  cityContextTitle?: string;
+  /** Maximum number of items to consider. */
+  count?: number;
+  /** Render the full list instead of a single featured quote. */
+  full?: boolean;
+}
+const { lang, cityName, title, cityContextTitle, count = 6, full = false } = Astro.props;
+const dict = useTranslations(lang);
+const contactHref = localePath(lang, `/${pageSlugs.contact[lang]}`);
+
+const MIN_LOCAL = 1;
+const localItems = cityName
+  ? dict.testimonials.items.filter((item) => item.context === cityName)
+  : [];
+const useLocal = localItems.length >= MIN_LOCAL;
+const pool = useLocal ? localItems : dict.testimonials.items;
+const items = pool.slice(0, count);
+const featured = items[0];
+
+// Determine heading: use city-context title only if we have local testimonials,
+// otherwise use fallback, then title, then default
+const effectiveTitle = cityContextTitle && useLocal
+  ? cityContextTitle
+  : cityContextTitle && cityName && !useLocal
+  ? dict.testimonials.nationalFallbackTitle
+  : title
+  ? title
+  : dict.testimonials.title;
+
+function initial(name: string) {
+  return name.trim().charAt(0).toUpperCase();
+}
+---
+
+{items.length > 0 && (
+  <section class="section section--soft" aria-labelledby="testimonials-heading" id="testimonials">
+    <div class="container">
+      <h2 id="testimonials-heading">{effectiveTitle}</h2>
+
+      {full ? (
+        <div class="testimonial-list">
+          {items.map((item) => (
+            <figure class="testimonial-item">
+              <div class="star-rating" aria-hidden="true">
+                {Array.from({ length: item.rating }).map(() => (
+                  <svg viewBox="0 0 20 20" fill="currentColor">
+                    <path d="M10 1.5l2.6 5.5 6 .7-4.4 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.4 7.7l6-.7L10 1.5z" />
+                  </svg>
+                ))}
+              </div>
+              <blockquote>&ldquo;{item.quote}&rdquo;</blockquote>
+              <figcaption>
+                <span class="testimonial-avatar" aria-hidden="true">{initial(item.name)}</span>
+                <span>
+                  <span class="testimonial-name">{item.name}</span>
+                  <span class="testimonial-context">{item.context}</span>
+                </span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      ) : featured ? (
+        <figure class="testimonial-featured">
+          <div class="star-rating" aria-hidden="true">
+            {Array.from({ length: featured.rating }).map(() => (
+              <svg viewBox="0 0 20 20" fill="currentColor">
+                <path d="M10 1.5l2.6 5.5 6 .7-4.4 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.4 7.7l6-.7L10 1.5z" />
+              </svg>
+            ))}
+          </div>
+          <blockquote>&ldquo;{featured.quote}&rdquo;</blockquote>
+          <figcaption>
+            <span class="testimonial-avatar" aria-hidden="true">{initial(featured.name)}</span>
+            <span>
+              <span class="testimonial-name">{featured.name}</span>
+              <span class="testimonial-context">{featured.context}</span>
+            </span>
+          </figcaption>
+          <a href={`${contactHref}#testimonials`} class="arrow-link testimonial-seemore">
+            <span class="arrow-link-icon" aria-hidden="true">→</span>
+            <span>{dict.testimonials.seeMore}</span>
+          </a>
+        </figure>
+      ) : null}
+    </div>
+  </section>
+)}
+
+<style>
+  .testimonial-featured {
+    margin: var(--space-3) 0 0;
+    max-width: 50rem;
+  }
+  .testimonial-featured .star-rating,
+  .testimonial-item .star-rating {
+    margin-bottom: var(--space-2);
+    color: var(--color-primary);
+  }
+  .testimonial-featured blockquote {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+  @media (min-width: 640px) {
+    .testimonial-featured blockquote { font-size: 2rem; }
+  }
+  .testimonial-featured figcaption,
+  .testimonial-item figcaption {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: var(--space-3);
+    color: var(--color-text-muted);
+  }
+  .testimonial-featured .testimonial-name,
+  .testimonial-item .testimonial-name {
+    display: block;
+    font-weight: 700;
+    color: var(--color-text);
+  }
+  .testimonial-featured .testimonial-context,
+  .testimonial-item .testimonial-context {
+    display: block;
+    font-size: var(--font-size-small);
+  }
+  .testimonial-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--color-bg-soft);
+    border: 1px solid var(--color-border);
+    color: var(--color-primary-dark);
+    font-weight: 800;
+    font-size: 1.1rem;
+  }
+  .testimonial-seemore {
+    margin-top: var(--space-3);
+  }
+
+  /* Full list layout */
+  .testimonial-list {
+    display: grid;
+    gap: 0;
+    margin-top: var(--space-3);
+  }
+  @media (min-width: 768px) {
+    .testimonial-list {
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-3) var(--space-4);
+    }
+  }
+  .testimonial-item {
+    margin: 0;
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+  @media (min-width: 768px) {
+    .testimonial-item {
+      border-bottom: none;
+      padding: 0;
+    }
+  }
+  .testimonial-item blockquote {
+    margin: 0 0 var(--space-2);
+    font-size: 1.1rem;
+    font-weight: 500;
+    line-height: 1.55;
+  }
+  .testimonial-item .star-rating svg,
+  .testimonial-featured .star-rating svg {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+</style>

@@ -1,0 +1,78 @@
+---
+import { siteConfig } from '../data/siteConfig.js';
+import SchemaOrg from './SchemaOrg.astro';
+import GA4Analytics from './GA4Analytics.astro';
+
+interface ArticleData {
+  headline: string;
+  description: string;
+  publishDate: Date;
+  author: string;
+  url: string;
+}
+
+interface Props {
+  lang: 'fi' | 'sv' | 'en';
+  title: string;
+  description: string;
+  alternates: { fi: string; sv: string; en: string };
+  cityName?: string;
+  localArea?: { city: string; region: string; nearby: string[]; serviceName: string };
+  faq?: { q: string; a: string }[];
+  article?: ArticleData;
+  /** Set on the 404 page only — an error page has no real canonical
+   *  content and shouldn't be indexed or followed. */
+  noindex?: boolean;
+}
+
+const { lang, title, description, alternates, cityName, localArea, faq, article, noindex } = Astro.props;
+const canonical = new URL(alternates[lang], siteConfig.url).toString();
+const ogImage = `${siteConfig.url}/og-image.jpg`;
+---
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+{noindex
+  ? <meta name="robots" content="noindex, nofollow" />
+  : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />}
+<meta name="theme-color" content="#084b4e" />
+<meta name="format-detection" content="telephone=no" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="canonical" href={canonical} />
+
+<!-- Lexend is self-hosted (see @font-face rules in global.css) — designed
+     for reading proficiency, chosen for this site's older/low-vision/
+     non-technical audience (see PART 2 of the brief). Preloading the
+     regular weight (used for all body text, the most common LCP element on
+     text-heavy pages) shaves the "discover the font" round-trip that would
+     otherwise only start once the CSS itself is parsed. -->
+<link rel="preload" href="/fonts/lexend-400.woff2" as="font" type="font/woff2" crossorigin />
+
+<link rel="alternate" hreflang="fi" href={new URL(alternates.fi, siteConfig.url).toString()} />
+<link rel="alternate" hreflang="sv" href={new URL(alternates.sv, siteConfig.url).toString()} />
+<link rel="alternate" hreflang="en" href={new URL(alternates.en, siteConfig.url).toString()} />
+<link rel="alternate" hreflang="x-default" href={new URL(alternates.fi, siteConfig.url).toString()} />
+
+<meta property="og:type" content={article ? 'article' : 'website'} />
+<meta property="og:site_name" content={siteConfig.brand} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:locale" content={lang === 'fi' ? 'fi_FI' : lang === 'sv' ? 'sv_FI' : 'en_US'} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={title} />
+{(['fi', 'sv', 'en'] as const).filter((l) => l !== lang).map((l) => (
+  <meta property="og:locale:alternate" content={l === 'fi' ? 'fi_FI' : l === 'sv' ? 'sv_FI' : 'en_US'} />
+))}
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+
+<SchemaOrg lang={lang} url={canonical} cityName={cityName} localArea={localArea} faq={faq} article={article} />
+<GA4Analytics lang={lang} />

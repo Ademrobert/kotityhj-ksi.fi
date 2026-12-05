@@ -1,0 +1,144 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../Breadcrumb.astro';
+import { useTranslations, localePath } from '../../i18n/index.js';
+import { staticAlternates } from '../../lib/alternates.js';
+import { pageSlugs } from '../../data/pageSlugs.js';
+import { siteConfig } from '../../data/siteConfig.js';
+import { images } from '../../assets/images/index.js';
+
+interface Props { lang: 'fi' | 'sv' | 'en' }
+const { lang } = Astro.props;
+const dict = useTranslations(lang);
+const alternates = staticAlternates(pageSlugs.about);
+const breadcrumbItems = [
+  { label: dict.nav.home, href: localePath(lang, '/') },
+  { label: dict.about.h1 },
+];
+
+const missionAlt = {
+  fi: 'Muuttolaatikoita kannetaan asunnosta',
+  sv: 'Flyttlådor bärs ut ur en bostad',
+  en: 'Moving boxes being carried out of a home',
+};
+const teamAlt = {
+  fi: 'Kaksi henkilöä kantamassa sohvaa',
+  sv: 'Två personer bär en soffa',
+  en: 'Two people carrying a sofa',
+};
+---
+
+<BaseLayout
+  lang={lang}
+  title={dict.about.metaTitle}
+  description={dict.about.metaDescription}
+  alternates={alternates}
+>
+  <div class="container">
+    <Breadcrumb items={breadcrumbItems} />
+  </div>
+
+  <section class="hero">
+    <div class="container">
+      <h1>{dict.about.h1}</h1>
+      <p class="hero-subtitle">{dict.about.intro}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split-block">
+      <div>
+        <h2>{dict.about.missionTitle}</h2>
+        <p>{dict.about.missionBody}</p>
+      </div>
+      <Image src={images.moversCarrying} alt={missionAlt[lang]} width={560} height={420} class="split-photo" />
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <h2>{dict.about.valuesTitle}</h2>
+      <div class="values-grid">
+        {dict.about.values.map((value, i) => (
+          <div class="value-item">
+            <p class="value-num">{String(i + 1).padStart(2, '0')}</p>
+            <h3>{value.title}</h3>
+            <p>{value.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split-block split-block--reverse">
+      <div>
+        <p class="team-note">{dict.about.teamNote}</p>
+        <p>{dict.footer.company} — {dict.footer.businessId}: {siteConfig.businessId}</p>
+      </div>
+      <Image src={images.moversSofa} alt={teamAlt[lang]} width={560} height={420} class="split-photo" />
+    </div>
+  </section>
+
+</BaseLayout>
+
+<style>
+  .team-note {
+    font-size: var(--font-size-h3);
+    font-weight: 600;
+    max-width: 42rem;
+  }
+  .split-block {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+    align-items: center;
+  }
+  @media (min-width: 768px) {
+    .split-block {
+      grid-template-columns: 1fr 1fr;
+    }
+    .split-block--reverse > :first-child {
+      order: 2;
+    }
+  }
+  .split-photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+  .values-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4) var(--space-4);
+    margin-top: var(--space-3);
+  }
+  @media (min-width: 640px) {
+    .values-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 960px) {
+    .values-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+  .value-item {
+    padding-top: var(--space-2);
+    border-top: 2px solid var(--color-border);
+  }
+  .value-num {
+    margin: 0 0 0.6rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--color-primary);
+  }
+  .value-item h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.4rem;
+  }
+  .value-item p:last-child {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+</style>

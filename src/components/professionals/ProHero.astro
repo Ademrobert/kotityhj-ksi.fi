@@ -1,0 +1,218 @@
+---
+// Premium two-column hero for /pesanhoitajille — left: eyebrow/H1/lead +
+// dual CTAs, right: a compact "fact panel" instead of a stock photo (see
+// the design brief: a generic stock photo of a "lawyer" or "clean room"
+// reads as filler for this audience; a well-typeset panel reads as
+// confident and specific). Every value shown in the panel is pulled from
+// copy that already exists elsewhere in the `professionals` dictionary
+// (scope items, the 24h quote turnaround already stated in the FAQ/CTA
+// copy, the 90-day payment term) — nothing new is asserted here.
+import { siteConfig } from '../../data/siteConfig.js';
+import Icon from '../Icon.astro';
+
+interface Props { p: any }
+const { p } = Astro.props;
+const trustLine = p.trustCards.map((c: any) => c.title).join(' · ');
+---
+
+<section class="pro-hero">
+  <div class="container pro-hero-grid">
+    <div class="pro-hero-copy">
+      <p class="hero-eyebrow">{p.eyebrow}</p>
+      <h1 class="pro-h1">{p.h1}</h1>
+      <p class="pro-hero-lead">{p.intro}</p>
+      <p class="pro-hero-sub">{p.audience}</p>
+
+      <div class="pro-hero-ctas">
+        <a href="#tarjous" class="btn btn-primary">{p.ctaQuote}</a>
+        <a href="#tarjous" class="btn btn-outline" data-preselect-client-type="law-firm">{p.ctaPartnership}</a>
+      </div>
+
+      <p class="pro-hero-trustline">{trustLine}</p>
+
+      <a href={siteConfig.phoneHref} class="pro-hero-phone">
+        <Icon name="phone" class="pro-hero-phone-icon" />
+        {siteConfig.phoneDisplay}
+      </a>
+    </div>
+
+    <aside class="pro-hero-panel" aria-label={p.heroPanel.scopeLabel}>
+      <p class="pro-panel-eyebrow">{p.heroPanel.scopeLabel}</p>
+      <ul class="pro-panel-scope">
+        <li>{p.scopeItems[0].title}</li>
+        <li>{p.scopeItems[4].title}</li>
+        <li>{p.scopeItems[3].title}</li>
+      </ul>
+
+      <div class="pro-panel-rule" role="presentation"></div>
+
+      <dl class="pro-panel-facts">
+        <div class="pro-panel-fact">
+          <dt>{p.heroPanel.offerLabel}</dt>
+          <dd>{p.heroPanel.offerValue}</dd>
+        </div>
+        <div class="pro-panel-fact">
+          <dt>{p.heroPanel.paymentLabel}</dt>
+          <dd>{p.heroPanel.paymentValue}<span class="pro-panel-asterisk">*</span></dd>
+        </div>
+        <div class="pro-panel-fact">
+          <dt>{p.heroPanel.remoteLabel}</dt>
+          <dd>{p.heroPanel.remoteValue}</dd>
+        </div>
+      </dl>
+
+      <p class="pro-panel-note">*{p.paymentTerm.note}</p>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .pro-hero {
+    padding-block: var(--space-4) var(--space-5);
+  }
+  @media (min-width: 900px) {
+    .pro-hero {
+      padding-block: var(--space-5) 5.5rem;
+    }
+  }
+
+  .pro-hero-grid {
+    display: grid;
+    gap: var(--space-4);
+    align-items: start;
+  }
+  @media (min-width: 960px) {
+    .pro-hero-grid {
+      grid-template-columns: 1.55fr 1fr;
+      gap: var(--space-5);
+      align-items: center;
+    }
+  }
+
+  .pro-h1 {
+    font-size: clamp(2.2rem, 1.5rem + 2.6vw, 3.6rem);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    max-width: 22ch;
+  }
+  @media (min-width: 640px) {
+    .pro-h1 { font-size: clamp(2.2rem, 1.5rem + 2.6vw, 3.6rem); }
+  }
+  @media (min-width: 960px) {
+    .pro-h1 { font-size: clamp(2.2rem, 1.5rem + 2.6vw, 3.6rem); }
+  }
+
+  .pro-hero-lead {
+    font-size: 1.2rem;
+    font-weight: 600;
+    max-width: 38rem;
+  }
+  .pro-hero-sub {
+    max-width: 38rem;
+    color: var(--color-text-muted);
+  }
+
+  .pro-hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+  }
+
+  .pro-hero-trustline {
+    margin: var(--space-3) 0 0;
+    font-size: var(--font-size-small);
+    font-weight: 600;
+    color: var(--color-text-muted);
+  }
+
+  .pro-hero-phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: var(--space-1);
+    font-weight: 700;
+    color: var(--color-text);
+  }
+  .pro-hero-phone:hover { color: var(--color-primary-dark); }
+  .pro-hero-phone-icon {
+    width: 1.1rem;
+    height: 1.1rem;
+    color: var(--color-primary);
+    flex-shrink: 0;
+  }
+
+  /* The "fact panel" — a specification-sheet register (dt/dd pairs, a thin
+     rule, small caps labels) rather than a card-with-shadow, so it reads as
+     information rather than a decorative box. */
+  .pro-hero-panel {
+    background: var(--color-bg-soft);
+    border: 1px solid var(--color-border);
+    border-top: 3px solid var(--color-primary);
+    border-radius: var(--radius-sm);
+    padding: var(--space-3) var(--space-3) var(--space-2);
+  }
+
+  .pro-panel-eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+    margin: 0 0 0.6rem;
+  }
+  .pro-panel-scope {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-weight: 600;
+    font-size: 1.05rem;
+  }
+  .pro-panel-scope li {
+    padding-block: 0.3rem;
+  }
+  .pro-panel-scope li + li {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .pro-panel-rule {
+    height: 1px;
+    background: var(--color-border);
+    margin: var(--space-2) 0;
+  }
+
+  .pro-panel-facts {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+  .pro-panel-fact {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+  .pro-panel-fact dt {
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-text-muted);
+  }
+  .pro-panel-fact dd {
+    margin: 0;
+    font-weight: 700;
+    text-align: right;
+  }
+  .pro-panel-asterisk {
+    color: var(--color-primary);
+  }
+
+  .pro-panel-note {
+    margin: var(--space-2) 0 0;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    line-height: 1.5;
+  }
+</style>

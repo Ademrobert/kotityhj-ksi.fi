@@ -1,0 +1,286 @@
+---
+// B2B landing page for real-estate agents (kiinteistönvälittäjät) — a
+// distinct register from /pesanhoitajille (src/components/pages/
+// ProfessionalsPage.astro): this audience is preparing a property for SALE
+// (photography, viewings, handover), not administering an estate, so the
+// value proposition is "one partner instead of coordinating several
+// providers before a listing goes live" rather than estate documentation
+// and payment terms. Reuses the same premium editorial component system
+// (../professionals/) with agent-specific copy from i18n `realEstateAgents`
+// — everything there is generic (title/body/items props), not estate- or
+// law-firm-specific, except the hardcoded `data-preselect-client-type`
+// default on ProInquiryTeaser/ProPartnershipSection, which we override to
+// 'real-estate-agent' here.
+//
+// No ProHero reuse: that component's fact panel is tightly coupled to the
+// pesänhoitajille 90-day payment term (p.heroPanel.paymentValue,
+// p.paymentTerm.note for the footnote), which doesn't apply here — a
+// bespoke two-column hero below keeps the same editorial proportions
+// without stretching an unrelated concept to fit.
+//
+// professionalContext is intentionally NOT set on this page: the shared
+// quote-form's pro fields (FooterContactForm.astro's "Miten voimme
+// auttaa?" segmented toggle, "Yksittäinen kuolinpesä" / "Lakitoimisto"
+// labels) are estate-specific copy shared sitewide — turning them on here
+// would show wrong wording to a real-estate audience. Visitors get the
+// standard quote form instead.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../Breadcrumb.astro';
+import AreasList from '../AreasList.astro';
+import Icon from '../Icon.astro';
+import ProTrustStrip from '../professionals/ProTrustStrip.astro';
+import ProBenefitsGrid from '../professionals/ProBenefitsGrid.astro';
+import ProProcessOverview from '../professionals/ProProcessOverview.astro';
+import ProServiceScope from '../professionals/ProServiceScope.astro';
+import ProSaleProcess from '../professionals/ProSaleProcess.astro';
+import ProRemoteSection from '../professionals/ProRemoteSection.astro';
+import ProPartnershipSection from '../professionals/ProPartnershipSection.astro';
+import ProFAQAccordion from '../professionals/ProFAQAccordion.astro';
+import ProInquiryTeaser from '../professionals/ProInquiryTeaser.astro';
+import { siteConfig } from '../../data/siteConfig.js';
+import { useTranslations, localePath } from '../../i18n/index.js';
+import { staticAlternates } from '../../lib/alternates.js';
+import { pageSlugs } from '../../data/pageSlugs.js';
+import { services } from '../../data/services.js';
+
+interface Props { lang: 'fi' | 'sv' | 'en' }
+const { lang } = Astro.props;
+const dict = useTranslations(lang);
+const r = dict.realEstateAgents;
+const alternates = staticAlternates(pageSlugs.realEstateAgents);
+const breadcrumbItems = [
+  { label: dict.nav.home, href: localePath(lang, '/') },
+  { label: r.h1 },
+];
+const estateService = services.find((s) => s.key === 'estate-clearing');
+const apartmentService = services.find((s) => s.key === 'apartment-clearing');
+const finalCleaningService = services.find((s) => s.key === 'final-cleaning');
+const estateClearingHref = localePath(lang, `/${estateService.slug}`);
+const professionalsHref = localePath(lang, `/${pageSlugs.professionals[lang]}`);
+const areasHref = localePath(lang, `/${pageSlugs.areas[lang]}`);
+---
+
+<BaseLayout
+  lang={lang}
+  title={r.metaTitle}
+  description={r.metaDescription}
+  alternates={alternates}
+  faq={r.faq}
+  formTitle={r.finalCtaTitle}
+  preselectedService="apartment-clearing"
+>
+  <div class="container rea-breadcrumb">
+    <Breadcrumb items={breadcrumbItems} />
+  </div>
+
+  <section class="rea-hero">
+    <div class="container rea-hero-grid">
+      <div class="rea-hero-copy">
+        <p class="hero-eyebrow">{r.eyebrow}</p>
+        <h1 class="rea-h1">{r.h1}</h1>
+        <p class="rea-hero-lead">{r.intro}</p>
+        <p class="rea-hero-sub">{r.audience}</p>
+
+        <div class="rea-hero-ctas">
+          <a href="#tarjous" class="btn btn-primary">{r.ctaQuote}</a>
+          <a href="#tarjous" class="btn btn-outline" data-preselect-client-type="real-estate-agent">{r.ctaPartnership}</a>
+        </div>
+
+        <a href={siteConfig.phoneHref} class="rea-hero-phone">
+          <Icon name="phone" class="rea-hero-phone-icon" />
+          {siteConfig.phoneDisplay}
+        </a>
+      </div>
+
+      <aside class="rea-hero-panel" aria-label={r.trustCards[0].title}>
+        <p class="rea-panel-eyebrow">{r.processDiagram[0]}</p>
+        <ol class="rea-panel-steps">
+          {r.processDiagram.slice(0, 4).map((step) => <li>{step}</li>)}
+        </ol>
+      </aside>
+    </div>
+  </section>
+
+  <ProTrustStrip p={r} />
+  <ProBenefitsGrid title={r.whyTitle} points={r.whyPoints} />
+  <ProProcessOverview steps={r.processDiagram} />
+  <ProServiceScope title={r.scopeTitle} intro={r.scopeIntro} items={r.scopeItems} />
+  <ProSaleProcess title={r.saleProcessTitle} steps={r.saleProcessSteps} />
+  <ProRemoteSection title={r.remoteTitle} body={r.remoteBody} body2={r.remoteBody2} cta={r.remoteCta} />
+
+  <ProPartnershipSection
+    eyebrow={r.cooperationEyebrow}
+    title={r.cooperationTitle}
+    body={r.cooperationBody}
+    body2={r.cooperationBody2}
+    benefits={r.cooperationBenefits}
+    cta={r.cooperationCta}
+    clientTypeValue="real-estate-agent"
+  />
+
+  <section class="section rea-estate" aria-labelledby="rea-estate-heading">
+    <div class="container rea-estate-inner">
+      <h2 id="rea-estate-heading">{r.estateTitle}</h2>
+      <p>{r.estateBody}</p>
+      <p class="rea-internal-links">
+        <a href={estateClearingHref}>{estateService[lang].title} →</a>
+        {' · '}
+        <a href={professionalsHref}>{dict.nav.professionals} →</a>
+      </p>
+    </div>
+  </section>
+
+  <ProFAQAccordion title={dict.common.readFaq} items={r.faq} />
+
+  <section class="section rea-links-section">
+    <div class="container">
+      <p class="rea-internal-links">
+        <a href={estateClearingHref}>{estateService[lang].title}</a>
+        {' · '}
+        <a href={localePath(lang, `/${apartmentService.slug}`)}>{apartmentService[lang].title}</a>
+        {' · '}
+        <a href={localePath(lang, `/${finalCleaningService.slug}`)}>{finalCleaningService[lang].title}</a>
+        {' · '}
+        <a href={areasHref}>{dict.areasPage.h1}</a>
+      </p>
+    </div>
+  </section>
+
+  <AreasList lang={lang} />
+
+  <ProInquiryTeaser
+    title={r.finalCtaTitle}
+    body={r.finalCtaBody}
+    ctaQuote={r.ctaQuote}
+    ctaPartnership={r.ctaPartnership}
+    clientTypeValue="real-estate-agent"
+  />
+</BaseLayout>
+
+<script>
+  document.querySelectorAll('[data-preselect-client-type]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const value = link.getAttribute('data-preselect-client-type');
+      const select = document.getElementById('client_type') as HTMLSelectElement | null;
+      if (select && !select.value && value) select.value = value;
+    });
+  });
+</script>
+
+<style>
+  .rea-breadcrumb {
+    padding-top: var(--space-3);
+  }
+
+  .rea-hero {
+    padding-block: var(--space-4) var(--space-5);
+  }
+  @media (min-width: 900px) {
+    .rea-hero {
+      padding-block: var(--space-5) 5.5rem;
+    }
+  }
+
+  .rea-hero-grid {
+    display: grid;
+    gap: var(--space-4);
+    align-items: start;
+  }
+  @media (min-width: 960px) {
+    .rea-hero-grid {
+      grid-template-columns: 1.55fr 1fr;
+      gap: var(--space-5);
+      align-items: center;
+    }
+  }
+
+  .rea-h1 {
+    font-size: clamp(2.2rem, 1.5rem + 2.6vw, 3.6rem);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    max-width: 22ch;
+  }
+  @media (min-width: 640px) {
+    .rea-h1 { font-size: clamp(2.2rem, 1.5rem + 2.6vw, 3.6rem); }
+  }
+  @media (min-width: 960px) {
+    .rea-h1 { font-size: clamp(2.2rem, 1.5rem + 2.6vw, 3.6rem); }
+  }
+
+  .rea-hero-lead {
+    font-size: 1.2rem;
+    font-weight: 600;
+    max-width: 38rem;
+  }
+  .rea-hero-sub {
+    max-width: 38rem;
+    color: var(--color-text-muted);
+  }
+
+  .rea-hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+  }
+
+  .rea-hero-phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: var(--space-2);
+    font-weight: 700;
+    color: var(--color-text);
+  }
+  .rea-hero-phone:hover { color: var(--color-primary-dark); }
+  .rea-hero-phone-icon {
+    width: 1.1rem;
+    height: 1.1rem;
+    color: var(--color-primary);
+    flex-shrink: 0;
+  }
+
+  /* Right-side panel: a spec-sheet register (numbered list, thin rule)
+     showing the process at a glance — deliberately not a payment/fact
+     panel (that concept belongs to /pesanhoitajille only). */
+  .rea-hero-panel {
+    background: var(--color-bg-soft);
+    border: 1px solid var(--color-border);
+    border-top: 3px solid var(--color-primary);
+    border-radius: var(--radius-sm);
+    padding: var(--space-3) var(--space-3) var(--space-2);
+  }
+  .rea-panel-eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+    margin: 0 0 0.8rem;
+  }
+  .rea-panel-steps {
+    list-style: decimal;
+    margin: 0;
+    padding-left: 1.1rem;
+    font-weight: 600;
+    font-size: 1.02rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .rea-estate {
+    background: var(--color-bg-soft);
+  }
+  .rea-estate-inner {
+    max-width: 42rem;
+  }
+
+  .rea-links-section {
+    padding-block: var(--space-3);
+  }
+  .rea-internal-links {
+    font-weight: 600;
+    color: var(--color-text-muted);
+  }
+</style>

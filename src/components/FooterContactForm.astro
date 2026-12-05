@@ -1,0 +1,469 @@
+---
+// The site's ONE quote-request form, living in the footer on every page —
+// previously there was also a separate full QuoteForm.astro rendered
+// mid-page on top of this, which was a genuine duplicate "Pyydä tarjous"
+// form on almost every page. That component is gone; this one now carries
+// its full field set and its integrations instead of a stripped-down
+// stand-in: plain (unprefixed) element IDs matching what
+// HeroQuoteStarter.astro (city/timeline pre-fill + scroll target) and
+// every "Pyydä tarjous" hero button/QuickNav link (#tarjous,
+// #quote-form-heading) already expect, so nothing else on the site needed
+// to change to keep working.
+import { useTranslations, t, localePath } from '../i18n/index.js';
+import { cities } from '../data/cities.js';
+import { services } from '../data/services.js';
+import { siteConfig } from '../data/siteConfig.js';
+import { pageSlugs } from '../data/pageSlugs.js';
+
+interface Props {
+  lang: 'fi' | 'sv' | 'en';
+  title?: string;
+  preselectedCity?: string;
+  preselectedService?: string;
+  /** Shows 3 extra B2B fields (toimeksiantaja, organisaatio, extended
+   *  payment-term interest) — /pesanhoitajille only. None are required
+   *  (keeps the form short for everyone else); their values are folded
+   *  into the existing free-text `message` field before submission to
+   *  Web3Forms. See the script below for implementation. */
+  professionalContext?: boolean;
+}
+const { lang, title, preselectedCity, preselectedService, professionalContext } = Astro.props;
+const web3formsAccessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY;
+const dict = useTranslations(lang);
+const pro = dict.professionals.form;
+const proDual = dict.professionals.dualCta;
+const privacyHref = localePath(lang, `/${pageSlugs.privacy[lang]}`);
+const [privacyNotePrefix, privacyNoteSuffix] = dict.form.privacyNote.split('{privacyLink}');
+---
+
+<h2 id="quote-form-heading" class="footer-heading">{title ?? dict.form.title}</h2>
+<p class="footer-form-subtitle">{dict.form.subtitle}</p>
+
+<div id="form-status" role="status" aria-live="polite"></div>
+
+<form id="quote-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+  <!-- Web3Forms required fields: access key, subject, from name -->
+  <input type="hidden" name="access_key" value={web3formsAccessKey} />
+  <input type="hidden" name="subject" value="Uusi tarjouspyyntö – Kotityhjaksi.fi" />
+  <input type="hidden" name="from_name" value="Kotityhjaksi.fi" />
+  <!-- Honeypot: Web3Forms will ignore if filled (spam trap) -->
+  <div class="honeypot-field" aria-hidden="true">
+    <label for="website">{dict.form.honeypotLabel}</label>
+    <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+  </div>
+
+  {professionalContext && (
+    <>
+      <div class="field pro-intent-field">
+        <label id="pro-intent-label">{pro.intentQuestion}</label>
+        <div class="pro-segmented" role="group" aria-labelledby="pro-intent-label">
+          <button type="button" class="pro-segment" data-intent="single" aria-pressed="true">{proDual.single.title}</button>
+          <button type="button" class="pro-segment" data-intent="firm" aria-pressed="false">{proDual.firm.title}</button>
+        </div>
+      </div>
+      <div class="field-grid">
+        <div class="field">
+          <label for="client_type">{pro.clientType.label}</label>
+          <select id="client_type" name="client_type">
+            <option value="" selected>{pro.clientType.placeholder}</option>
+            {pro.clientType.options.map((opt) => (
+              <option value={opt.value}>{opt.label}</option>
+            ))}
+          </select>
+        </div>
+        <div class="field" data-firm-field hidden>
+          <label for="organisation">{pro.organisation.label}</label>
+          <input type="text" id="organisation" name="organisation" autocomplete="organization" />
+        </div>
+        <div class="field field-payment-interest">
+          <label for="payment_interest">{pro.paymentInterest.label}</label>
+          <select id="payment_interest" name="payment_interest" data-payment-interest>
+            {pro.paymentInterest.options.map((opt) => (
+              <option value={opt.value} selected={opt.value === 'no'}>{opt.label}</option>
+            ))}
+          </select>
+          <p class="payment-interest-note" data-payment-interest-note hidden>{pro.paymentInterest.note}</p>
+        </div>
+      </div>
+      <div class="pro-form-rule" role="presentation"></div>
+    </>
+  )}
+
+  <div class="field-grid">
+    <div class="field">
+      <label for="name">{dict.form.name} *</label>
+      <input type="text" id="name" name="name" required autocomplete="name" />
+      <span class="field-error" data-error-for="name" hidden></span>
+    </div>
+
+    <div class="field">
+      <label for="phone">{dict.form.phone} *</label>
+      <input type="tel" id="phone" name="phone" required autocomplete="tel" />
+      <span class="field-error" data-error-for="phone" hidden></span>
+    </div>
+
+    <div class="field">
+      <label for="email">{dict.form.email} *</label>
+      <input type="email" id="email" name="email" required autocomplete="email" />
+      <span class="field-error" data-error-for="email" hidden></span>
+    </div>
+
+    <div class="field">
+      <label for="city">{dict.form.city} *</label>
+      <select id="city" name="city" required>
+        <option value="" disabled selected={!preselectedCity}>{dict.form.cityPlaceholder}</option>
+        {cities.map((city) => (
+          <option value={city.name[lang]} selected={preselectedCity === city.key}>{city.name[lang]}</option>
+        ))}
+      </select>
+      <span class="field-error" data-error-for="city" hidden></span>
+    </div>
+
+    <div class="field">
+      <label for="service_type">{dict.form.service} *</label>
+      <select id="service_type" name="service_type" required>
+        <option value="" disabled selected={!preselectedService}>{dict.form.servicePlaceholder}</option>
+        {services.map((service) => (
+          <option value={service.key} selected={preselectedService === service.key}>{service[lang].title}</option>
+        ))}
+        <option value="other" selected={preselectedService === 'other'}>{dict.form.serviceOther}</option>
+      </select>
+      <span class="field-error" data-error-for="service_type" hidden></span>
+    </div>
+
+    <div class="field">
+      <label for="timeline">{dict.form.timeline}</label>
+      <select id="timeline" name="timeline">
+        <option value="" selected>{dict.form.timelinePlaceholder}</option>
+        {Object.entries(dict.heroStarter.timelineOptions).map(([key, label]) => (
+          <option value={key}>{label}</option>
+        ))}
+      </select>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="message">{dict.form.message}</label>
+    <textarea id="message" name="message" placeholder={dict.form.messagePlaceholder}></textarea>
+  </div>
+
+  <input type="hidden" name="language" value={lang} />
+
+  <p class="footer-form-privacy text-small">
+    {privacyNotePrefix}<a href={privacyHref}>{dict.form.privacyLinkText}</a>{privacyNoteSuffix}
+  </p>
+
+  <button type="submit" class="btn btn-primary footer-form-submit" id="quote-form-submit">
+    {dict.form.submit}
+  </button>
+</form>
+
+<script is:inline define:vars={{
+  web3formsAccessKey,
+  lang,
+  i18n: {
+    submitting: dict.form.submitting,
+    submit: dict.form.submit,
+    successTitle: dict.form.successTitle,
+    successBody: dict.form.successBody,
+    errorTitle: dict.form.errorTitle,
+    errorBody: t(dict.form.errorBody, { phone: siteConfig.phoneDisplay }),
+    errorRequired: dict.form.errorRequired,
+    errorEmail: dict.form.errorEmail,
+    errorPhone: dict.form.errorPhone,
+  },
+  proLabels: professionalContext ? {
+    clientType: pro.clientType.label,
+    clientTypeOptions: Object.fromEntries(pro.clientType.options.map((o) => [o.value, o.label])),
+    organisation: pro.organisation.label,
+    paymentInterest: pro.paymentInterest.label,
+    paymentInterestOptions: Object.fromEntries(pro.paymentInterest.options.map((o) => [o.value, o.label])),
+  } : null,
+}}>
+  function trackAnalytics(eventName, parameters = {}) {
+    window.tyhjennysAnalytics?.track(eventName, {
+      form_id: 'quote-form',
+      language: lang,
+      page_path: window.location.pathname,
+      source_component: 'footer-contact-form',
+      ...parameters,
+    });
+  }
+  const form = document.getElementById('quote-form');
+  const statusEl = document.getElementById('form-status');
+  const submitBtn = document.getElementById('quote-form-submit');
+
+  form.addEventListener('input', () => {
+    trackAnalytics('form_start');
+  }, { once: true });
+
+  // Extended-payment-term interest: only show the "agreed case-by-case, in
+  // writing" clarifying note (brief section 13) once the visitor actually
+  // signals interest — not a permanent fixture of the field.
+  const paymentInterestSelect = document.querySelector('[data-payment-interest]');
+  const paymentInterestNote = document.querySelector('[data-payment-interest-note]');
+  if (paymentInterestSelect && paymentInterestNote) {
+    paymentInterestSelect.addEventListener('change', () => {
+      paymentInterestNote.hidden = paymentInterestSelect.value === 'no' || !paymentInterestSelect.value;
+    });
+  }
+
+  // "Miten voimme auttaa?" segmented toggle (professional page only):
+  // a convenience that pre-fills client_type and reveals the organisation
+  // field for the law-firm/repeat-business path, rather than showing every
+  // field to every visitor regardless of which describes them.
+  const intentButtons = document.querySelectorAll('[data-intent]');
+  const clientTypeSelect = document.getElementById('client_type');
+  const firmField = document.querySelector('[data-firm-field]');
+  intentButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      intentButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      const intent = btn.getAttribute('data-intent');
+      if (firmField) firmField.hidden = intent !== 'firm';
+      if (clientTypeSelect) {
+        if (intent === 'firm') clientTypeSelect.value = 'law-firm';
+        else if (clientTypeSelect.value === 'law-firm') clientTypeSelect.value = '';
+      }
+    });
+  });
+
+  function clearErrors() {
+    form.querySelectorAll('.field-error').forEach((el) => {
+      el.hidden = true;
+      el.textContent = '';
+    });
+    form.querySelectorAll('.field').forEach((el) => el.classList.remove('has-error'));
+  }
+
+  function showFieldError(name, message) {
+    const el = form.querySelector(`[data-error-for="${name}"]`);
+    if (el) {
+      el.hidden = false;
+      el.textContent = message;
+      el.closest('.field')?.classList.add('has-error');
+    }
+  }
+
+  function validate(data) {
+    const errors = {};
+    if (!data.name || data.name.trim().length < 2) errors.name = i18n.errorRequired;
+    if (!data.phone || data.phone.trim().length < 5) errors.phone = i18n.errorPhone;
+    if (!data.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) errors.email = i18n.errorEmail;
+    if (!data.city) errors.city = i18n.errorRequired;
+    if (!data.service_type) errors.service_type = i18n.errorRequired;
+    return errors;
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    clearErrors();
+
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData.entries());
+
+    // Exclude honeypot field before validation
+    delete data.website;
+
+    // Validate required fields
+    const errors = validate(data);
+    if (Object.keys(errors).length > 0) {
+      Object.entries(errors).forEach(([field, message]) => showFieldError(field, message));
+      trackAnalytics('form_error', {
+        error_type: 'validation',
+        error_count: Object.keys(errors).length,
+      });
+      return; // Don't submit if validation fails
+    }
+
+    // Professional fields (client_type/organisation/payment_interest) are
+    // folded into the existing free-text `message` field so this context
+    // reaches the business via the Web3Forms notification email.
+    if (proLabels) {
+      const lines = [];
+      if (data.client_type) lines.push(proLabels.clientType + ': ' + (proLabels.clientTypeOptions[data.client_type] || data.client_type));
+      if (data.organisation) lines.push(proLabels.organisation + ': ' + data.organisation);
+      if (data.payment_interest && data.payment_interest !== 'no') {
+        lines.push(proLabels.paymentInterest + ': ' + (proLabels.paymentInterestOptions[data.payment_interest] || data.payment_interest));
+      }
+      if (lines.length > 0) {
+        data.message = lines.join(' | ') + (data.message ? '\n\n' + data.message : '');
+      }
+      // Remove professional fields from form since they're now in message
+      document.getElementById('client_type').value = '';
+      document.getElementById('organisation').value = '';
+      document.getElementById('payment_interest').value = 'no';
+    }
+
+    // Show submitting state
+    submitBtn.disabled = true;
+    submitBtn.textContent = i18n.submitting;
+    statusEl.className = '';
+    statusEl.textContent = '';
+
+    // Prepare data for Web3Forms fetch submission
+    const web3formsData = {
+      access_key: web3formsAccessKey,
+      subject: `Uusi tarjouspyyntö – ${data.city}`,
+      from_name: 'Kotityhjaksi.fi',
+      replyto: data.email,
+      ...data,
+    };
+
+    // Submit to Web3Forms via fetch
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+      },
+      body: JSON.stringify(web3formsData),
+    })
+    .then(res => res.json())
+    .then(result => {
+      if (result.success) {
+        // Success: track lead and hide form
+        trackAnalytics('generate_lead', {
+          service_type: data.service_type || 'general',
+        });
+        statusEl.className = 'form-status form-status--success';
+        statusEl.innerHTML = `<strong>${i18n.successTitle}</strong> ${i18n.successBody}`;
+        form.hidden = true;
+      } else {
+        throw new Error(result.message || 'Submission failed');
+      }
+    })
+    .catch(() => {
+      // Error: show error message and keep form visible
+      trackAnalytics('form_error', { error_type: 'submission' });
+      statusEl.className = 'form-status form-status--error';
+      statusEl.innerHTML = `<strong>${i18n.errorTitle}</strong> ${i18n.errorBody}`;
+      submitBtn.disabled = false;
+      submitBtn.textContent = i18n.submit;
+    });
+  });
+</script>
+
+<style>
+  #quote-form-heading {
+    font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem);
+    color: var(--color-heading);
+    margin-bottom: 0.5rem;
+  }
+  .footer-form-subtitle {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-3);
+  }
+
+  /* Same paired-field layout that already worked well for the old
+     standalone form: two fields per row on wider screens instead of one
+     long stack, so the form reads as compact without cramming individual
+     fields. */
+  .field-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-1) var(--space-3);
+  }
+  @media (min-width: 560px) {
+    .field-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  #quote-form .field label {
+    color: var(--color-heading);
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+  /* A flatter, more minimal field than the site's default (which uses a
+     visible 2px border everywhere else) — a soft fill with no border reads
+     calmer sitting directly on a dark, textured background than a hard
+     black-bordered box would. */
+  #quote-form input,
+  #quote-form select,
+  #quote-form textarea {
+    background: var(--color-surface-raised);
+    border: 1.5px solid var(--color-border);
+    border-radius: 10px;
+  }
+  .field-payment-interest {
+    position: relative;
+  }
+
+  .pro-intent-field {
+    margin-bottom: var(--space-3);
+  }
+  .pro-segmented {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .pro-segment {
+    min-height: var(--tap-min);
+    padding: 0.6rem 1.1rem;
+    border-radius: var(--radius);
+    border: 1.5px solid var(--color-border);
+    background: #fff;
+    color: var(--color-heading);
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: var(--font-size-small);
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+  .pro-segment[aria-pressed='true'] {
+    background: var(--color-primary);
+    color: #fff;
+    border-color: var(--color-primary);
+  }
+  .pro-segment:hover,
+  .pro-segment:focus-visible {
+    border-color: var(--color-primary);
+  }
+
+  /* `.field { display: flex }` (global.css) otherwise beats the browser's
+     default `[hidden] { display: none }` UA rule, since author styles
+     always win over UA styles regardless of selector specificity — found
+     as a real bug: the organisation field stayed visible despite the
+     `hidden` attribute being set. */
+  .field[hidden] {
+    display: none;
+  }
+
+  .pro-form-rule {
+    height: 1px;
+    background: var(--color-border);
+    margin: var(--space-2) 0 var(--space-3);
+  }
+  .payment-interest-note {
+    margin: 0.4rem 0 0;
+    font-size: var(--font-size-small);
+    color: var(--color-text-muted);
+  }
+  #quote-form input:focus,
+  #quote-form select:focus,
+  #quote-form textarea:focus {
+    background: #fff;
+  }
+  #quote-form textarea {
+    min-height: 6rem;
+  }
+  .footer-form-privacy {
+    color: var(--color-text-muted);
+    font-size: 1rem;
+    margin: var(--space-2) 0 var(--space-3);
+  }
+  .footer-form-privacy a {
+    color: var(--color-primary-dark);
+    text-decoration: underline;
+  }
+  /* Sized to its content, not a shouty full-width bar — a smaller,
+     confident button reads more like a considered final step than a
+     loud call-to-action competing with the rest of the page. */
+  .footer-form-submit {
+    width: 100%;
+    min-height: 56px;
+  }
+  #form-status:empty {
+    display: none;
+  }
+</style>

@@ -1,0 +1,220 @@
+---
+import WhatsAppButton from '../WhatsAppButton.astro';
+// /{city}/{service} combination page — the top 4 highest-intent services
+// (see src/data/services.js's priorityServiceKeys) × all 11 cities.
+// Content is composed in src/lib/cityServiceContent.js from real city data
+// (src/data/cities.js) and each service's own already-real intro/included/
+// pricingNote/faq (src/data/services.js) — not a copy-paste template with
+// the city name swapped in. Reuses the city's own landmark hero photo (see
+// src/data/cityPhotoCredits.js) so the page still feels like "this city",
+// not a generic service page.
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProcessSteps from '../ProcessSteps.astro';
+import Testimonials from '../Testimonials.astro';
+import FaqList from '../FaqList.astro';
+import RelatedArticles from '../RelatedArticles.astro';
+import Breadcrumb from '../Breadcrumb.astro';
+import QuickNav from '../QuickNav.astro';
+import Icon from '../Icon.astro';
+import RemoteServiceNote from '../RemoteServiceNote.astro';
+import { composeCityServiceContent } from '../../lib/cityServiceContent.js';
+import { cityServiceAlternates } from '../../lib/alternates.js';
+import { siteConfig } from '../../data/siteConfig.js';
+import { useTranslations, t, localePath } from '../../i18n/index.js';
+import { cityImages } from '../../assets/images/index.js';
+import { cityPhotoCredits } from '../../data/cityPhotoCredits.js';
+import { pageSlugs } from '../../data/pageSlugs.js';
+
+interface Props {
+  lang: 'fi' | 'sv' | 'en';
+  city: any;
+  service: any;
+}
+
+const { lang, city, service } = Astro.props;
+const dict = useTranslations(lang);
+const content = composeCityServiceContent(lang, city, service);
+const alternates = cityServiceAlternates(city, service);
+const photoCredit = cityPhotoCredits[city.key];
+const relatedArticles = await getCollection(
+  'blog',
+  (entry) => entry.data.language === lang && entry.data.relatedService === service.slug
+);
+
+const cityHref = localePath(lang, `/${city.slug[lang]}`);
+const serviceHref = localePath(lang, `/${service.slug}`);
+
+const breadcrumbItems = [
+  { label: dict.nav.home, href: localePath(lang, '/') },
+  { label: content.cityName, href: cityHref },
+  { label: service[lang].title },
+];
+
+const quickNavItems = [
+  { href: '#included-heading', label: content.includedTitle },
+  { href: '#process-heading', label: dict.process.title },
+  { href: '#faq-heading', label: dict.common.readFaq },
+  { href: '#quote-form-heading', label: dict.form.title },
+];
+---
+
+<BaseLayout
+  lang={lang}
+  title={content.metaTitle}
+  description={content.metaDescription}
+  alternates={alternates}
+  cityName={content.cityName}
+  localArea={{ city: content.cityName, region: city.region[lang], nearby: city.nearby, serviceName: content.h1 }}
+  faq={content.faq}
+  formTitle={content.formTitle}
+  preselectedCity={city.key}
+  preselectedService={service.key}
+>
+  <div class="container">
+    <Breadcrumb items={breadcrumbItems} />
+  </div>
+
+  <section class="hero hero-photo-section rule-top rule-bottom">
+    <Image
+      src={cityImages[city.key]}
+      alt={photoCredit.landmarkName[lang]}
+      width={1600}
+      height={900}
+      loading="eager"
+      fetchpriority="high"
+      class="hero-bg-photo"
+    />
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="hero-panel">
+      <div class="hero-panel-inner">
+        <div class="hero-panel-content">
+          <p class="hero-eyebrow">{dict.hero.promise}</p>
+          <h1>{content.h1}</h1>
+          <p class="hero-subtitle">{content.introLead}</p>
+          <div class="hero-ctas">
+            <a href="#tarjous" class="btn btn-invert">{dict.hero.ctaQuote}</a>
+            <WhatsAppButton lang={lang} />
+            <a href={siteConfig.phoneHref} class="btn btn-call">
+              {t(dict.hero.ctaCall, { phone: siteConfig.phoneDisplay })}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    {photoCredit.license.name !== 'CC0' && (
+      <p class="hero-photo-credit">
+        {photoCredit.landmarkName[lang]}: <a href={photoCredit.sourceUrl}>{photoCredit.author}</a>,
+        <a href={photoCredit.license.url}> {photoCredit.license.name}</a>
+      </p>
+    )}
+  </section>
+
+  <QuickNav items={quickNavItems} />
+
+  <section class="section" aria-labelledby="included-heading">
+    <div class="container">
+      <h2 id="included-heading">{content.includedTitle}</h2>
+      <p class="service-intro">{content.introBody}</p>
+      <ul class="grid grid-2 included-list">
+        {content.included.map((item) => (
+          <li class="included-item">
+            <Icon name="check" class="included-icon" />
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {service.key === 'estate-clearing' && <RemoteServiceNote lang={lang} />}
+
+  <ProcessSteps lang={lang} />
+
+  <section class="section section--soft" aria-labelledby="areas-heading">
+    <div class="container">
+      <h2 id="areas-heading">{content.areasTitle}</h2>
+      <p>{content.areasBody}</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="pricing-heading">
+    <div class="container">
+      <h2 id="pricing-heading">{content.pricingTitle}</h2>
+      <p class="pricing-note">{content.pricingNote}</p>
+    </div>
+  </section>
+
+  <Testimonials
+    lang={lang}
+    cityContextTitle={content.testimonialsTitle}
+    cityName={content.cityName}
+  />
+  <FaqList title={content.faqTitle} items={content.faq} />
+  <RelatedArticles lang={lang} posts={relatedArticles} />
+
+  <section class="section">
+    <div class="container">
+      <p class="cross-links">
+        <a href={cityHref}>{content.cityLinkLabel}</a>
+        <span aria-hidden="true">·</span>
+        <a href={serviceHref}>{content.serviceLinkLabel}</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .service-intro {
+    max-width: 42rem;
+    margin-bottom: var(--space-3);
+  }
+  .included-list {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-2) 0 0;
+  }
+  .included-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding-top: var(--space-2);
+    border-top: 2px solid var(--color-border);
+  }
+  .included-icon {
+    width: 1.2rem;
+    height: 1.2rem;
+    stroke-width: 2.5;
+    color: var(--color-primary);
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+  }
+  .pricing-note {
+    max-width: 42rem;
+  }
+  .hero-photo-credit {
+    position: relative;
+    z-index: 2;
+    margin: 0;
+    padding: 0 var(--container-inset, 1rem) var(--space-2);
+    font-size: 0.7rem;
+    line-height: 1.4;
+    color: var(--color-text-muted);
+    text-align: right;
+  }
+  .hero-photo-credit a {
+    color: var(--color-text-muted);
+    text-decoration: underline;
+  }
+  .hero-photo-credit a:hover,
+  .hero-photo-credit a:focus-visible {
+    color: var(--color-primary-dark);
+  }
+  .cross-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    font-weight: 600;
+  }
+</style>

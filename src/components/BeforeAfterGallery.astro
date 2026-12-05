@@ -1,0 +1,80 @@
+---
+// Illustrative placeholder photography (free-license stock, not staged as a
+// specific real job) — swap for real before/after photos of actual
+// Kotityhjäksi work once available, see docs/BUILD_CHECKLIST.md.
+import { Image } from 'astro:assets';
+import { useTranslations } from '../i18n/index.js';
+import { images } from '../assets/images/index.js';
+
+interface Props {
+  lang: 'fi' | 'sv' | 'en';
+  title?: string;
+}
+const { lang, title } = Astro.props;
+const dict = useTranslations(lang);
+
+const labels = {
+  fi: { before: 'Ennen', after: 'Jälkeen', heading: 'Ennen ja jälkeen' },
+  sv: { before: 'Före', after: 'Efter', heading: 'Före och efter' },
+  en: { before: 'Before', after: 'After', heading: 'Before and after' },
+};
+const l = labels[lang];
+
+const pairs = [
+  { before: images.declutterBoxes, after: images.cleanEmptyRoom },
+  { before: images.heroBoxes, after: images.cleaningService },
+];
+---
+
+<section class="section" aria-labelledby="gallery-heading">
+  <div class="container">
+    <h2 id="gallery-heading">{title ?? l.heading}</h2>
+    <div class="grid grid-2 gallery-grid">
+      {pairs.map((pair) => (
+        <div class="gallery-pair">
+          <div class="gallery-photo-wrap">
+            <Image src={pair.before} alt="" width={400} height={300} class="gallery-photo" />
+            <span class="gallery-badge">{l.before}</span>
+          </div>
+          <div class="gallery-photo-wrap">
+            <Image src={pair.after} alt="" width={400} height={300} class="gallery-photo" />
+            <span class="gallery-badge gallery-badge--after">{l.after}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .gallery-grid { margin-top: var(--space-3); }
+  .gallery-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-1);
+  }
+  .gallery-photo-wrap {
+    position: relative;
+  }
+  .gallery-photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius);
+    display: block;
+  }
+  .gallery-badge {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: rgba(26, 26, 26, 0.85);
+    color: #fff;
+    font-weight: 700;
+    font-size: var(--font-size-small);
+    padding: 0.35rem 0.85rem;
+  }
+  .gallery-badge--after {
+    background: var(--color-primary);
+  }
+</style>

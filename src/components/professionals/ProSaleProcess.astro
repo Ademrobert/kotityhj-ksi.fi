@@ -1,0 +1,61 @@
+---
+// The detailed 8-step "fast to sale" scenario — a compact vertical
+// timeline, styled distinctly smaller/quieter than ProProcessOverview above
+// so the two process sections don't read as duplicates of each other.
+interface Props { title: string; steps: string[] }
+const { title, steps } = Astro.props;
+---
+
+<section class="section section--soft" aria-labelledby="sale-process-heading">
+  <div class="container">
+    <h2 id="sale-process-heading">{title}</h2>
+    <ol class="pro-timeline">
+      {steps.map((step, i) => (
+        <li class="pro-timeline-step">
+          <span class="pro-timeline-num">{i + 1}</span>
+          <span class="pro-timeline-text">{step}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .pro-timeline {
+    list-style: none;
+    margin: var(--space-3) 0 0;
+    padding: 0;
+    max-width: 38rem;
+  }
+  .pro-timeline-step {
+    display: flex;
+    gap: var(--space-2);
+    padding-block: 0.55rem;
+    border-left: 2px solid var(--color-border);
+    padding-left: var(--space-2);
+    margin-left: 0.75rem;
+    position: relative;
+  }
+  .pro-timeline-step:last-child {
+    border-left-color: transparent;
+  }
+  .pro-timeline-num {
+    position: absolute;
+    left: -0.95rem;
+    top: 0.55rem;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    background: var(--color-primary-dark);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .pro-timeline-text {
+    padding-top: 0.15rem;
+  }
+</style>

@@ -1,0 +1,152 @@
+---
+// "Palvelemmeko alueellasi?" postcode checker — brief section 21. Runs
+// entirely client-side against the real postcode ranges in
+// src/data/cities.js (cross-checked against postinumero.org before use,
+// see that file's own comment) — no network request, no geolocation, and
+// nothing is stored (the value only ever lives in the input field itself,
+// gone on reload). An unrecognized postcode gets the honest fallback
+// ("we'll check availability for you") rather than a guess either way.
+import { cities } from '../data/cities.js';
+import { useTranslations, localePath } from '../i18n/index.js';
+import { siteConfig } from '../data/siteConfig.js';
+
+interface Props { lang: 'fi' | 'sv' | 'en' }
+const { lang } = Astro.props;
+const dict = useTranslations(lang);
+
+const copy = {
+  fi: {
+    title: 'Palvelemmeko alueellasi?',
+    label: 'Postinumero',
+    placeholder: 'esim. 33100',
+    button: 'Tarkista',
+    invalid: 'Anna kelvollinen 5-numeroinen postinumero.',
+    matchPrefix: '✓ Kyllä, palvelemme ',
+    matchLinkPrefix: 'Katso ',
+    matchLinkSuffix: ' palvelut →',
+    noMatch: 'Emme voineet tunnistaa aluetta suoraan tästä postinumerosta. Ota yhteyttä, niin tarkistamme saatavuuden alueellesi.',
+  },
+  sv: {
+    title: 'Betjänar vi ditt område?',
+    label: 'Postnummer',
+    placeholder: 't.ex. 33100',
+    button: 'Kontrollera',
+    invalid: 'Ange ett giltigt 5-siffrigt postnummer.',
+    matchPrefix: '✓ Ja, vi betjänar ',
+    matchLinkPrefix: 'Se tjänster i ',
+    matchLinkSuffix: ' →',
+    noMatch: 'Vi kunde inte identifiera området direkt utifrån det här postnumret. Kontakta oss så kontrollerar vi tillgängligheten för ditt område.',
+  },
+  en: {
+    title: 'Do we serve your area?',
+    label: 'Postal code',
+    placeholder: 'e.g. 33100',
+    button: 'Check',
+    invalid: 'Enter a valid 5-digit postal code.',
+    matchPrefix: '✓ Yes, we serve ',
+    matchLinkPrefix: 'See services in ',
+    matchLinkSuffix: ' →',
+    noMatch: 'We couldn’t identify the area directly from this postal code. Contact us and we’ll check availability for your area.',
+  },
+}[lang];
+
+const contactHref = { fi: siteConfig.phoneHref, sv: siteConfig.phoneHref, en: siteConfig.phoneHref }[lang];
+const cityData = cities.map((c) => ({
+  key: c.key,
+  name: c.name[lang],
+  genitive: lang === 'fi' ? c.fi_genitive : c.name[lang],
+  min: c.postcodeRange[0],
+  max: c.postcodeRange[1],
+  href: localePath(lang, `/${c.slug[lang]}`),
+}));
+---
+
+<div class="card postcode-checker">
+  <h2 class="postcode-title">{copy.title}</h2>
+  <form class="postcode-form" data-postcode-form novalidate>
+    <div class="field postcode-field">
+      <label for="postcode-input">{copy.label}</label>
+      <input
+        type="text"
+        id="postcode-input"
+        name="postcode"
+        inputmode="numeric"
+        pattern="[0-9]{5}"
+        maxlength="5"
+        placeholder={copy.placeholder}
+        autocomplete="off"
+        data-postcode-input
+      />
+    </div>
+    <button type="submit" class="btn btn-primary">{copy.button}</button>
+  </form>
+  <p class="postcode-result" data-postcode-result role="status" aria-live="polite" hidden></p>
+</div>
+
+<script define:vars={{ cityData, copy, contactHref }}>
+  (function () {
+    const form = document.querySelector('[data-postcode-form]');
+    if (!form || form.dataset.bound) return;
+    form.dataset.bound = 'true';
+
+    const input = form.querySelector('[data-postcode-input]');
+    const result = document.querySelector('[data-postcode-result]');
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      const raw = (input.value || '').trim();
+
+      if (!/^[0-9]{5}$/.test(raw)) {
+        result.hidden = false;
+        result.className = 'postcode-result postcode-result--invalid';
+        result.textContent = copy.invalid;
+        return;
+      }
+
+      const code = parseInt(raw, 10);
+      const match = cityData.find((c) => code >= c.min && code <= c.max);
+
+      result.hidden = false;
+      if (match) {
+        result.className = 'postcode-result postcode-result--match';
+        result.innerHTML =
+          copy.matchPrefix + match.genitive + '. <a href="' + match.href + '">' +
+          copy.matchLinkPrefix + match.genitive + copy.matchLinkSuffix + '</a>';
+      } else {
+        result.className = 'postcode-result postcode-result--nomatch';
+        result.innerHTML = copy.noMatch + ' <a href="' + contactHref + '">' + contactHref.replace('tel:', '') + '</a>';
+      }
+    });
+  })();
+</script>
+
+<style>
+  .postcode-checker {
+    max-width: 26rem;
+  }
+  .postcode-title {
+    font-size: 1.2rem;
+    margin-bottom: var(--space-2);
+  }
+  .postcode-form {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--space-2);
+  }
+  .postcode-field {
+    flex: 1;
+    margin: 0;
+  }
+  .postcode-result {
+    margin: var(--space-2) 0 0;
+    font-weight: 600;
+  }
+  .postcode-result--match {
+    color: var(--color-primary-dark);
+  }
+  .postcode-result--nomatch,
+  .postcode-result--invalid {
+    color: var(--color-text-muted);
+    font-weight: 400;
+  }
+</style>

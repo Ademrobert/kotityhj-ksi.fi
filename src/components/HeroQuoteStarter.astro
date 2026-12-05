@@ -1,0 +1,171 @@
+---
+// Embedded hero mini-form, adapted from Litta's boxed hero quote-starter
+// (see docs/UX_LITTA_TEARDOWN.md, pattern #1). Unlike Litta's version this
+// does NOT produce an instant price — it scrolls to and pre-fills the real
+// quote form below, because Kotityhjäksi's actual model is a human-reviewed
+// 24h written quote, not instant online booking.
+import { useTranslations } from '../i18n/index.js';
+import { cities } from '../data/cities.js';
+
+interface Props {
+  lang: 'fi' | 'sv' | 'en';
+  /** True when placed in its own section (not floating inside a narrow
+   *  hero-panel column) — centers and widens the card slightly. */
+  standalone?: boolean;
+  /** Unique per rendered instance. Hero.astro renders this component twice
+   *  on one page — a desktop-width version beside the headline and a
+   *  mobile/tablet fallback below the hero, toggled by CSS `display: none`
+   *  rather than JS, so exactly one is ever visible — and duplicate `id`s
+   *  between the two copies would break both `<label for>` association and
+   *  `getElementById` lookups (which only ever find the first match). */
+  formId?: string;
+}
+const { lang, standalone = false, formId = 'default' } = Astro.props;
+const dict = useTranslations(lang);
+const cityFieldId = `starter-city-${formId}`;
+const timelineName = `starter-timeline-${formId}`;
+---
+
+<div class:list={['hero-starter', 'card', { standalone }]} data-hero-starter>
+  <h2 class="hero-starter-title">{dict.heroStarter.title}</h2>
+
+  <div class="field">
+    <label for={cityFieldId}>{dict.heroStarter.city}</label>
+    <select id={cityFieldId} data-starter-city>
+      <option value="" selected>{dict.heroStarter.cityPlaceholder}</option>
+      {cities.map((city) => (
+        <option value={city.name[lang]}>{city.name[lang]}</option>
+      ))}
+    </select>
+  </div>
+
+  <fieldset class="timeline-fieldset">
+    <legend>{dict.heroStarter.timeline}</legend>
+    <div class="timeline-pills">
+      {Object.entries(dict.heroStarter.timelineOptions).map(([key, label]) => (
+        <label class="timeline-pill">
+          <input type="radio" name={timelineName} value={key} data-starter-timeline />
+          <span>{label}</span>
+        </label>
+      ))}
+    </div>
+  </fieldset>
+
+  <button type="button" class="btn btn-primary hero-starter-cta" data-hero-starter-submit>
+    {dict.heroStarter.cta}
+  </button>
+</div>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll('[data-hero-starter-submit]').forEach(function (submitBtn) {
+      // Idempotent: this inline script tag is duplicated verbatim once per
+      // component instance (is:inline scripts aren't bundled/deduped by
+      // Astro), so without this guard a page with two instances would bind
+      // the click handler twice and double-fire it.
+      if (submitBtn.dataset.starterBound) return;
+      submitBtn.dataset.starterBound = 'true';
+
+      submitBtn.addEventListener('click', function () {
+        const card = submitBtn.closest('[data-hero-starter]');
+        if (!card) return;
+        const cityInput = card.querySelector('[data-starter-city]');
+        const city = cityInput ? cityInput.value : '';
+        const timelineInput = card.querySelector('[data-starter-timeline]:checked');
+        const timeline = timelineInput ? timelineInput.value : '';
+
+        const formCity = document.getElementById('city');
+        if (formCity && city) {
+          formCity.value = city;
+        }
+        const formTimeline = document.getElementById('timeline');
+        if (formTimeline && timeline) {
+          formTimeline.value = timeline;
+        }
+
+        const formSection = document.getElementById('tarjous');
+        if (formSection) {
+          formSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          const nameField = document.getElementById('name');
+          if (nameField) {
+            window.setTimeout(function () {
+              nameField.focus();
+            }, 400);
+          }
+        }
+      });
+    });
+  })();
+</script>
+
+<style>
+  .hero-starter {
+    max-width: 28rem;
+    margin-top: var(--space-3);
+    /* Reset text color explicitly: this card can sit inside a dark
+       .hero-panel (see Hero.astro), whose `color: #fff` would otherwise
+       inherit straight through into this light card and make every label
+       invisible — found during visual QA, not assumed. */
+    color: var(--color-text);
+  }
+  .hero-starter.standalone {
+    /* Left-aligned (not centered) so its left edge lines up with the H1
+       directly above it in the hero — see Hero.astro for the matching
+       --container-inset fix. A centered card here previously sat ~628px
+       away from the hero's text on a wide screen (measured directly). */
+    max-width: 32rem;
+    margin: 0;
+  }
+  .hero-starter-title {
+    font-size: 1.25rem;
+    margin-bottom: var(--space-2);
+    color: var(--color-text);
+  }
+  .timeline-fieldset {
+    border: none;
+    padding: 0;
+    margin: 0 0 var(--space-2);
+  }
+  .timeline-fieldset legend {
+    font-weight: 700;
+    font-size: var(--font-size-body);
+    padding: 0;
+    margin-bottom: 0.4rem;
+  }
+  .timeline-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .timeline-pill {
+    position: relative;
+  }
+  .timeline-pill input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+  .timeline-pill span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0.5rem 1rem;
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-input);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .timeline-pill input:checked + span {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #fff;
+  }
+  .timeline-pill input:focus-visible + span {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  .hero-starter-cta {
+    width: 100%;
+  }
+</style>

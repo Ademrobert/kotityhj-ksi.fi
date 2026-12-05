@@ -1,0 +1,42 @@
+---
+// Editorial statement, not two boxed cards — the previous "heading + 2
+// card paragraphs" read as exactly the flat card-grid rhythm the visual
+// redesign brief asks to move away from. Both paragraphs (unchanged copy)
+// now sit side by side as plain flowing text under one large heading.
+import { useTranslations } from '../i18n/index.js';
+
+interface Props { lang: 'fi' | 'sv' | 'en' }
+const { lang } = Astro.props;
+const dict = useTranslations(lang);
+---
+
+<section class="section section--soft" aria-labelledby="empathy-heading">
+  <div class="container">
+    <h2 id="empathy-heading" class="empathy-heading">{dict.empathy.title}</h2>
+    <div class="empathy-body">
+      <p>{dict.empathy.bodyFamily}</p>
+      <p>{dict.empathy.bodyProfessional}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .empathy-heading {
+    max-width: 30rem;
+  }
+  .empathy-body {
+    display: grid;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+  }
+  @media (min-width: 720px) {
+    .empathy-body {
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-4);
+    }
+  }
+  .empathy-body p {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+</style>

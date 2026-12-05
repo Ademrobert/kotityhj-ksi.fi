@@ -1,0 +1,130 @@
+---
+// FAQ accordion without card boxes.
+// Each item is a divider-separated <details> element. No shadow, no lift,
+// no background box — the question text and the expand icon carry the UI.
+interface Props {
+  title: string;
+  items: { q: string; a: string }[];
+  eyebrow?: string;
+  intro?: string;
+}
+const { title, items, eyebrow, intro } = Astro.props;
+---
+
+<section class="section" aria-labelledby="faq-heading">
+  <div class="container">
+    <div class="section-head">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h2 id="faq-heading">{title}</h2>
+      {intro && <p>{intro}</p>}
+    </div>
+    <div class="faq-list">
+      {items.map((item) => (
+        <details class="faq-item">
+          <summary>
+            <span>{item.q}</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+  }
+  @media (min-width: 768px) {
+    .faq-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 var(--space-3);
+    }
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--space-2) 0.25rem;
+  }
+  .faq-item[open] summary {
+    color: var(--color-primary-dark);
+  }
+  @media (min-width: 768px) {
+    .faq-item {
+      break-inside: avoid;
+    }
+  }
+  .faq-item:first-child {
+    border-top: 1px solid var(--color-border);
+  }
+  @media (min-width: 768px) {
+    .faq-item:nth-child(2) {
+      border-top: 1px solid var(--color-border);
+    }
+  }
+
+  .faq-item summary {
+    list-style: none;
+    font-weight: 700;
+    font-size: 1.15rem;
+    cursor: pointer;
+    min-height: var(--tap-min);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-1);
+  }
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-item summary:hover,
+  .faq-item summary:focus-visible {
+    color: var(--color-primary-dark);
+    outline: none;
+  }
+  .faq-item summary:focus-visible .faq-icon {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  .faq-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    flex-shrink: 0;
+    position: relative;
+    border-radius: 50%;
+    background: var(--color-primary-light);
+    color: var(--color-primary-dark);
+  }
+  .faq-icon::before,
+  .faq-icon::after {
+    content: '';
+    position: absolute;
+    background: currentColor;
+    transition: transform 0.15s ease;
+  }
+  .faq-icon::before {
+    width: 1rem;
+    height: 2px;
+  }
+  .faq-icon::after {
+    width: 2px;
+    height: 1rem;
+  }
+  .faq-item[open] .faq-icon::after {
+    transform: scaleY(0);
+  }
+
+  .faq-item p {
+    margin-top: var(--space-1);
+    margin-bottom: 0;
+    color: var(--color-text-muted);
+    max-width: 48rem;
+  }
+</style>

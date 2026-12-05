@@ -1,0 +1,7 @@
+---
+import { getCollection } from 'astro:content';
+import BlogIndexPage from '../../../components/pages/BlogIndexPage.astro';
+
+const posts = await getCollection('blog', (entry) => entry.data.language === 'en');
+---
+<BlogIndexPage lang="en" posts={posts} />

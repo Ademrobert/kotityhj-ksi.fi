@@ -1,0 +1,131 @@
+---
+// A single flat three-option row — one instance now, the last item in
+// Header.astro's shared nav list (so it sits at the right end of the
+// desktop row and as the last row of the mobile full-screen menu, both
+// right after "Ota yhteyttä"/Contact). Flags are language flags, not
+// country flags — sv is Finland-Swedish, not Sweden, but 🇸🇪 is the
+// conventional glyph web language-switchers use for the Swedish language
+// regardless of country (there's no separate "Swedish language" emoji).
+// Flags only, no FI/SV/EN code text, per direct request — small enough to
+// sit naturally in the nav row instead of reading as a separate boxed
+// widget. Inline SVGs, not flag emoji: regional-indicator emoji render as
+// literal two-letter text ("FI"/"SE"/"GB") rather than an actual flag glyph
+// on this exact environment (confirmed directly, not assumed) — a real,
+// previously-found issue in this codebase (see WhyUs.astro's 🇫🇮 fix), and
+// the whole point here was "just flag icons", so a platform-dependent
+// emoji fallback that silently turns back into text isn't good enough.
+// Small hand-drawn Nordic-cross/Union-flag shapes, not photographic —
+// simplified is normal and expected at this size (~20px).
+interface Props {
+  lang: 'fi' | 'sv' | 'en';
+  alternates: { fi: string; sv: string; en: string };
+}
+
+const { lang, alternates } = Astro.props;
+
+const flagSvgs = {
+  fi: `<svg viewBox="0 0 20 15" width="20" height="15" role="img" aria-hidden="true"><rect width="20" height="15" fill="#fff"/><rect x="6" width="3" height="15" fill="#002F6C"/><rect y="6" width="20" height="3" fill="#002F6C"/></svg>`,
+  sv: `<svg viewBox="0 0 20 15" width="20" height="15" role="img" aria-hidden="true"><rect width="20" height="15" fill="#006AA7"/><rect x="6" width="3" height="15" fill="#FECC02"/><rect y="6" width="20" height="3" fill="#FECC02"/></svg>`,
+  en: `<svg viewBox="0 0 20 15" width="20" height="15" role="img" aria-hidden="true"><rect width="20" height="15" fill="#00247D"/><path d="M0,0 L20,15 M20,0 L0,15" stroke="#fff" stroke-width="3"/><path d="M0,0 L20,15 M20,0 L0,15" stroke="#CF142B" stroke-width="1.2"/><path d="M10,0 V15 M0,7.5 H20" stroke="#fff" stroke-width="5"/><path d="M10,0 V15 M0,7.5 H20" stroke="#CF142B" stroke-width="3"/></svg>`,
+};
+
+const options = [
+  { code: 'fi', label: 'FI', name: 'Suomi' },
+  { code: 'sv', label: 'SV', name: 'Svenska' },
+  { code: 'en', label: 'EN', name: 'English' },
+];
+---
+
+<nav class="lang-switcher" aria-label="Kieli / Språk / Language">
+  <ul class="lang-switcher-flat">
+    {options.map((opt) => (
+      <li>
+        <a
+          href={alternates[opt.code]}
+          class:list={['lang-link', { 'is-active': lang === opt.code }]}
+          aria-current={lang === opt.code ? 'true' : undefined}
+          lang={opt.code}
+          data-set-lang={opt.code}
+          title={opt.name}
+        >
+          <span class="lang-flag" set:html={flagSvgs[opt.code]} />
+          <span class="visually-hidden">{opt.name}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  /* Flag-only, no code/text — small enough to read as part of the nav row
+     rather than a separate boxed widget. The tap target is still full-size
+     (a::before pseudo-element pads the hit area invisibly) so this doesn't
+     regress the 48px minimum touch target on mobile even though the visible
+     glyph itself is small. */
+  .lang-switcher-flat {
+    display: flex;
+    gap: 0.35rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .lang-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 5px;
+    text-decoration: none;
+    opacity: 0.5;
+    filter: grayscale(40%);
+    transition: var(--transition-lift, opacity 0.15s ease, filter 0.15s ease);
+  }
+
+  .lang-flag {
+    display: block;
+    width: 1.35rem;
+    height: auto;
+    border-radius: 2px;
+    overflow: hidden;
+    line-height: 0;
+  }
+
+  .lang-flag :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .lang-link::before {
+    content: '';
+    position: absolute;
+    inset: -9px;
+  }
+
+  .lang-link:hover,
+  .lang-link:focus-visible {
+    opacity: 0.8;
+    filter: none;
+  }
+
+  .lang-link.is-active {
+    opacity: 1;
+    filter: none;
+    box-shadow: 0 0 0 2px var(--color-primary);
+  }
+</style>
+
+<script>
+  // Remember the visitor's language choice for their next visit.
+  // First-time visitors always land on Finnish (server default) regardless
+  // of this cookie, per the brief's requirement.
+  document.querySelectorAll('[data-set-lang]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const lang = link.getAttribute('data-set-lang');
+      document.cookie = `preferred_lang=${lang}; max-age=31536000; path=/`;
+    });
+  });
+</script>

@@ -1,0 +1,82 @@
+---
+// The 90-day payment term as its own visual moment — a large but tasteful
+// "90" used as an editorial numeral (not a discount badge: no red circle,
+// no percentage sign, no "sale" styling). Wording is untouched from the
+// dictionary — see fi.js/sv.js/en.js `professionals.paymentTerm` for the
+// safety-reviewed phrasing this must not deviate from.
+interface Props {
+  term: { title: string; body: string; body2: string; body3: string; note: string };
+  daysLabel: string;
+  daysUnit: string;
+}
+const { term, daysLabel, daysUnit } = Astro.props;
+---
+
+<section class="section pro-payment" aria-labelledby="payment-term-heading">
+  <div class="container pro-payment-grid">
+    <div class="pro-payment-figure" aria-hidden="true">
+      <span class="pro-payment-number">90</span>
+      <span class="pro-payment-unit">{daysUnit}</span>
+    </div>
+    <div class="pro-payment-copy">
+      <p class="hero-eyebrow">{daysLabel}</p>
+      <h2 id="payment-term-heading">{term.title}</h2>
+      <p>{term.body}</p>
+      <p>{term.body2}</p>
+      <p>{term.body3}</p>
+      <p class="pro-payment-note">{term.note}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pro-payment {
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .pro-payment-grid {
+    display: grid;
+    gap: var(--space-4);
+    align-items: center;
+  }
+  @media (min-width: 780px) {
+    .pro-payment-grid {
+      grid-template-columns: auto 1fr;
+      gap: var(--space-5);
+    }
+  }
+
+  .pro-payment-figure {
+    display: flex;
+    flex-direction: column;
+    line-height: 0.85;
+  }
+  .pro-payment-number {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 6rem;
+    color: var(--color-primary-dark);
+    letter-spacing: -0.02em;
+  }
+  @media (min-width: 780px) {
+    .pro-payment-number { font-size: 8rem; }
+  }
+  .pro-payment-unit {
+    margin-top: 0.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+  }
+
+  .pro-payment-copy p:not(.pro-payment-note) {
+    max-width: 42rem;
+  }
+  .pro-payment-note {
+    font-weight: 600;
+    margin-top: var(--space-2);
+    margin-bottom: 0;
+    max-width: 42rem;
+  }
+</style>

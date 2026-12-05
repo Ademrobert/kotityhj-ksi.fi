@@ -1,0 +1,908 @@
+---
+// Single-row header — logo, nav (links on desktop / hamburger on mobile).
+// The language switcher (flag + code, e.g. 🇫🇮 FI) is the LAST item in the
+// shared nav list (see `.nav-item-lang` below) — on desktop that puts it at
+// the right end of the horizontal row, right after "Ota yhteyttä"; on
+// mobile it's the last row in the full-screen menu's link list, right
+// before the pinned call CTA. One single instance now, not two separate
+// desktop/mobile copies. No phone/CTA buttons in
+// hero's own call/quote buttons (present on home, every service page, and
+// every city page); the mobile sticky call bar and each page's own quote
+// form cover the rest. Previously a two-tier header (a logo/phone/CTA row
+// stacked above a separate nav-links row, modelled on muuttovelhot.fi);
+// collapsed to one row per feedback that stacking them ate too much
+// vertical space, especially on mobile where it pushed real content below
+// the fold before a visitor saw anything.
+//
+// "Palvelut" and "Palvelualueet" are `<details>`/`<summary>` dropdowns
+// listing every service/city directly, per the multi-page directive — native
+// disclosure markup gives click + keyboard support for free (Enter/Space
+// toggles, no custom ARIA menu code needed); the accompanying script only
+// adds the desktop nicety of closing a sibling dropdown when another opens.
+import { Image } from 'astro:assets';
+import { siteConfig } from '../data/siteConfig.js';
+import { useTranslations, localePath } from '../i18n/index.js';
+import { pageSlugs } from '../data/pageSlugs.js';
+import { services, serviceGroups } from '../data/services.js';
+import { cities } from '../data/cities.js';
+import { images } from '../assets/images/index.js';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import CitySelector from './CitySelector.astro';
+import Icon from './Icon.astro';
+import WhatsAppButton from './WhatsAppButton.astro';
+
+interface Props {
+  lang: 'fi' | 'sv' | 'en';
+  alternates: { fi: string; sv: string; en: string };
+  /** Set on city pages (piped through from BaseLayout's own
+   *  `preselectedCity`) so the header's city selector shows the current
+   *  city immediately, server-side, without waiting on client JS. */
+  currentCityKey?: string;
+}
+
+const { lang, alternates, currentCityKey } = Astro.props;
+const dict = useTranslations(lang);
+const homeHref = localePath(lang, '/');
+const quoteHref = localePath(lang, `/${pageSlugs.quote[lang]}`);
+
+// TYHJENNYS (Clearing) mega-menu: grouped by scope (whole property, items
+// only, business). Cleaning lives under its own separate top-level SIIVOUS item.
+const clearingGroupKeys = ['wholeProperty', 'itemsOnly', 'business'];
+const clearingGroupLinks = clearingGroupKeys.map((key) => {
+  const group = serviceGroups.find((g) => g.key === key);
+  return {
+    title: dict.services.groups[key].title,
+    links: services
+      .filter((s) => group.serviceKeys.includes(s.key))
+      .map((s) => ({ label: s[lang].title, href: localePath(lang, `/${s.slug}`) })),
+  };
+});
+
+// SIIVOUS (Cleaning) submenu: links to specific cleaning service pages
+// and the cleaning hub for broader cleaning content. Actual available routes
+// per services.js: move-out-cleaning, final-cleaning. Others link to the
+// comprehensive /siivous (cleaning hub) page with anchors.
+const cleaningHubHref = localePath(lang, `/${pageSlugs.cleaning[lang]}`);
+const finalCleaningService = services.find((s) => s.key === 'final-cleaning');
+const moveOutCleaningService = services.find((s) => s.key === 'move-out-cleaning');
+const cleaningGroupLinks = [
+  {
+    title: lang === 'fi' ? 'Siivouspalvelut' : lang === 'sv' ? 'Städtjänster' : 'Cleaning services',
+    links: [
+      finalCleaningService ? { label: finalCleaningService[lang].title, href: localePath(lang, `/${finalCleaningService.slug}`) } : null,
+      moveOutCleaningService ? { label: moveOutCleaningService[lang].title, href: localePath(lang, `/${moveOutCleaningService.slug}`) } : null,
+      { label: lang === 'fi' ? 'Raivaussiivous' : lang === 'sv' ? 'Grovstädning' : 'Deep cleaning', href: `${cleaningHubHref}#raivaussiivous` },
+      { label: lang === 'fi' ? 'Tyhjennyksen jälkeinen siivous' : lang === 'sv' ? 'Städning efter tömning' : 'Cleaning after clearing', href: `${cleaningHubHref}#tyhjennyksen-jalkeinen` },
+    ].filter(Boolean),
+  },
+];
+
+// Navigation structure per requirements:
+// 1. TYHJENNYS - clearing services grouped by scope (homes, items, business)
+// 2. SIIVOUS - cleaning service types
+// 3. PAIKKAKUNTA - cities (via CitySelector component, always neutral label)
+// 4. AMMATTILAISILLE - B2B audiences (professionals, real estate agents)
+// 5. YRITYS - company/about section
+//
+// These are all real, dedicated pages — not anchors on the homepage.
+// The CitySelector component ensures PAIKKAKUNTA label never changes
+// dynamically (stays neutral, city preference stored internally only).
+const professionalLinks = [
+  { label: dict.nav.professionals, href: localePath(lang, `/${pageSlugs.professionals[lang]}`) },
+  { label: dict.nav.realEstateAgents, href: localePath(lang, `/${pageSlugs.realEstateAgents[lang]}`) },
+];
+
+const topbarPromise = {
+  fi: 'Kirjallinen tarjous 24 tunnin sisällä · koko Suomi',
+  sv: 'Skriftlig offert inom 24 timmar · hela Finland',
+  en: 'Written quote within 24 hours · all of Finland',
+};
+
+const yritysLabels = {
+  fi: 'Yritys',
+  sv: 'Företag',
+  en: 'Company',
+};
+
+const navItems = [
+  // TYHJENNYS - main clearing service menu
+  {
+    label: dict.nav.services,
+    href: localePath(lang, `/${pageSlugs.services[lang]}`),
+    viewAllLabel: dict.nav.viewAllServices,
+    groups: clearingGroupLinks,
+  },
+  // SIIVOUS - cleaning service menu
+  {
+    label: dict.nav.cleaning,
+    href: cleaningHubHref,
+    viewAllLabel: dict.nav.viewAllCleaning,
+    groups: cleaningGroupLinks,
+  },
+  // AMMATTILAISILLE - B2B audiences (professionals & agents)
+  {
+    label: dict.nav.professionalsGroup,
+    children: professionalLinks
+  },
+  // YRITYS - company/about information
+  {
+    label: yritysLabels[lang],
+    href: localePath(lang, '/meista'),
+  },
+];
+---
+
+<header class="site-header">
+  <!-- Thin desktop-only utility bar: response promise + direct contact.
+       Hidden below 900px so it never costs mobile vertical space (the
+       sticky call bar covers contact there). -->
+  <div class="header-topbar">
+    <div class="container header-topbar-inner">
+      <p class="header-topbar-promise">
+        <span class="header-topbar-dot" aria-hidden="true"></span>
+        {topbarPromise[lang]}
+      </p>
+      <div class="header-topbar-links">
+        <a href={siteConfig.phoneHref}><Icon name="phone" /> {siteConfig.phoneDisplay}</a>
+        <a href={`mailto:${siteConfig.email}`}><Icon name="mail" /> {siteConfig.email}</a>
+      </div>
+    </div>
+  </div>
+  <div class="container header-bar-inner">
+    <a href={homeHref} class="logo" aria-label={`${siteConfig.brand} – ${dict.nav.home}`}>
+      <Image
+        src={images.logoIcon}
+        alt=""
+        width={667}
+        height={715}
+        class="logo-image logo-image--icon"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <span class="logo-wordmark" aria-hidden="true">
+        <span class="logo-wordmark-name">{siteConfig.brand}</span>
+        <span class="logo-wordmark-sub">{siteConfig.legalName}</span>
+      </span>
+    </a>
+
+    <div class="header-actions">
+      <a href={siteConfig.phoneHref} class="header-call" aria-label={`${dict.header.callLabel} ${siteConfig.phoneDisplay}`}>
+        <Icon name="phone" />
+        <span>{dict.header.callLabel}</span>
+      </a>
+      <WhatsAppButton lang={lang} short class="header-whatsapp" />
+      <a href={quoteHref} class="btn btn-primary header-quote">{dict.header.ctaQuote}</a>
+    </div>
+
+    <button
+      type="button"
+      class="nav-toggle"
+      aria-expanded="false"
+      aria-controls="primary-nav-list"
+      data-nav-toggle
+    >
+      <span class="nav-toggle-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">{dict.nav.menuToggle}</span>
+    </button>
+
+    <nav class="primary-nav" aria-label={dict.nav.menuLabel} data-nav-panel>
+      <div class="mobile-menu-bar">
+        <span class="mobile-menu-title">{dict.nav.menuTitle}</span>
+        <button type="button" class="mobile-menu-close" data-nav-close aria-label={dict.nav.menuClose}>
+          <span aria-hidden="true">✕</span>
+        </button>
+      </div>
+
+      <ul id="primary-nav-list" class="primary-nav-list" data-nav-list>
+        <li class="nav-item-dropdown">
+          <CitySelector lang={lang} currentCityKey={currentCityKey} />
+        </li>
+        {navItems.map((item) => (
+          item.children ? (
+            <li class="nav-item-dropdown">
+              <details class="nav-dropdown">
+                <summary class="nav-dropdown-summary">
+                  {item.label}
+                  <span class="nav-dropdown-caret" aria-hidden="true">▾</span>
+                </summary>
+                <ul class="nav-dropdown-menu">
+                  {item.viewAllLabel && (
+                    <li><a href={item.href} class="nav-dropdown-viewall">{item.viewAllLabel}</a></li>
+                  )}
+                  {item.groups ? (
+                    item.groups.map((group) => (
+                      <li class="nav-dropdown-group">
+                        <p class="nav-dropdown-group-title" aria-hidden="true">{group.title}</p>
+                        <ul class="nav-dropdown-group-list">
+                          {group.links.map((child) => (
+                            <li><a href={child.href}>{child.label}</a></li>
+                          ))}
+                        </ul>
+                      </li>
+                    ))
+                  ) : (
+                    item.children.map((child) => (
+                      <li><a href={child.href}>{child.label}</a></li>
+                    ))
+                  )}
+                </ul>
+              </details>
+            </li>
+          ) : (
+            <li><a href={item.href}>{item.label}</a></li>
+          )
+        ))}
+        <li class="nav-item-lang">
+          <LanguageSwitcher lang={lang} alternates={alternates} />
+        </li>
+      </ul>
+
+      <div class="mobile-menu-footer">
+        <a href={quoteHref} class="btn btn-primary mobile-menu-cta">
+          {lang === 'fi' ? 'Pyydä tarjous' : lang === 'sv' ? 'Begär offert' : 'Request quote'}
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  // Full-screen mobile menu: toggled by the header hamburger, closed by its
+  // own X button, Escape, or picking a link. `body.menu-open` locks page
+  // scroll behind the fixed-position panel while it covers the viewport.
+  const toggle = document.querySelector('[data-nav-toggle]');
+  const panel = document.querySelector('[data-nav-panel]');
+  const closeButton = document.querySelector('[data-nav-close]');
+  const list = document.querySelector('[data-nav-list]');
+
+  if (toggle && panel) {
+    const openMenu = () => {
+      panel.classList.add('is-open');
+      toggle.setAttribute('aria-expanded', 'true');
+      document.body.classList.add('menu-open');
+    };
+    const closeMenu = () => {
+      panel.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('menu-open');
+    };
+
+    toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      expanded ? closeMenu() : openMenu();
+    });
+    closeButton?.addEventListener('click', closeMenu);
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeMenu();
+    });
+    list?.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', closeMenu);
+    });
+  }
+
+  // Desktop nicety: keep only one dropdown open at a time.
+  document.querySelectorAll<HTMLDetailsElement>('.nav-dropdown').forEach((details) => {
+    details.addEventListener('toggle', () => {
+      if (details.open) {
+        document.querySelectorAll<HTMLDetailsElement>('.nav-dropdown').forEach((other) => {
+          if (other !== details) other.removeAttribute('open');
+        });
+      }
+    });
+  });
+</script>
+
+<script define:vars={{ cities, lang, currentCityKey: currentCityKey ?? null }}>
+  // Shared client-side "which city does this visitor care about" resolver —
+  // runs once per page (the CitySelector markup itself appears twice, in
+  // the desktop row and the mobile menu, but this script lives here so it
+  // only runs once). Priority, matching the brief exactly: 1) the page
+  // itself IS a city page (currentCityKey, known server-side — a real
+  // /{city} page always wins) 2) a previously stored choice 3) none, i.e.
+  // the neutral national experience. Never reads IP/geolocation, never
+  // auto-redirects — see CitySelector.astro. There used to also be a
+  // homepage "you previously picked X" banner listening for this same
+  // event, with its own "Vaihda paikkakunta" link — removed per direct
+  // feedback that it duplicated the city selector right above it in the
+  // header (the visitor can already change city from the same menu, no
+  // need for a second place to do the same thing).
+  //
+  // Deferred to DOMContentLoaded deliberately: this script tag sits at the
+  // very top of <body> (inside Header, which renders before <main>), so
+  // running immediately (as inline scripts do, synchronously, during HTML
+  // parsing) would fire the 'tyhjennysapu:city' event and query the quote
+  // form / hero-starter selects *before* any of them exist in the DOM yet —
+  // both Hero.astro's own listener and the form fields this script
+  // pre-fills live further down the page.
+  document.addEventListener('DOMContentLoaded', function () {
+    var STORAGE_KEY = 'tyhjennysapu:city';
+    var resolvedKey = null;
+    var source = 'none';
+
+    if (currentCityKey) {
+      resolvedKey = currentCityKey;
+      source = 'page';
+      try { localStorage.setItem(STORAGE_KEY, currentCityKey); } catch (e) {}
+    } else {
+      try {
+        var stored = localStorage.getItem(STORAGE_KEY);
+        if (stored && cities.some(function (c) { return c.key === stored; })) {
+          resolvedKey = stored;
+          source = 'stored';
+        }
+      } catch (e) {}
+    }
+
+    var city = resolvedKey ? cities.find(function (c) { return c.key === resolvedKey; }) : null;
+
+    document.querySelectorAll('[data-city-selector]').forEach(function (root) {
+      var label = root.querySelector('[data-city-selector-label]');
+      root.querySelectorAll('[data-city-option]').forEach(function (link) {
+        if (city && link.dataset.cityOption === city.key) {
+          link.setAttribute('aria-current', 'page');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+        link.addEventListener('click', function () {
+          try { localStorage.setItem(STORAGE_KEY, link.dataset.cityOption); } catch (e) {}
+        });
+      });
+    });
+
+    // Pre-fill any not-yet-chosen city field on this page (quote form,
+    // hero quote-starter) with the resolved city — but only if that field
+    // doesn't already carry a page-level preselection (empty/placeholder
+    // value), so an explicit /{city} page's own server-rendered
+    // preselection always wins over a remembered one from elsewhere.
+    if (city) {
+      var formCity = document.getElementById('city');
+      if (formCity && !formCity.value) formCity.value = city.name[lang];
+      document.querySelectorAll('[data-starter-city]').forEach(function (select) {
+        if (!select.value) select.value = city.name[lang];
+      });
+    }
+
+    window.dispatchEvent(new CustomEvent('tyhjennysapu:city', { detail: { key: resolvedKey, source: source } }));
+  });
+</script>
+
+<style is:global>
+  /* is:global (not Astro's default scoped styling) deliberately: CitySelector
+     is rendered here via <CitySelector /> but is a separate .astro
+     component, so Astro stamps ITS OWN scope hash on the elements it
+     renders, not Header's. With scoped styles, every rule below that's meant
+     to style the dropdown family (.nav-dropdown, .nav-dropdown-summary,
+     .nav-dropdown-menu, .nav-item-dropdown, .primary-nav-list li…) silently
+     failed to match CitySelector's markup at all — a real bug, found by
+     comparing computed styles: CitySelector's <summary> was rendering with
+     zero custom styling (display: list-item, cursor: auto, the native
+     ::-webkit-details-marker triangle still visible) while the Palvelut
+     dropdown right next to it, defined directly in this file, got the
+     intended inline-flex/pointer/hidden-marker styling. That's why the
+     header's city selector was effectively unusable, especially on mobile
+     where the unstyled <details> broke the menu's flex layout. All class
+     names in this block are unique to Header.astro/CitySelector.astro
+     (checked — no collisions elsewhere in src/components), so going global
+     is safe here. */
+  .site-header {
+    border-bottom: 1px solid var(--color-border);
+    background: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 800;
+  }
+
+  .header-topbar {
+    display: none;
+    background: var(--color-primary-dark);
+    color: #fff;
+    font-size: 0.95rem;
+  }
+  @media (min-width: 900px) {
+    .header-topbar { display: block; }
+  }
+  .header-topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    min-height: 2.5rem;
+  }
+  .header-topbar-promise {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0;
+    font-weight: 600;
+  }
+  .header-topbar-dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.25);
+  }
+  .header-topbar-links {
+    display: flex;
+    gap: var(--space-3);
+  }
+  .header-topbar-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: #fff;
+    font-weight: 500;
+  }
+  .header-topbar-links a:hover { color: #99f6e4; }
+  .header-topbar-links svg,
+  .header-call svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .header-actions {
+    display: none;
+    order: 3;
+    margin-left: auto;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  @media (min-width: 1100px) {
+    .header-actions { display: flex; }
+  }
+  .header-call {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: var(--tap-min);
+    padding-inline: 0.5rem;
+    font-weight: 700;
+    font-size: var(--font-size-small);
+    color: var(--color-heading);
+  }
+  .header-whatsapp {
+    min-height: 46px;
+    padding: 0.6rem 1rem;
+    font-size: 1.05rem;
+  }
+  .header-quote {
+    min-height: 46px;
+    padding: 0.6rem 1.25rem;
+    font-size: 1.05rem;
+  }
+
+  .header-bar-inner {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    padding-block: 0.6rem;
+  }
+
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    text-decoration: none;
+    order: 1;
+  }
+
+  .nav-toggle {
+    order: 2;
+  }
+
+  .primary-nav {
+    order: 3;
+  }
+
+  /* Logo = hexagon icon + live-text wordmark (brand name as real text,
+     not baked into an image, so it stays sharp and matches the domain). */
+  .logo {
+    gap: 0.6rem;
+  }
+  .logo-image--icon {
+    display: block;
+    width: auto;
+    height: 42px;
+  }
+  .logo-wordmark {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.05;
+  }
+  .logo-wordmark-name {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1.35rem;
+    letter-spacing: -0.02em;
+    color: var(--color-heading);
+  }
+  .logo-wordmark-sub {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+  /* The desktop row (max 72rem container) is tight at every width: drop the
+     company sub-line, tighten nav spacing and shrink the wordmark/CTA so
+     logo + nav + actions always stay on one row (checked in fi/sv/en). */
+  @media (min-width: 1100px) {
+    .logo-wordmark-sub { display: none; }
+    .logo-wordmark-name { font-size: 1.15rem; }
+    .logo-image--icon { height: 36px; }
+    .header-bar-inner .primary-nav-list { gap: 0.95rem; }
+    .header-bar-inner .header-actions { gap: 0.5rem; }
+    .header-bar-inner .header-quote { padding-inline: 1rem; }
+    .header-bar-inner .header-call span { display: none; }
+  }
+  /* From 1400px the header (topbar + main row) may run a little wider than
+     the 72rem content column, so logo + nav + call / WhatsApp / quote fit
+     on one row in all three languages. */
+  @media (min-width: 1400px) {
+    .site-header .header-topbar-inner,
+    .site-header .header-bar-inner {
+      max-width: 78rem;
+    }
+  }
+  @media (min-width: 1100px) and (max-width: 1399px) {
+    .header-bar-inner .primary-nav-list { gap: 0.7rem; }
+    .header-bar-inner .header-actions { gap: 0.35rem; }
+    .header-bar-inner .primary-nav-list > li > a,
+    .header-bar-inner .nav-dropdown-summary { font-size: 0.98rem; }
+    .header-bar-inner .logo-wordmark-name { font-size: 1.05rem; }
+    .header-bar-inner .header-whatsapp,
+    .header-bar-inner .header-quote { font-size: 0.98rem; padding-inline: 0.7rem; }
+  }
+  /* Below 1400px, make room for the labelled WhatsApp button: the phone
+     icon link is dropped from this row (the number stays in the topbar
+     right above it) and the buttons get a little tighter. */
+  @media (min-width: 1100px) and (max-width: 1399px) {
+    .header-bar-inner .header-call { display: none; }
+    .header-bar-inner .header-whatsapp,
+    .header-bar-inner .header-quote { padding-inline: 0.85rem; }
+  }
+
+  /* Pushes the hamburger flush to the right edge of the row — otherwise it
+     sits right next to the logo with a big dead gap to the edge, which read
+     as misaligned. */
+  @media (max-width: 1099px) {
+    .nav-toggle {
+      margin-left: auto;
+    }
+  }
+
+  .primary-nav {
+    flex: 0 1 auto;
+  }
+
+  .primary-nav-list {
+    display: none;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .primary-nav-list > li > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+    font-weight: 600;
+    font-size: 1.05rem;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--color-heading);
+    text-decoration: none;
+  }
+
+  .primary-nav-list a:hover,
+  .primary-nav-list a:focus-visible {
+    color: var(--color-primary-dark);
+  }
+
+  /* Dropdown summary styled to look exactly like the plain nav links
+     beside it — list-style/marker removed on both engines since a
+     <summary> gets a default disclosure triangle in Chrome/Safari
+     (::-webkit-details-marker) and Firefox (::marker). */
+  .nav-dropdown-summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-height: var(--tap-min);
+    font-weight: 600;
+    font-size: 1.05rem;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--color-heading);
+    cursor: pointer;
+    list-style: none;
+  }
+  .nav-dropdown-summary::-webkit-details-marker {
+    display: none;
+  }
+  .nav-dropdown-summary::marker {
+    content: '';
+  }
+  .nav-dropdown-summary:hover,
+  .nav-dropdown-summary:focus-visible {
+    color: var(--color-primary-dark);
+  }
+  .nav-dropdown-caret {
+    font-size: 0.7em;
+  }
+
+  .nav-dropdown-menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--tap-min);
+    height: var(--tap-min);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .nav-toggle-icon,
+  .nav-toggle-icon::before,
+  .nav-toggle-icon::after {
+    content: '';
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: var(--color-text);
+  }
+
+  .nav-toggle-icon {
+    position: relative;
+  }
+  .nav-toggle-icon::before {
+    position: absolute;
+    top: -6px;
+  }
+  .nav-toggle-icon::after {
+    position: absolute;
+    top: 6px;
+  }
+
+  @media (min-width: 1100px) {
+    .nav-toggle {
+      display: none;
+    }
+    .primary-nav {
+      order: 2;
+    }
+    .primary-nav-list {
+      display: flex;
+    }
+    .mobile-menu-bar,
+    .mobile-menu-footer {
+      display: none;
+    }
+    /* Pushes the language switcher to the right edge of whichever row it
+       ends up on — flush right when it shares the row with the nav links,
+       and still right-aligned (not stranded on the left) on the rare
+       narrower desktop width where primary-nav-list's own flex-wrap drops
+       it to a second line by itself. */
+    .nav-item-lang {
+      margin-left: auto;
+    }
+    .nav-item-dropdown {
+      position: relative;
+    }
+    .nav-dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 16rem;
+      max-height: 22rem;
+      overflow-y: auto;
+      background: #fff;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      padding: 0.5rem 0;
+      z-index: 50;
+    }
+    .nav-dropdown[open] .nav-dropdown-menu,
+    .nav-item-dropdown:hover .nav-dropdown-menu {
+      display: block;
+    }
+    .nav-dropdown-menu li a {
+      display: flex;
+      align-items: center;
+      min-height: var(--tap-min);
+      padding: 0.5rem 1rem;
+      font-size: var(--font-size-small);
+      font-weight: 500;
+      text-transform: none;
+      letter-spacing: normal;
+      color: var(--color-text);
+      text-decoration: none;
+    }
+    .nav-dropdown-menu li a:hover,
+    .nav-dropdown-menu li a:focus-visible {
+      background: var(--color-bg-soft);
+      color: var(--color-primary-dark);
+    }
+    .nav-dropdown-menu li:first-child a {
+      font-weight: 700;
+      border-bottom: 1px solid var(--color-border);
+    }
+    /* Structured "what do you need?" categories inside the Palvelut
+       mega-menu (src/data/services.js's serviceGroups) instead of one flat
+       8-item list — matches the homepage's ServiceCards grouping. */
+    .nav-dropdown-group-title {
+      margin: 0.7rem 1rem 0.15rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-text-muted);
+    }
+    .nav-dropdown-group-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+  }
+
+  @media (max-width: 1099px) {
+    /* Closed by default: hidden completely, taking no space in the header
+       row (only the logo and toggle button sit in the row itself). */
+    .mobile-menu-bar,
+    .mobile-menu-footer {
+      display: none;
+    }
+
+    /* Open: a full-screen panel that covers the header, page content, and
+       the sticky call bar (z-index above both) — modelled on the brief's
+       reference screenshot (title + close row, plain vertical link list,
+       a single strong call CTA pinned at the bottom). */
+    .primary-nav.is-open {
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      inset: 0;
+      z-index: 950;
+      background: #fff;
+    }
+
+    .mobile-menu-bar {
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      padding: var(--space-2);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .primary-nav.is-open .mobile-menu-bar {
+      display: flex;
+    }
+
+    .mobile-menu-title {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--color-text);
+    }
+
+    .mobile-menu-close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: var(--tap-min);
+      height: var(--tap-min);
+      border: none;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--color-text);
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+    .mobile-menu-close:hover,
+    .mobile-menu-close:focus-visible {
+      background: var(--color-bg-soft);
+    }
+
+    .primary-nav.is-open .primary-nav-list {
+      display: flex;
+      flex-direction: column;
+      /* Overrides the base rule's flex-wrap: wrap (meant for the desktop
+         horizontal row) — left wrapping on, a tall open dropdown (e.g. the
+         10-city Palvelualueet list) overflowed the column's height and
+         wrapped into a second, off-screen column instead of just
+         scrolling. */
+      flex-wrap: nowrap;
+      gap: 0;
+      flex: 1 1 auto;
+      overflow-y: auto;
+      position: static;
+      background: transparent;
+      border: none;
+      padding: 0 var(--space-2);
+    }
+    .primary-nav.is-open .primary-nav-list > li {
+      width: 100%;
+    }
+    .primary-nav.is-open .primary-nav-list > li > a,
+    .primary-nav.is-open .nav-dropdown-summary {
+      width: 100%;
+      padding-block: var(--space-2);
+      font-size: 1.15rem;
+      border-top: 1px solid var(--color-border);
+    }
+    .nav-dropdown-menu {
+      padding-left: var(--space-2);
+    }
+    .nav-dropdown-menu li a {
+      display: block;
+      padding: 0.5rem 0;
+      border-top: 1px solid var(--color-border);
+      text-decoration: none;
+    }
+    .nav-dropdown-group-title {
+      margin: var(--space-1) 0 0;
+      padding-top: var(--space-1);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-text-muted);
+      border-top: 1px solid var(--color-border);
+    }
+    .nav-dropdown-group:first-of-type .nav-dropdown-group-title {
+      border-top: none;
+      padding-top: 0;
+    }
+    .nav-dropdown-group-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-dropdown-group-list li a {
+      border-top: none;
+      padding-block: 0.35rem;
+    }
+
+    /* Language switcher is just the last <li> in the shared nav list now
+       (see .nav-item-lang below) — same border-top rhythm as every other
+       row, its three flag+code boxes centered instead of left-aligned like
+       a link, since it isn't one. */
+    .primary-nav.is-open .nav-item-lang {
+      display: flex;
+      justify-content: center;
+      padding-block: var(--space-2);
+      border-top: 1px solid var(--color-border);
+    }
+
+    .mobile-menu-footer {
+      flex-shrink: 0;
+      padding: var(--space-2);
+      border-top: 1px solid var(--color-border);
+    }
+    .primary-nav.is-open .mobile-menu-footer {
+      display: block;
+    }
+    .mobile-menu-cta {
+      width: 100%;
+    }
+  }
+
+  /* Locks page scroll behind the fixed full-screen panel while it's open —
+     toggled on <body> by the script below. */
+  :global(body.menu-open) {
+    overflow: hidden;
+  }
+</style>

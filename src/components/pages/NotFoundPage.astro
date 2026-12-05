@@ -1,0 +1,126 @@
+---
+// Custom 404 — previously the generic Vercel/Astro default, a genuine gap
+// (no branded error page existed anywhere on the site). Kept intentionally
+// simple and self-contained: a single new page, touching nothing else, so
+// it carries no regression risk to any existing route.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../Icon.astro';
+import { useTranslations, localePath } from '../../i18n/index.js';
+import { homeAlternates } from '../../lib/alternates.js';
+import { pageSlugs } from '../../data/pageSlugs.js';
+import { siteConfig } from '../../data/siteConfig.js';
+
+interface Props { lang: 'fi' | 'sv' | 'en' }
+const { lang } = Astro.props;
+const dict = useTranslations(lang);
+// An error page has no single "equivalent page" in each language, so the
+// language switcher and hreflang tags point at each language's homepage —
+// the most useful fallback destination, not a real alternate of this URL.
+const alternates = homeAlternates();
+
+const links = [
+  { href: localePath(lang, '/'), label: dict.notFound.linkHome, icon: 'search' as const },
+  { href: localePath(lang, `/${pageSlugs.services[lang]}`), label: dict.notFound.linkServices, icon: 'document-check' as const },
+  { href: localePath(lang, `/${pageSlugs.blog[lang]}`), label: dict.notFound.linkBlog, icon: 'message' as const },
+  { href: localePath(lang, `/${pageSlugs.contact[lang]}`), label: dict.notFound.linkContact, icon: 'phone' as const },
+];
+---
+
+<BaseLayout
+  lang={lang}
+  title={dict.notFound.metaTitle}
+  description={dict.notFound.body}
+  alternates={alternates}
+  noindex
+>
+  <section class="section not-found">
+    <div class="container not-found-content">
+      <span class="not-found-icon-chip" aria-hidden="true">
+        <Icon name="search" class="not-found-icon" />
+      </span>
+      <p class="not-found-eyebrow">{dict.notFound.eyebrow}</p>
+      <h1>{dict.notFound.h1}</h1>
+      <p class="not-found-body">{dict.notFound.body}</p>
+
+      <div class="not-found-links">
+        {links.map((link) => (
+          <a class="card not-found-link" href={link.href}>
+            <Icon name={link.icon} class="not-found-link-icon" />
+            <span>{link.label}</span>
+          </a>
+        ))}
+      </div>
+
+      <p class="not-found-phone">
+        <a href={siteConfig.phoneHref} class="btn btn-call">
+          📞 {siteConfig.phoneDisplay}
+        </a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    text-align: center;
+  }
+  .not-found-content {
+    max-width: 36rem;
+  }
+  .not-found-icon-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    background: var(--color-bg-soft);
+    color: var(--color-primary-dark);
+    margin-bottom: var(--space-2);
+  }
+  .not-found-eyebrow {
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+    color: var(--color-primary-dark);
+    margin-bottom: 0.25rem;
+  }
+  .not-found-body {
+    color: var(--color-text-muted);
+    max-width: 32rem;
+    margin-inline: auto;
+  }
+  .not-found-links {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+    text-align: left;
+  }
+  @media (min-width: 640px) {
+    .not-found-links {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .not-found-link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    text-decoration: none;
+    color: var(--color-text);
+    font-weight: 700;
+    transition: var(--transition-lift);
+  }
+  .not-found-link:hover,
+  .not-found-link:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lift);
+  }
+  .not-found-link-icon {
+    color: var(--color-primary-dark);
+    flex-shrink: 0;
+  }
+  .not-found-phone {
+    margin-top: var(--space-3);
+  }
+</style>

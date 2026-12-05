@@ -1,0 +1,70 @@
+---
+// "One assignment, agreed scope" — editorial 3-column grouping of the 5
+// scope items (thin top rule, no card chrome) instead of a shadowed
+// check-icon card grid.
+import Icon from '../Icon.astro';
+interface Props { title: string; intro: string; items: { title: string; desc: string }[] }
+const { title, intro, items } = Astro.props;
+---
+
+<section class="section" aria-labelledby="scope-heading">
+  <div class="container">
+    <h2 id="scope-heading">{title}</h2>
+    <p class="pro-scope-intro">{intro}</p>
+    <ul class="pro-scope-grid">
+      {items.map((item) => (
+        <li class="pro-scope-item">
+          <Icon name="check" class="pro-scope-icon" />
+          <div>
+            <strong>{item.title}</strong>
+            <p>{item.desc}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .pro-scope-intro {
+    max-width: 42rem;
+    color: var(--color-text-muted);
+  }
+  .pro-scope-grid {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-3) 0 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+  @media (min-width: 640px) {
+    .pro-scope-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 960px) {
+    .pro-scope-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .pro-scope-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding-top: var(--space-2);
+    border-top: 2px solid var(--color-border);
+  }
+  .pro-scope-icon {
+    width: 1.2rem;
+    height: 1.2rem;
+    stroke-width: 2.5;
+    color: var(--color-primary);
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+  }
+  .pro-scope-item strong {
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+  .pro-scope-item p {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+</style>

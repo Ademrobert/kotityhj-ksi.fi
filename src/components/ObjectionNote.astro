@@ -1,0 +1,24 @@
+---
+// Objection-anticipation copy — adapted from Litta's short paragraph naming
+// likely hesitations and pointing at the FAQ (see docs/UX_LITTA_TEARDOWN.md,
+// pattern #7).
+import { useTranslations, localePath } from '../i18n/index.js';
+import { pageSlugs } from '../data/pageSlugs.js';
+
+interface Props { lang: 'fi' | 'sv' | 'en' }
+const { lang } = Astro.props;
+const dict = useTranslations(lang);
+const faqHref = localePath(lang, `/${pageSlugs.faq[lang]}`);
+const [prefix, suffix] = dict.objectionNote.body.split('{faqLink}');
+---
+
+<p class="objection-note">
+  {prefix}<a href={faqHref}>{dict.objectionNote.linkText}</a>{suffix}
+</p>
+
+<style>
+  .objection-note {
+    max-width: 42rem;
+    color: var(--color-text-muted);
+  }
+</style>

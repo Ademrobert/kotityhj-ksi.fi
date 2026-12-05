@@ -1,0 +1,222 @@
+---
+import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../Breadcrumb.astro';
+import TableOfContents from '../TableOfContents.astro';
+import BlogCta from '../BlogCta.astro';
+import BlogCard from '../BlogCard.astro';
+import FaqList from '../FaqList.astro';
+import { useTranslations, localePath, t } from '../../i18n/index.js';
+import { pageSlugs, blogCategories } from '../../data/pageSlugs.js';
+import { services } from '../../data/services.js';
+import { blogPostAlternates } from '../../lib/alternates.js';
+import { siteConfig } from '../../data/siteConfig.js';
+import { blogCategoryImages } from '../../assets/images/index.js';
+import { estimateReadingMinutes } from '../../lib/readingTime.js';
+
+interface Props {
+  lang: 'fi' | 'sv' | 'en';
+  post: any;
+  relatedPosts: any[];
+}
+
+const { lang, post, relatedPosts } = Astro.props;
+const dict = useTranslations(lang);
+const { Content, headings } = await render(post);
+const alternates = blogPostAlternates(post.data.slug);
+const canonical = new URL(alternates[lang], siteConfig.url).toString();
+
+const category = blogCategories[post.data.category];
+const coverImage = blogCategoryImages[post.data.category];
+const relatedService = services.find((s) => s.slug === post.data.relatedService);
+const isProfessionalsRelated = post.data.relatedService === 'pesanhoitajille';
+const readingMinutes = estimateReadingMinutes(post.body);
+const authorInitial = post.data.author.trim().charAt(0).toUpperCase();
+
+const dateLocale = { fi: 'fi-FI', sv: 'sv-FI', en: 'en-GB' }[lang];
+const formattedDate = new Intl.DateTimeFormat(dateLocale, {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+}).format(post.data.publishDate);
+
+const breadcrumbItems = [
+  { label: dict.blog.breadcrumbHome, href: localePath(lang, '/') },
+  { label: dict.blog.h1, href: localePath(lang, `/${pageSlugs.blog[lang]}`) },
+  { label: post.data.title },
+];
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${post.data.title} | ${siteConfig.brand}`.length <= 62 ? `${post.data.title} | ${siteConfig.brand}` : post.data.title}
+  description={post.data.description}
+  alternates={alternates}
+  faq={post.data.faq}
+  article={{
+    headline: post.data.title,
+    description: post.data.description,
+    publishDate: post.data.publishDate,
+    author: post.data.author,
+    url: canonical,
+  }}
+>
+  <article class="section blog-post">
+    <div class="container blog-post-container">
+      <Breadcrumb items={breadcrumbItems} />
+
+      <p class="blog-post-meta">
+        <span class="blog-post-category-badge">{category?.label[lang] ?? post.data.category}</span>
+        <span class="blog-post-author">
+          <span class="blog-post-author-avatar" aria-hidden="true">{authorInitial}</span>
+          {post.data.author}
+        </span>
+        <span aria-hidden="true">·</span>
+        <span>{dict.blog.publishedOn} {formattedDate}</span>
+        <span aria-hidden="true">·</span>
+        <span>{t(dict.blog.readingTime, { min: readingMinutes })}</span>
+      </p>
+
+      <h1>{post.data.title}</h1>
+      <p class="blog-post-intro">{post.data.intro}</p>
+
+      {coverImage && (
+        <Image src={coverImage} alt="" width={920} height={520} class="blog-post-cover" loading="eager" />
+      )}
+
+      <TableOfContents headings={headings} title={dict.blog.tableOfContents} />
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      <BlogCta lang={lang} />
+
+      {(relatedService || isProfessionalsRelated) && (
+        <p class="blog-related-service">
+          {dict.blog.relatedService}:{' '}
+          {relatedService ? (
+            <a href={localePath(lang, `/${relatedService.slug}`)}>{relatedService[lang].title}</a>
+          ) : (
+            <a href={localePath(lang, `/${pageSlugs.professionals[lang]}`)}>{dict.nav.professionals}</a>
+          )}
+        </p>
+      )}
+
+      <p>
+        <a href={localePath(lang, `/${pageSlugs.blog[lang]}`)} class="arrow-link">
+          <span class="arrow-link-icon" aria-hidden="true">←</span>
+          <span>{dict.blog.backToBlog}</span>
+        </a>
+      </p>
+    </div>
+  </article>
+
+  {post.data.faq?.length > 0 && <FaqList title={dict.common.readFaq} items={post.data.faq} />}
+
+  {relatedPosts.length > 0 && (
+    <section class="section section--soft" aria-labelledby="related-heading">
+      <div class="container">
+        <h2 id="related-heading">{dict.blog.relatedPosts}</h2>
+        <div class="grid grid-3">
+          {relatedPosts.map((p) => (
+            <BlogCard lang={lang} post={p} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  .blog-post-container {
+    max-width: 46rem;
+  }
+  .blog-post-meta {
+    font-size: var(--font-size-small);
+    color: var(--color-text-muted);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: var(--space-1);
+  }
+  .blog-post-category-badge {
+    display: inline-flex;
+    align-items: center;
+    background: var(--color-primary-dark);
+    color: #fff;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .blog-post-author {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .blog-post-author-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    background: var(--color-bg-soft);
+    color: var(--color-primary-dark);
+    font-weight: 800;
+    font-size: 0.85rem;
+  }
+  .blog-post-intro {
+    font-size: 1.35rem;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-3);
+  }
+  .blog-post-cover {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: var(--space-3);
+  }
+  .prose :global(h2) {
+    margin-top: var(--space-4);
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--color-border);
+  }
+  .prose :global(h3) {
+    margin-top: var(--space-3);
+  }
+  .prose :global(ul),
+  .prose :global(ol) {
+    padding-left: 1.5rem;
+  }
+  .prose :global(li) {
+    margin-bottom: 0.4rem;
+  }
+  .prose :global(a) {
+    color: var(--color-primary-dark);
+    text-decoration: none;
+  }
+  .prose :global(a:hover) {
+    color: var(--color-primary);
+  }
+  .prose :global(p) {
+    margin-bottom: var(--space-2);
+  }
+  .prose :global(strong) {
+    color: var(--color-text);
+  }
+  .blog-related-service {
+    background: var(--color-bg-soft);
+    border-radius: var(--radius);
+    padding: var(--space-2);
+    margin-block: var(--space-3);
+  }
+</style>
