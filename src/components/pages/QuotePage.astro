@@ -367,12 +367,15 @@ const [privacyPrefix, privacySuffix] = q.privacyNote.split('{privacyLink}');
     statusEl.textContent = '';
 
     // Prepare data for Web3Forms fetch submission
+    // Form fields first, then the values that must win: the hidden
+    // access_key/subject inputs would otherwise overwrite the real key
+    // and the city-specific subject line.
     const web3formsData = {
+      ...data,
       access_key: web3formsAccessKey,
       subject: `Uusi tarjouspyyntö – ${data.city}`,
       from_name: 'Kotityhjaksi.fi',
       replyto: data.email,
-      ...data,
       photos: photos.length > 0 ? JSON.stringify(photos) : undefined,
     };
 
